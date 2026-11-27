@@ -100,6 +100,7 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
   const runwayRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const veilRef = useRef<HTMLDivElement>(null);
   const brandRef = useRef<HTMLDivElement>(null);
   const hudFillRef = useRef<HTMLDivElement>(null);
@@ -128,8 +129,89 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
     if (!runway || !stage || !cv) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const coarse = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+    const isMobileViewport = () => coarse || window.innerWidth <= 860;
     const N = 5;
     const BR = 5;
+
+    // Optional pre-rendered Blender camera-flight video (/videos/world-flight.mp4).
+    // When present, it loads as a Blob URL for deterministic frame seeking and
+    // automatically replaces the Three.js fallback once the first frame paints.
+    let videoActive = false;
+    let videoReady = false;
+    let videoUrl: string | null = null;
+    let userPrimed = false;
+    const vid = videoRef.current;
+
+    const primeVideo = () => {
+      if (!vid || !isMobileViewport()) return;
+      try {
+        const pr = vid.play();
+        if (pr && pr.then) {
+          pr.then(() => {
+            try {
+              vid.pause();
+            } catch {
+              // ignore
+            }
+          }).catch(() => {});
+        }
+      } catch {
+        // ignore
+      }
+    };
+
+    const onFirstGesture = () => {
+      if (userPrimed) return;
+      userPrimed = true;
+      primeVideo();
+    };
+    window.addEventListener("pointerdown", onFirstGesture, { once: true, passive: true });
+    window.addEventListener("touchstart", onFirstGesture, { once: true, passive: true });
+
+    let cancelled = false;
+    if (!reduce && vid) {
+      const srcUrl = isMobileViewport()
+        ? "/videos/world-flight-mobile.mp4"
+        : "/videos/world-flight.mp4";
+      fetch(srcUrl)
+        .then((r) => (r.ok ? r.blob() : Promise.reject(new Error("no-video"))))
+        .then((blob) => {
+          if (cancelled || !vid) return;
+          videoUrl = URL.createObjectURL(blob);
+          vid.src = videoUrl;
+          vid.addEventListener(
+            "loadedmetadata",
+            () => {
+              videoReady = true;
+            },
+            { once: true }
+          );
+          vid.addEventListener(
+            "seeked",
+            () => {
+              videoActive = true;
+              vid.style.opacity = "1";
+            },
+            { once: true }
+          );
+          vid.addEventListener(
+            "loadeddata",
+            () => {
+              try {
+                vid.pause();
+              } catch {
+                // ignore
+              }
+              if (userPrimed) primeVideo();
+            },
+            { once: true }
+          );
+        })
+        .catch(() => {
+          // No pre-rendered video yet; keep Three.js world active
+        });
+    }
 
     let renderer: THREE.WebGLRenderer | null = null;
     try {
@@ -683,7 +765,20 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
         });
       }
 
-      if (W3) W3.update(p, seg, loc, reduce ? 0 : (performance.now() - t0) / 1000);
+      if (videoReady && vid && !vid.seeking) {
+        const dur = vid.duration || 1;
+        const targetT = clamp(p, 0, 0.999) * dur;
+        const eps = isMobileViewport() ? 0.02 : 0.008;
+        if (Math.abs(vid.currentTime - targetT) > eps) {
+          try {
+            vid.currentTime = targetT;
+          } catch {
+            // ignore seek error
+          }
+        }
+      }
+
+      if (W3 && !videoActive) W3.update(p, seg, loc, reduce ? 0 : (performance.now() - t0) / 1000);
 
       for (let i = 0; i < N; i++) {
         const l = clamp((p - ST[i]) / (EN[i] - ST[i]));
@@ -733,9 +828,13 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
     raf = requestAnimationFrame(tick);
 
     return () => {
+      cancelled = true;
       if (raf) cancelAnimationFrame(raf);
       observer.disconnect();
       window.removeEventListener("resize", fit);
+      window.removeEventListener("pointerdown", onFirstGesture);
+      window.removeEventListener("touchstart", onFirstGesture);
+      if (videoUrl) URL.revokeObjectURL(videoUrl);
       disposables.forEach((d) => {
         try {
           d.dispose();
@@ -763,11 +862,21 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
           ref={stageRef}
           className="sticky top-20 h-[calc(100svh-5rem)] overflow-hidden bg-[#111318]"
         >
-          {/* Three.js Canvas */}
+          {/* Three.js Canvas (live fallback until Blender video is present) */}
           <canvas
             ref={canvasRef}
             className="absolute inset-0 w-full h-full block"
             aria-hidden="true"
+          />
+
+          {/* Pre-rendered Blender Camera-Flight Video Layer */}
+          <video
+            ref={videoRef}
+            muted
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 pointer-events-none"
           />
 
           {/* Brand transition veil */}
