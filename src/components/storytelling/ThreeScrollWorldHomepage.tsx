@@ -1126,44 +1126,44 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
           <div
             ref={brandRef}
             aria-hidden="true"
-            className="absolute inset-0 z-20 flex items-center pointer-events-none px-5 sm:px-8 lg:px-12"
+            className="absolute inset-0 z-20 flex items-center pointer-events-none px-5 sm:px-8 lg:px-12 pb-14 sm:pb-12"
           >
-            <div className="max-w-[1360px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-center">
+            <div className="max-w-[1360px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-14 items-center">
               <div className="lg:col-span-7">
                 <div
                   data-r
-                  className="opacity-0 font-display font-semibold text-[clamp(18px,2.4vw,26px)] tracking-[0.34em]"
+                  className="opacity-0 font-display font-semibold text-[clamp(15px,2.4vw,26px)] tracking-[0.28em] sm:tracking-[0.34em]"
                 >
                   KARTAGOTECH <b className="text-[#8291EA] font-semibold">AGENCY</b>
                 </div>
                 <p
                   data-r
-                  className="opacity-0 mt-5 font-mono text-[11px] font-medium tracking-[0.24em] uppercase text-[#8291EA]"
+                  className="opacity-0 mt-2.5 sm:mt-5 font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.22em] sm:tracking-[0.24em] uppercase text-[#8291EA]"
                 >
                   {copy.brand.eyebrow}
                 </p>
                 <h2
                   data-r
-                  className="opacity-0 mt-3 font-display font-medium text-[clamp(1.7rem,5vw,4.4rem)] leading-none uppercase tracking-[-0.02em]"
+                  className="opacity-0 mt-2 sm:mt-3 font-display font-medium text-[clamp(1.5rem,5vw,4.4rem)] leading-[1.02] sm:leading-none uppercase tracking-[-0.02em]"
                 >
                   {copy.brand.headline}
                 </h2>
                 <p
                   data-r
-                  className="opacity-0 mt-4 max-w-[36rem] text-white/75 text-base sm:text-lg"
+                  className="opacity-0 mt-2.5 sm:mt-4 max-w-[36rem] text-white/75 text-sm sm:text-lg leading-snug sm:leading-normal"
                 >
                   {copy.brand.sup}
                 </p>
-                <div data-r className="opacity-0 flex flex-wrap gap-3 mt-6">
+                <div data-r className="opacity-0 flex flex-wrap gap-2.5 sm:gap-3 mt-4 sm:mt-6">
                   <a
                     href="#contact"
-                    className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#8291EA] text-[#111318] font-medium text-sm tracking-[0.02em] hover:bg-[#6e7fe3] transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 sm:px-6 sm:py-3.5 bg-[#8291EA] text-[#111318] font-medium text-xs sm:text-sm tracking-[0.02em] hover:bg-[#6e7fe3] transition-colors"
                   >
                     {copy.brand.cta1}
                   </a>
                   <Link
                     href={getLocalizedPath("/work", locale)}
-                    className="inline-flex items-center gap-2.5 px-6 py-3.5 border border-white/40 text-white font-medium text-sm tracking-[0.02em] hover:border-white transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 sm:px-6 sm:py-3.5 border border-white/40 text-white font-medium text-xs sm:text-sm tracking-[0.02em] hover:border-white transition-colors"
                   >
                     {copy.brand.cta2}
                   </Link>
@@ -1176,7 +1176,7 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
                     <li
                       key={item}
                       data-r
-                      className="opacity-0 flex gap-4 items-baseline py-2.5 border-b border-white/15 text-[15px]"
+                      className="opacity-0 flex gap-3 sm:gap-4 items-baseline py-1.5 sm:py-2.5 border-b border-white/15 text-[13px] sm:text-[15px]"
                     >
                       <i className="not-italic font-mono font-medium text-[10px] tracking-[0.18em] text-[#8291EA]">
                         0{idx + 1}

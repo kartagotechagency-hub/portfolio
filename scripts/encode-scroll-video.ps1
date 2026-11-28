@@ -100,10 +100,10 @@ try {
 
   if ($LASTEXITCODE -ne 0) { throw "Desktop encode failed." }
 
-  Write-Host "Encoding mobile variant (720p, yuv420p, -g 4, +faststart)..."
+  Write-Host "Encoding mobile variant (720x720 center-crop for portrait/tablet, yuv420p, -g 6, +faststart)..."
   ffmpeg -y -i $SourceVideo `
-    -vf "scale=1280:720:force_original_aspect_ratio=increase:flags=lanczos,crop=1280:720,fps=25" `
-    -c:v libx264 -pix_fmt yuv420p -crf 22 -g 4 -bf 0 `
+    -vf "scale=-2:720:flags=lanczos,crop=720:720,fps=25" `
+    -c:v libx264 -pix_fmt yuv420p -crf 24 -g 6 -bf 0 `
     -movflags +faststart -an $MobileOut
 
   if ($LASTEXITCODE -ne 0) { throw "Mobile encode failed." }
