@@ -5,12 +5,10 @@ import { ArrowRight } from "lucide-react";
 import { isValidLocale, getLocalizedPath, type Locale } from "@/lib/i18n";
 import { getDictionary } from "@/lib/dictionaries";
 import {
-  FadeIn,
   ScrollHero,
-  ScrollLine,
-  ScrollParallax,
   ScrollProgressBar,
 } from "@/components/MotionPrimitives";
+import { ServicesScrollStory } from "@/components/ServicesScrollStory";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata({
@@ -78,67 +76,12 @@ export default function ServicesPage({ params }: { params: { lang: string } }) {
         </div>
       </ScrollHero>
 
-      {/* Detailed Service Sections */}
-      <section className="bg-white">
-        {dict.servicesPage.sections.map((section, idx) => (
-          <div
-            key={section.id}
-            id={section.id}
-            className="scroll-mt-24 py-20 sm:py-24 lg:py-28"
-          >
-            <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-              {idx > 0 && <ScrollLine className="mb-16 sm:mb-20" />}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-                {/* Left Column: Title & Business Value */}
-                <FadeIn className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
-                  <span className="inline-block text-xs font-mono text-[#8291EA] mb-4">
-                    {section.index}
-                  </span>
-                  <h2 className="font-display text-3xl sm:text-4xl font-medium tracking-editorial text-[#111318] mb-5">
-                    {section.title}
-                  </h2>
-                  <p className="text-lg text-[#111318]/85 leading-relaxed mb-8">
-                    {section.summary}
-                  </p>
-
-                  <div className="p-6 bg-[#F5F5F2] border border-[#111318]/10">
-                    <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#8291EA] mb-3">
-                      {dict.servicesPage.businessValueLabel}
-                    </h3>
-                    <p className="text-sm sm:text-base text-[#777777] leading-relaxed">
-                      {section.businessValue}
-                    </p>
-                  </div>
-                </FadeIn>
-
-                {/* Right Column: Deliverables Grid */}
-                <div className="lg:col-span-7">
-                  <ScrollParallax offset={18}>
-                    <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#777777] mb-6">
-                      {dict.servicesPage.deliverablesLabel}
-                    </h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-[#111318]/12">
-                      {section.deliverables.map((item) => (
-                        <div
-                          key={item.name}
-                          className="border-r border-b border-[#111318]/12 p-7 bg-white hover:bg-[#F5F5F2]/60 transition-colors"
-                        >
-                          <h4 className="font-display text-lg font-medium text-[#111318] mb-2.5">
-                            {item.name}
-                          </h4>
-                          <p className="text-sm text-[#777777] leading-relaxed">
-                            {item.detail}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </ScrollParallax>
-                </div>
-              </div>
-            </div>
-          </div>
-        ))}
-      </section>
+      {/* Detailed Service Sections — Sticky Split-Screen Story */}
+      <ServicesScrollStory
+        sections={dict.servicesPage.sections}
+        businessValueLabel={dict.servicesPage.businessValueLabel}
+        deliverablesLabel={dict.servicesPage.deliverablesLabel}
+      />
 
       {/* Bottom CTA */}
       <section className="bg-[#111318] text-white py-20 sm:py-24">
