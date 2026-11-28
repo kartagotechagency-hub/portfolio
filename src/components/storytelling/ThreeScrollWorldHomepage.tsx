@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import * as THREE from "three";
 import type { Locale } from "@/lib/i18n";
 import { getLocalizedPath } from "@/lib/i18n";
@@ -100,7 +101,9 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
   const runwayRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const posterRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const loadBarRef = useRef<HTMLDivElement>(null);
   const veilRef = useRef<HTMLDivElement>(null);
   const brandRef = useRef<HTMLDivElement>(null);
   const hudFillRef = useRef<HTMLDivElement>(null);
@@ -141,7 +144,10 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
     let videoReady = false;
     let videoUrl: string | null = null;
     let userPrimed = false;
+    let latestTargetT = 0;
     const vid = videoRef.current;
+    const posterEl = posterRef.current;
+    const loadBarEl = loadBarRef.current;
 
     const primeVideo = () => {
       if (!vid || !isMobileViewport()) return;
@@ -174,8 +180,33 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
       const srcUrl = isMobileViewport()
         ? "/videos/world-flight-mobile.mp4"
         : "/videos/world-flight.mp4";
+
+      const readBlobWithProgress = async (res: Response): Promise<Blob> => {
+        const total = Number(res.headers.get("Content-Length") || 0);
+        if (!res.body || !total) return res.blob();
+        const reader = res.body.getReader();
+        const chunks: BlobPart[] = [];
+        let loaded = 0;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          if (cancelled) {
+            reader.cancel().catch(() => {});
+            throw new Error("cancelled");
+          }
+          if (value) {
+            chunks.push(value);
+            loaded += value.byteLength;
+            if (loadBarEl) {
+              loadBarEl.style.transform = `scaleX(${Math.min(1, loaded / total).toFixed(3)})`;
+            }
+          }
+        }
+        return new Blob(chunks, { type: "video/mp4" });
+      };
+
       fetch(srcUrl)
-        .then((r) => (r.ok ? r.blob() : Promise.reject(new Error("no-video"))))
+        .then((r) => (r.ok ? readBlobWithProgress(r) : Promise.reject(new Error("no-video"))))
         .then((blob) => {
           if (cancelled || !vid) return;
           videoUrl = URL.createObjectURL(blob);
@@ -187,20 +218,28 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
             },
             { once: true }
           );
-          vid.addEventListener(
-            "seeked",
-            () => {
-              videoActive = true;
-              vid.style.opacity = "1";
-            },
-            { once: true }
-          );
+          vid.addEventListener("seeked", () => {
+            videoActive = true;
+            vid.style.opacity = "1";
+            if (posterEl) posterEl.style.opacity = "0";
+            if (loadBarEl) loadBarEl.style.opacity = "0";
+            const eps = isMobileViewport() ? 0.02 : 0.008;
+            if (Math.abs(vid.currentTime - latestTargetT) > eps) {
+              try {
+                vid.currentTime = latestTargetT;
+              } catch {
+                // ignore
+              }
+            }
+          });
           vid.addEventListener(
             "loadeddata",
             () => {
               videoReady = true;
               videoActive = true;
               vid.style.opacity = "1";
+              if (posterEl) posterEl.style.opacity = "0";
+              if (loadBarEl) loadBarEl.style.opacity = "0";
               try {
                 vid.pause();
               } catch {
@@ -212,8 +251,12 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
           );
         })
         .catch(() => {
-          // No pre-rendered video yet; keep Three.js world active
+          // No pre-rendered video; fall back to live Three.js world
+          if (posterEl) posterEl.style.opacity = "0";
+          if (loadBarEl) loadBarEl.style.opacity = "0";
         });
+    } else if (posterEl && !reduce) {
+      posterEl.style.opacity = "0";
     }
 
     let renderer: THREE.WebGLRenderer | null = null;
@@ -868,13 +911,13 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
         });
       }
 
-      if (videoReady && vid && !vid.seeking) {
+      if (videoReady && vid) {
         const dur = vid.duration || 1;
-        const targetT = clamp(p, 0, 0.999) * dur;
+        latestTargetT = clamp(p, 0, 0.999) * dur;
         const eps = isMobileViewport() ? 0.02 : 0.008;
-        if (Math.abs(vid.currentTime - targetT) > eps) {
+        if (!vid.seeking && Math.abs(vid.currentTime - latestTargetT) > eps) {
           try {
-            vid.currentTime = targetT;
+            vid.currentTime = latestTargetT;
           } catch {
             // ignore seek error
           }
@@ -965,14 +1008,30 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
           ref={stageRef}
           className="sticky top-20 h-[calc(100svh-5rem)] overflow-hidden bg-[#111318]"
         >
-          {/* Three.js Canvas (live fallback until Blender video is present) */}
+          {/* Three.js Canvas (live fallback if video is unavailable) */}
           <canvas
             ref={canvasRef}
             className="absolute inset-0 w-full h-full block"
             aria-hidden="true"
           />
 
-          {/* Pre-rendered Blender Camera-Flight Video Layer */}
+          {/* Instant Opening Frame (prevents pop-in while video downloads) */}
+          <div
+            ref={posterRef}
+            aria-hidden="true"
+            className="absolute inset-0 transition-opacity duration-500 pointer-events-none"
+          >
+            <Image
+              src="/videos/world-poster.jpg"
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
+          </div>
+
+          {/* Pre-rendered Camera-Flight Video Layer */}
           <video
             ref={videoRef}
             muted
@@ -980,6 +1039,23 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
             preload="auto"
             aria-hidden="true"
             className="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 pointer-events-none"
+          />
+
+          {/* Subtle Hairline Video Load Progress */}
+          <div
+            ref={loadBarRef}
+            aria-hidden="true"
+            className="absolute top-0 left-0 right-0 h-[2px] z-30 origin-left scale-x-0 bg-[#8291EA]/80 transition-opacity duration-500 pointer-events-none"
+          />
+
+          {/* Unified Cinema Vignette */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 z-[8] pointer-events-none"
+            style={{
+              background:
+                "radial-gradient(ellipse at center, transparent 52%, rgba(11, 22, 38, 0.45) 100%)",
+            }}
           />
 
           {/* Brand transition veil */}
@@ -993,10 +1069,10 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
 
           {/* Bottom legibility gradient */}
           <div
-            className="absolute left-0 right-0 bottom-0 h-[62%] z-10 pointer-events-none"
+            className="absolute left-0 right-0 bottom-0 h-[66%] z-10 pointer-events-none"
             style={{
               background:
-                "linear-gradient(to top, rgba(17,19,24,0.88), rgba(17,19,24,0.35) 55%, transparent)",
+                "linear-gradient(to top, rgba(11,16,28,0.92), rgba(14,20,34,0.44) 55%, transparent)",
             }}
           />
 

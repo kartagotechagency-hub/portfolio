@@ -52,10 +52,16 @@ try {
       $durations += [double]::Parse($durRaw.Trim(), [System.Globalization.CultureInfo]::InvariantCulture)
     }
 
-    # Normalize every input to 1920x1080 cover-crop, 25fps, square pixels, yuv420p
+    # Normalize every input to 1280x720 (or 1920x1080 if any input is 1080p+) cover-crop, 25fps, yuv420p
+    $maxW = 1280
+    $maxH = 720
+    foreach ($clip in $Clips) {
+      $wRaw = ffprobe -v error -select_streams v:0 -show_entries stream=width -of default=noprint_wrappers=1:nokey=1 $clip.FullName
+      if ([int]$wRaw.Trim() -ge 1920) { $maxW = 1920; $maxH = 1080 }
+    }
     $filterParts = @()
     for ($i = 0; $i -lt $Clips.Count; $i++) {
-      $filterParts += "[${i}:v]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=25,setsar=1,format=yuv420p[v$i]"
+      $filterParts += "[${i}:v]scale=${maxW}:${maxH}:force_original_aspect_ratio=increase,crop=${maxW}:${maxH},fps=25,setsar=1,format=yuv420p[v$i]"
     }
 
     # Chain xfade transitions between normalized streams
@@ -85,10 +91,10 @@ try {
     $SourceVideo = $InputFile
   }
 
-  Write-Host "Encoding desktop master (1080p, yuv420p, -g 8, +faststart)..."
+  Write-Host "Encoding desktop master (native up to 1080p, yuv420p, -g 8, +faststart)..."
   ffmpeg -y -i $SourceVideo `
-    -vf "scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,fps=25" `
-    -c:v libx264 -pix_fmt yuv420p -crf 20 -g 8 -bf 0 `
+    -vf "scale='min(1920,iw)':'min(1080,ih)':force_original_aspect_ratio=decrease:flags=lanczos,fps=25" `
+    -c:v libx264 -pix_fmt yuv420p -crf 21 -g 8 -bf 0 `
     -movflags +faststart -an $DesktopOut
 
   if ($LASTEXITCODE -ne 0) { throw "Desktop encode failed." }
