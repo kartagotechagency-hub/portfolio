@@ -87,7 +87,9 @@ try {
     $ffmpegArgs += @(
       "-filter_complex", $filterComplex,
       "-map", "[vout]",
-      "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-preset", "medium", "-an",
+      # Near-lossless intermediate: crf 0 so the final desktop/mobile encode
+      # works from perfect quality source (no visible generation loss).
+      "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "0", "-preset", "ultrafast", "-an",
       $TempMaster
     )
 
@@ -101,7 +103,7 @@ try {
   Write-Host "Encoding desktop master (native up to 1080p, yuv420p, -g 8, +faststart)..."
   ffmpeg -y -i $SourceVideo `
     -vf "scale='min(1920,iw)':'min(1080,ih)':force_original_aspect_ratio=decrease:flags=lanczos,fps=25" `
-    -c:v libx264 -pix_fmt yuv420p -crf 21 -g 8 -bf 0 `
+    -c:v libx264 -pix_fmt yuv420p -crf 18 -g 8 -bf 2 `
     -movflags +faststart -an $DesktopOut
 
   if ($LASTEXITCODE -ne 0) { throw "Desktop encode failed." }
@@ -109,7 +111,7 @@ try {
   Write-Host "Encoding mobile variant (720x720 center-crop for portrait/tablet, yuv420p, -g 6, +faststart)..."
   ffmpeg -y -i $SourceVideo `
     -vf "scale=-2:720:flags=lanczos,crop=720:720,fps=25" `
-    -c:v libx264 -pix_fmt yuv420p -crf 24 -g 6 -bf 0 `
+    -c:v libx264 -pix_fmt yuv420p -crf 21 -g 6 -bf 2 `
     -movflags +faststart -an $MobileOut
 
   if ($LASTEXITCODE -ne 0) { throw "Mobile encode failed." }
