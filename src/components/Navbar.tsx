@@ -89,7 +89,11 @@ export function Navbar({ locale, dict }: NavbarProps) {
               >
                 {item.label}
                 {active && (
-                  <span className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#245BDB]" />
+                  <motion.span
+                    layoutId="nav-active-underline"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#245BDB]"
+                  />
                 )}
               </Link>
             );

@@ -6,7 +6,12 @@ import { isValidLocale, getLocalizedPath, locales, type Locale } from "@/lib/i18
 import { getDictionary } from "@/lib/dictionaries";
 import { projects, getProjectBySlug } from "@/data/projects";
 import { ProjectVisual } from "@/components/ProjectVisual";
-import { FadeIn } from "@/components/MotionPrimitives";
+import {
+  FadeIn,
+  ScrollHero,
+  ScrollParallax,
+  ScrollProgressBar,
+} from "@/components/MotionPrimitives";
 import { notFound } from "next/navigation";
 
 export function generateStaticParams() {
@@ -70,74 +75,72 @@ export default function CaseStudyPage({
 
   return (
     <>
+      <ScrollProgressBar />
+
       {/* Top Breadcrumb & Title */}
-      <section className="swiss-grid-bg border-b border-[#111318]/12 pt-12 pb-16 sm:pt-16 sm:pb-24">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-          <FadeIn>
-            <Link
-              href={getLocalizedPath("/work", locale)}
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#777777] hover:text-[#111318] transition-colors mb-10"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>{dict.workPage.backToWork}</span>
-            </Link>
+      <ScrollHero className="pt-12 pb-16 sm:pt-16 sm:pb-24">
+        <Link
+          href={getLocalizedPath("/work", locale)}
+          className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-white/65 hover:text-white transition-colors mb-10"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>{dict.workPage.backToWork}</span>
+        </Link>
 
-            <div className="flex flex-wrap items-center gap-4 mb-5">
-              <span className="text-xs font-mono text-[#8291EA]">
-                PROJECT {project.index}
-              </span>
-              <span className="text-xs font-mono uppercase tracking-[0.12em] text-[#777777]">
-                / {project.category[locale]}
-              </span>
-            </div>
-
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tightest leading-[1.06] text-[#111318] max-w-4xl mb-8">
-              {project.title[locale]}
-            </h1>
-
-            <p className="text-lg sm:text-xl text-[#777777] leading-relaxed max-w-3xl mb-10">
-              {project.shortDescription[locale]}
-            </p>
-
-            {/* Metadata strip */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-[#111318]/12">
-              <div>
-                <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#777777] mb-1">
-                  {dict.workPage.statusLabel}
-                </p>
-                <p className="text-sm font-medium text-[#111318]">
-                  {project.status[locale]}
-                </p>
-              </div>
-              <div className="sm:col-span-2">
-                <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#777777] mb-2">
-                  Stack & Architecture
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {project.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2.5 py-1 text-xs font-mono bg-white border border-[#111318]/12 text-[#111318]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </FadeIn>
+        <div className="flex flex-wrap items-center gap-4 mb-5">
+          <span className="text-xs font-mono text-[#8291EA]">
+            PROJECT {project.index}
+          </span>
+          <span className="text-xs font-mono uppercase tracking-[0.12em] text-white/60">
+            / {project.category[locale]}
+          </span>
         </div>
-      </section>
+
+        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tightest leading-[1.06] text-white max-w-4xl mb-8">
+          {project.title[locale]}
+        </h1>
+
+        <p className="text-lg sm:text-xl text-white/70 leading-relaxed max-w-3xl mb-10">
+          {project.shortDescription[locale]}
+        </p>
+
+        {/* Metadata strip */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/15">
+          <div>
+            <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-white/55 mb-1">
+              {dict.workPage.statusLabel}
+            </p>
+            <p className="text-sm font-medium text-white">
+              {project.status[locale]}
+            </p>
+          </div>
+          <div className="sm:col-span-2">
+            <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-white/55 mb-2">
+              Stack & Architecture
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {project.stack.map((tech) => (
+                <span
+                  key={tech}
+                  className="px-2.5 py-1 text-xs font-mono bg-white/5 border border-white/15 text-white/90"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </ScrollHero>
 
       {/* Hero Visual */}
       <section className="py-12 sm:py-16 bg-white border-b border-[#111318]/12">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-          <FadeIn>
+          <ScrollParallax offset={20}>
             <ProjectVisual
               type={project.visualType}
               mockupLabel={dict.workPage.mockupLabel}
             />
-          </FadeIn>
+          </ScrollParallax>
         </div>
       </section>
 

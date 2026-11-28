@@ -5,7 +5,12 @@ import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { isValidLocale, getLocalizedPath, type Locale } from "@/lib/i18n";
 import { getDictionary } from "@/lib/dictionaries";
-import { FadeIn } from "@/components/MotionPrimitives";
+import {
+  FadeIn,
+  ScrollHero,
+  ScrollParallax,
+  ScrollProgressBar,
+} from "@/components/MotionPrimitives";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata({
@@ -44,22 +49,20 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
 
   return (
     <>
+      <ScrollProgressBar />
+
       {/* Hero Header */}
-      <section className="swiss-grid-bg border-b border-[#111318]/12 py-20 sm:py-28">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-          <FadeIn>
-            <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-4">
-              {dict.aboutPage.eyebrow}
-            </p>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tightest leading-[1.06] text-[#111318] max-w-4xl mb-8">
-              {dict.aboutPage.title}
-            </h1>
-            <p className="text-lg sm:text-xl text-[#777777] leading-relaxed max-w-2xl">
-              {dict.aboutPage.subtitle}
-            </p>
-          </FadeIn>
-        </div>
-      </section>
+      <ScrollHero>
+        <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-4">
+          {dict.aboutPage.eyebrow}
+        </p>
+        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tightest leading-[1.06] text-white max-w-4xl mb-8">
+          {dict.aboutPage.title}
+        </h1>
+        <p className="text-lg sm:text-xl text-white/70 leading-relaxed max-w-2xl">
+          {dict.aboutPage.subtitle}
+        </p>
+      </ScrollHero>
 
       {/* Who We Are */}
       <section className="py-20 sm:py-28 bg-white border-b border-[#111318]/12">
@@ -85,7 +88,7 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
             </FadeIn>
           </div>
 
-          <FadeIn delay={0.12}>
+          <ScrollParallax offset={24}>
             <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] overflow-hidden border border-[#111318]/12 bg-[#111318]">
               <Image
                 src="/assets/images/about-office.jpg"
@@ -95,7 +98,7 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
                 className="object-cover object-center"
               />
             </div>
-          </FadeIn>
+          </ScrollParallax>
         </div>
       </section>
 

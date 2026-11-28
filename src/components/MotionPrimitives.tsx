@@ -1,7 +1,13 @@
 "use client";
 
-import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import React, { useRef } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 
 interface FadeInProps {
   children: React.ReactNode;
@@ -14,7 +20,7 @@ export function FadeIn({
   children,
   delay = 0,
   className = "",
-  yOffset = 16,
+  yOffset = 20,
 }: FadeInProps) {
   const shouldReduceMotion = useReducedMotion();
 
@@ -28,7 +34,7 @@ export function FadeIn({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{
-        duration: 0.55,
+        duration: 0.6,
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}
@@ -67,5 +73,148 @@ export function HeroReveal({
     >
       {children}
     </motion.div>
+  );
+}
+
+/**
+ * Hairline periwinkle progress bar pinned beneath the sticky navbar.
+ */
+export function ScrollProgressBar() {
+  const shouldReduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
+  if (shouldReduceMotion) {
+    return null;
+  }
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      style={{ scaleX, transformOrigin: "0% 50%" }}
+      className="fixed top-20 left-0 right-0 h-[2px] bg-[#8291EA] z-[190] pointer-events-none"
+    />
+  );
+}
+
+/**
+ * Dark obsidian cinematic hero header with scroll-linked parallax and depth fade,
+ * matching the homepage's atmospheric scroll-driven aesthetic.
+ */
+export function ScrollHero({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const shouldReduceMotion = useReducedMotion();
+  const containerRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end start"],
+  });
+
+  const y = useTransform(scrollYProgress, [0, 1], [0, 56]);
+  const opacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.25]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.97]);
+
+  return (
+    <section
+      ref={containerRef}
+      className={`relative overflow-hidden bg-[#0B1018] text-white swiss-grid-bg-dark border-b border-white/10 py-20 sm:py-28 ${className}`}
+    >
+      {/* Ambient periwinkle radial glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full opacity-25 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(130,145,234,0.42) 0%, rgba(11,16,24,0) 72%)",
+        }}
+      />
+
+      {shouldReduceMotion ? (
+        <div className="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
+          {children}
+        </div>
+      ) : (
+        <motion.div
+          style={{ y, opacity, scale }}
+          className="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 will-change-transform"
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {children}
+          </motion.div>
+        </motion.div>
+      )}
+    </section>
+  );
+}
+
+/**
+ * Scroll-scrubbed parallax & subtle scale wrapper for showcase cards and media frames.
+ */
+export function ScrollParallax({
+  children,
+  className = "",
+  offset = 28,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  offset?: number;
+}) {
+  const shouldReduceMotion = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+
+  const y = useTransform(scrollYProgress, [0, 1], [offset, -offset]);
+  const scale = useTransform(scrollYProgress, [0, 0.35, 1], [0.975, 1, 1]);
+
+  if (shouldReduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      ref={ref}
+      style={{ y, scale }}
+      className={`will-change-transform ${className}`}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * Animated architectural hairline rule that draws across on scroll.
+ */
+export function ScrollLine({ className = "" }: { className?: string }) {
+  const shouldReduceMotion = useReducedMotion();
+
+  if (shouldReduceMotion) {
+    return <div className={`h-px w-full bg-[#111318]/12 ${className}`} />;
+  }
+
+  return (
+    <motion.div
+      initial={{ scaleX: 0 }}
+      whileInView={{ scaleX: 1 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+      style={{ transformOrigin: "0% 50%" }}
+      className={`h-px w-full bg-[#111318]/15 ${className}`}
+    />
   );
 }

@@ -6,7 +6,12 @@ import { isValidLocale, getLocalizedPath, type Locale } from "@/lib/i18n";
 import { getDictionary } from "@/lib/dictionaries";
 import { projects } from "@/data/projects";
 import { ProjectVisual } from "@/components/ProjectVisual";
-import { FadeIn } from "@/components/MotionPrimitives";
+import {
+  FadeIn,
+  ScrollHero,
+  ScrollParallax,
+  ScrollProgressBar,
+} from "@/components/MotionPrimitives";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata({
@@ -45,42 +50,42 @@ export default function WorkPage({ params }: { params: { lang: string } }) {
 
   return (
     <>
-      {/* Header */}
-      <section className="swiss-grid-bg border-b border-[#111318]/12 py-20 sm:py-28">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-          <FadeIn>
-            <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-4">
-              {dict.workPage.eyebrow}
-            </p>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tightest leading-[1.06] text-[#111318] max-w-4xl mb-8">
-              {dict.workPage.title}
-            </h1>
-            <p className="text-lg sm:text-xl text-[#777777] leading-relaxed max-w-2xl">
-              {dict.workPage.subtitle}
-            </p>
-          </FadeIn>
-        </div>
-      </section>
+      <ScrollProgressBar />
 
-      {/* Project Gallery — All 7 Projects */}
+      {/* Header */}
+      <ScrollHero>
+        <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-4">
+          {dict.workPage.eyebrow}
+        </p>
+        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tightest leading-[1.06] text-white max-w-4xl mb-8">
+          {dict.workPage.title}
+        </h1>
+        <p className="text-lg sm:text-xl text-white/70 leading-relaxed max-w-2xl">
+          {dict.workPage.subtitle}
+        </p>
+      </ScrollHero>
+
+      {/* Project Gallery */}
       <section className="py-16 sm:py-24 bg-[#F5F5F2]">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 space-y-16 sm:space-y-24">
           {projects.map((project, idx) => (
             <FadeIn key={project.slug} delay={Math.min(idx * 0.04, 0.16)}>
               <article className="bg-white border border-[#111318]/12 p-6 sm:p-10 lg:p-12">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-                  {/* Visual */}
+                  {/* Visual with scroll parallax */}
                   <div className={`lg:col-span-7 ${idx % 2 !== 0 ? "lg:order-2" : ""}`}>
-                    <Link
-                      href={getLocalizedPath(`/work/${project.slug}`, locale)}
-                      className="block"
-                      aria-label={`${dict.workPage.viewCaseStudy}: ${project.title[locale]}`}
-                    >
-                      <ProjectVisual
-                        type={project.visualType}
-                        mockupLabel={dict.workPage.mockupLabel}
-                      />
-                    </Link>
+                    <ScrollParallax offset={20}>
+                      <Link
+                        href={getLocalizedPath(`/work/${project.slug}`, locale)}
+                        className="block"
+                        aria-label={`${dict.workPage.viewCaseStudy}: ${project.title[locale]}`}
+                      >
+                        <ProjectVisual
+                          type={project.visualType}
+                          mockupLabel={dict.workPage.mockupLabel}
+                        />
+                      </Link>
+                    </ScrollParallax>
                   </div>
 
                   {/* Metadata, Problem, Solution, Features, Stack */}

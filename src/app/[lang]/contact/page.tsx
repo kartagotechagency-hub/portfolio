@@ -4,7 +4,12 @@ import { Mail, Globe, Languages } from "lucide-react";
 import { isValidLocale, type Locale } from "@/lib/i18n";
 import { getDictionary } from "@/lib/dictionaries";
 import { ContactForm } from "@/components/ContactForm";
-import { FadeIn } from "@/components/MotionPrimitives";
+import {
+  FadeIn,
+  ScrollHero,
+  ScrollParallax,
+  ScrollProgressBar,
+} from "@/components/MotionPrimitives";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata({
@@ -43,21 +48,19 @@ export default function ContactPage({ params }: { params: { lang: string } }) {
 
   return (
     <>
-      <section className="swiss-grid-bg border-b border-[#111318]/12 py-20 sm:py-28">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-          <FadeIn>
-            <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-4">
-              {dict.contactPage.eyebrow}
-            </p>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tightest leading-[1.06] text-[#111318] max-w-4xl mb-8">
-              {dict.contactPage.title}
-            </h1>
-            <p className="text-lg sm:text-xl text-[#777777] leading-relaxed max-w-2xl">
-              {dict.contactPage.subtitle}
-            </p>
-          </FadeIn>
-        </div>
-      </section>
+      <ScrollProgressBar />
+
+      <ScrollHero>
+        <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-4">
+          {dict.contactPage.eyebrow}
+        </p>
+        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tightest leading-[1.06] text-white max-w-4xl mb-8">
+          {dict.contactPage.title}
+        </h1>
+        <p className="text-lg sm:text-xl text-white/70 leading-relaxed max-w-2xl">
+          {dict.contactPage.subtitle}
+        </p>
+      </ScrollHero>
 
       <section className="py-16 sm:py-24 bg-[#F5F5F2]">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -112,9 +115,9 @@ export default function ContactPage({ params }: { params: { lang: string } }) {
           </FadeIn>
 
           {/* Right: Inquiry Form */}
-          <FadeIn delay={0.08} className="lg:col-span-8">
+          <ScrollParallax offset={14} className="lg:col-span-8">
             <ContactForm dict={dict.contactPage.form} />
-          </FadeIn>
+          </ScrollParallax>
         </div>
       </section>
     </>
