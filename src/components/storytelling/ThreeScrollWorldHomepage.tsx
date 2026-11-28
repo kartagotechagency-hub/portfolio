@@ -424,51 +424,72 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
         return g;
       };
 
-      function person(
+      const loader = new THREE.TextureLoader();
+      const loadPersonTex = (path: string) => {
+        const t = track(loader.load(path));
+        t.colorSpace = THREE.SRGBColorSpace;
+        return t;
+      };
+      const PTEX = {
+        stressed: loadPersonTex("/images/people/stressed-worker.png"),
+        presenter: loadPersonTex("/images/people/presenter.png"),
+        worker1: loadPersonTex("/images/people/worker-1.png"),
+        worker2: loadPersonTex("/images/people/worker-2.png"),
+        collab: loadPersonTex("/images/people/collaborator.png"),
+      };
+      const shadowGeo = track(new THREE.CircleGeometry(0.42, 20));
+      const shadowMat = track(
+        new THREE.MeshBasicMaterial({ color: 0x090c12, transparent: true, opacity: 0.34, depthWrite: false })
+      );
+      const billboards: THREE.Object3D[] = [];
+
+      function realPerson(
+        tex: THREE.Texture,
         x: number,
         z: number,
         o: {
-          ry?: number;
-          shirt?: number;
-          pants?: number;
-          hair?: number;
-          sit?: number;
-          pose?: [number[], number[]];
+          y?: number;
+          height?: number;
+          aspect?: number;
+          flipX?: boolean;
+          shadow?: boolean;
+          billboard?: boolean;
         } = {}
       ) {
         const g = new THREE.Group();
-        g.position.set(x, 0, z);
-        g.rotation.y = o.ry || 0;
+        g.position.set(x, o.y || 0, z);
         S.add(g);
-        const sh = o.shirt || 0xeef1f6;
-        const skin = 0xe6c29c;
-        const sit = o.sit ? -0.45 : 0;
-        if (!o.sit) {
-          add(Cy, M(o.pants || 0x2d4366, 0, 0.75, 0.05), -0.14, 0.44, 0, 0.13, 0.88, 0.13, g);
-          add(Cy, M(o.pants || 0x2d4366, 0, 0.75, 0.05), 0.14, 0.44, 0, 0.13, 0.88, 0.13, g);
-        }
-        // Torso + shoulders
-        box(0.58, 0.82, 0.32, 0, 1.25 + sit, 0, sh, 0, g, 0.7, 0.05);
-        add(Cy, M(skin, 0, 0.6, 0), 0, 1.7, 0, 0.09, 0.14, 0.09, g);
-        // Head
-        add(Sp, M(skin, 0, 0.55, 0), 0, 1.92 + sit, 0, 0.21, 0.23, 0.21, g);
-        // Hair crown
-        add(Sp, M(o.hair || 0x261810, 0, 0.8, 0.05), 0, 2.04 + sit, -0.02, 0.22, 0.16, 0.22, g);
 
-        const arm = (sx: number, rx: number, rz: number) => {
-          const a = new THREE.Group();
-          a.position.set(sx * 0.37, 1.58 + sit, 0);
-          a.rotation.set(rx, 0, rz);
-          add(Cy, M(sh, 0, 0.7, 0.05), 0, -0.32, 0, 0.085, 0.64, 0.085, a);
-          add(Sp, M(skin, 0, 0.55, 0), 0, -0.68, 0, 0.085, 0.085, 0.085, a);
-          g.add(a);
-        };
-        const P = o.pose || [
-          [0, 0.1],
-          [0, -0.1],
-        ];
-        arm(-1, P[0][0], P[0][1]);
-        arm(1, P[1][0], P[1][1]);
+        const h = o.height || 1.82;
+        const w = h * (o.aspect || 0.72);
+        const geo = track(new THREE.PlaneGeometry(w, h));
+        if (o.flipX) {
+          geo.scale(-1, 1, 1);
+        }
+        const mat = track(
+          new THREE.MeshStandardMaterial({
+            map: tex,
+            transparent: true,
+            alphaTest: 0.14,
+            side: THREE.DoubleSide,
+            roughness: 0.82,
+            metalness: 0.02,
+          })
+        );
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.y = h / 2;
+        g.add(mesh);
+
+        if (o.shadow !== false) {
+          const sh = new THREE.Mesh(shadowGeo, shadowMat);
+          sh.rotation.x = -Math.PI / 2;
+          sh.position.y = 0.015;
+          g.add(sh);
+        }
+
+        if (o.billboard !== false) {
+          billboards.push(g);
+        }
         return g;
       }
 
@@ -556,12 +577,12 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
       );
       add(Bx, M(0x15181c, 0, 0.35, 0.4), 2.1, 1.03, 1.2, 0.35, 0.1, 0.6);
       add(Sp, phoneM, 2.1, 1.15, 1.2, 0.1, 0.1, 0.1);
-      person(0, -0.2, { sit: 1, pose: [[0, 0.05], [-2.7, -0.2]] });
+      realPerson(PTEX.stressed, 0, -0.15, { y: 0.48, height: 1.48, aspect: 0.72, shadow: false });
 
       // Zone 2: the dashboard command wall
       box(0.25, 4.6, 0.25, 6.5, 2.3, -24, 0x1a2333, 0, undefined, 0.3, 0.8);
       screen(8.2, 4.6, 6.4, 3.0, -24, -1.22, DT[0]);
-      person(1.1, -24, { ry: 1.08, shirt: 0xdce4f2, pose: [[0, 0.1], [-1.35, -0.15]] });
+      realPerson(PTEX.presenter, 1.1, -24, { height: 1.88, aspect: 0.74 });
 
       // Zone 3: a connected team
       const pulses: Array<{ c: THREE.QuadraticBezierCurve3; pm: THREE.Mesh; o: number }> = [];
@@ -608,20 +629,17 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
       ).forEach((q, i) => {
         desk(q[0], q[1], 2.4, 0x9b7a58);
         chair(q[0], q[1] + 1.6);
-        person(q[0], q[1] + 1.6, {
-          sit: 1,
-          ry: Math.PI,
-          shirt: [0x2f7fb5, 0x3a8f6a, 0x20242b, 0xc9b48a, 0x7a6fb0][i % 5],
-          hair: [0x2a1a12, 0x1a1a1a, 0x5a3a22][i % 3],
-          pose: [
-            [-1.1, 0.1],
-            [-1.1, -0.1],
-          ],
+        realPerson(i % 2 === 0 ? PTEX.worker1 : PTEX.worker2, q[0], q[1] + 1.35, {
+          y: 0.56,
+          height: 1.35,
+          aspect: 0.75,
+          flipX: i % 3 === 0,
+          shadow: false,
         });
         screen(1.35, 0.82, q[0], 1.65, q[1] - 0.1, 0, DT[i % 3]);
         link([q[0], 2.2, q[1]], [0, 5.95, -57], 3, tubeM);
       });
-      person(0, -48, { pose: [[-1.2, 0.9], [-1.2, -0.9]] });
+      realPerson(PTEX.collab, 0, -48, { height: 1.88, aspect: 0.68 });
 
       // Zone 4: collaboration
       add(Cy, M(0xb48c5c, 0, 0.42, 0.1), 0, 0.95, -74, 2.25, 0.12, 2.25);
@@ -642,20 +660,10 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
         const an = Math.PI * (a[0] + 0.15);
         const x = 3.05 * Math.cos(an);
         const z = -74 + 3.05 * Math.sin(an);
-        person(x, z, {
-          ry: Math.atan2(-x, -(z + 74)),
-          shirt: a[1],
-          hair: a[2],
-          pose:
-            i === 0
-              ? [
-                  [-0.9, 0.1],
-                  [-1.3, -0.2],
-                ]
-              : [
-                  [-0.6, 0.1],
-                  [-0.7, -0.1],
-                ],
+        realPerson(i % 2 === 0 ? PTEX.collab : PTEX.presenter, x, z, {
+          height: 1.82 + (i % 2) * 0.06,
+          aspect: i % 2 === 0 ? 0.68 : 0.74,
+          flipX: i >= 2,
         });
         box(0.5, 0.03, 0.35, x * 0.6, 1.03, -74 + (z + 74) * 0.6, 0x7bd88f, 0x1f5936, undefined, 0.3, 0.2);
       });
@@ -705,7 +713,7 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
       add(Sp, track(new THREE.MeshBasicMaterial({ color: 0xffcf7a })), 0, 11.7, -114, 0.85, 0.85, 0.85);
       nodes.forEach((n) => link(n, [0, 11.7, -114], 5, tubeM2));
       for (let i = 0; i < 3; i++) link(nodes[i], nodes[i + 1], 3, tubeM2);
-      person(0, -96, { ry: 0.25, pose: [[0, 0.1], [-0.5, -0.5]] });
+      realPerson(PTEX.collab, 0, -96, { height: 1.88, aspect: 0.68, flipX: true });
 
       // Smooth continuous Catmull-Rom camera path & lookAt path
       const camCurve = new THREE.CatmullRomCurve3(
@@ -785,6 +793,9 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
           camPosTmp.y += Math.cos(tm * 0.6) * 0.05 * (1 - u * 0.5);
           cam.position.copy(camPosTmp);
           cam.lookAt(lookPosTmp);
+          billboards.forEach((b) => {
+            b.rotation.y = Math.atan2(cam.position.x - b.position.x, cam.position.z - b.position.z);
+          });
 
           const warm = ease(clamp((p - 0.3) / 0.3));
           const bgHex = kf(BG, p);
