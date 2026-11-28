@@ -215,9 +215,11 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
 
     let renderer: THREE.WebGLRenderer | null = null;
     try {
-      renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+      renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: "high-performance" });
       renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.06;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileViewport() ? 1.5 : 2));
     } catch {
       renderer = null;
       stage.style.background = "linear-gradient(160deg,#142B52,#111318)";
@@ -231,38 +233,50 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
 
     const buildWorld = (R: THREE.WebGLRenderer) => {
       const S = new THREE.Scene();
-      const cam = new THREE.PerspectiveCamera(50, 1, 0.1, 240);
-      S.fog = new THREE.Fog(0x6b737a, 16, 80);
-      S.background = new THREE.Color(0x6b737a);
+      const cam = new THREE.PerspectiveCamera(50, 1, 0.1, 260);
+      S.fog = new THREE.FogExp2(0x4b535c, 0.018);
+      S.background = new THREE.Color(0x4b535c);
 
-      const hemi = new THREE.HemisphereLight(0xffffff, 0x5a6470, 0.6);
+      // Architectural lighting rig
+      const hemi = new THREE.HemisphereLight(0xeef4ff, 0x2c3440, 0.75);
       S.add(hemi);
-      const sun = new THREE.DirectionalLight(0xfff0d8, 0);
-      sun.position.set(14, 30, -40);
+      const sun = new THREE.DirectionalLight(0xfff1dc, 0);
+      sun.position.set(18, 34, -45);
       S.add(sun);
+      const rim = new THREE.DirectionalLight(0x8291ea, 0.35);
+      rim.position.set(-14, 18, 12);
+      S.add(rim);
 
       const zl = [
-        [0x9fb4c8, 0],
-        [0x7fb0ff, -24],
-        [0xffe2b8, -50],
-        [0xffe2b8, -73],
-        [0xffeccc, -96],
+        [0xaac0d6, 0, 1.4],
+        [0x6f9fff, -24, 2.2],
+        [0xffdfb3, -55, 2.4],
+        [0xffe4bc, -74, 2.5],
+        [0xffe8c8, -102, 2.8],
       ].map((a) => {
-        const l = new THREE.PointLight(a[0], 0, 40, 2);
-        l.position.set(0, 6, a[1]);
+        const l = new THREE.PointLight(a[0], 0, 46, 1.7);
+        l.position.set(0, 7.2, a[1]);
         S.add(l);
         return l;
       });
 
       const Bx = track(new THREE.BoxGeometry(1, 1, 1));
-      const Cy = track(new THREE.CylinderGeometry(1, 1, 1, 14));
-      const Sp = track(new THREE.SphereGeometry(1, 16, 12));
-      const mats: Record<string, THREE.MeshLambertMaterial> = {};
+      const Cy = track(new THREE.CylinderGeometry(1, 1, 1, 18));
+      const Sp = track(new THREE.SphereGeometry(1, 18, 14));
+      const mats: Record<string, THREE.MeshStandardMaterial> = {};
 
-      const M = (c: number, e = 0) => {
-        const k = `${c}|${e}`;
+      const M = (c: number, e = 0, r = 0.65, m = 0.08, ei = 1) => {
+        const k = `${c}|${e}|${r}|${m}|${ei}`;
         if (!mats[k]) {
-          mats[k] = track(new THREE.MeshLambertMaterial({ color: c, emissive: e }));
+          mats[k] = track(
+            new THREE.MeshStandardMaterial({
+              color: c,
+              emissive: e,
+              emissiveIntensity: e ? ei : 0,
+              roughness: r,
+              metalness: m,
+            })
+          );
         }
         return mats[k];
       };
@@ -294,40 +308,92 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
         z: number,
         c: number,
         e = 0,
-        p?: THREE.Object3D
-      ) => add(Bx, M(c, e), x, y, z, w, h, d, p);
+        p?: THREE.Object3D,
+        r = 0.65,
+        m = 0.08
+      ) => add(Bx, M(c, e, r, m), x, y, z, w, h, d, p);
 
-      const fm = track(new THREE.MeshLambertMaterial({ color: 0x5d6166 }));
-      add(Bx, fm, 0, -0.1, -60, 44, 0.2, 190);
+      // Continuous architectural floor + subtle runway guide rails
+      const fm = track(new THREE.MeshStandardMaterial({ color: 0x3b4048, roughness: 0.72, metalness: 0.14 }));
+      add(Bx, fm, 0, -0.1, -60, 56, 0.2, 210);
+      // Subtle floor trim strips guiding eye forward
+      [-11.5, 11.5].forEach((rx) => {
+        box(0.08, 0.02, 170, rx, 0.01, -55, 0x8291ea, 0x2b3975, undefined, 0.3, 0.4);
+      });
 
+      // Architectural ceiling/portal ribs framing the journey
+      [-8, -16, -34, -44, -66, -84].forEach((rz, idx) => {
+        const ribCol = idx < 2 ? 0x545960 : 0x263246;
+        box(0.35, 8.2, 0.45, -12, 4.1, rz, ribCol, 0, undefined, 0.4, 0.35);
+        box(0.35, 8.2, 0.45, 12, 4.1, rz, ribCol, 0, undefined, 0.4, 0.35);
+        box(24.4, 0.35, 0.45, 0, 8.1, rz, ribCol, 0, undefined, 0.4, 0.35);
+      });
+
+      // High-res CanvasTexture UI dashboards
       const dash = (k: number) => {
         const c = document.createElement("canvas");
-        c.width = 512;
-        c.height = 288;
+        c.width = 640;
+        c.height = 360;
         const x = c.getContext("2d")!;
-        x.fillStyle = "#0f1c33";
-        x.fillRect(0, 0, 512, 288);
+        const grad = x.createLinearGradient(0, 0, 0, 360);
+        grad.addColorStop(0, "#0b1528");
+        grad.addColorStop(1, "#111f3a");
+        x.fillStyle = grad;
+        x.fillRect(0, 0, 640, 360);
+
+        // Top window bar
+        x.fillStyle = "#17294d";
+        x.fillRect(0, 0, 640, 32);
         x.fillStyle = "#8291EA";
-        x.fillRect(0, 0, 512, 22);
-        ["#3aa6b9", "#8291EA", "#ffcf7a", "#7bd88f"].forEach((q, i) => {
-          x.fillStyle = q;
-          x.fillRect(16 + i * 122, 36, 110, 46);
+        x.fillRect(0, 30, 640, 2);
+        ["#ff6b6b", "#ffcf7a", "#7bd88f"].forEach((dot, i) => {
+          x.fillStyle = dot;
+          x.beginPath();
+          x.arc(20 + i * 16, 16, 4, 0, Math.PI * 2);
+          x.fill();
         });
+
+        // KPI cards
+        ["#245BDB", "#8291EA", "#3aa6b9", "#7bd88f"].forEach((q, i) => {
+          x.fillStyle = "rgba(255,255,255,0.05)";
+          x.fillRect(20 + i * 152, 48, 140, 62);
+          x.fillStyle = q;
+          x.fillRect(20 + i * 152, 48, 140, 4);
+          x.fillStyle = "rgba(255,255,255,0.85)";
+          x.fillRect(32 + i * 152, 66, 56 + ((i * 17) % 30), 10);
+          x.fillStyle = "rgba(255,255,255,0.3)";
+          x.fillRect(32 + i * 152, 86, 84, 6);
+        });
+
+        // Subtle chart grid
+        x.strokeStyle = "rgba(255,255,255,0.07)";
+        x.lineWidth = 1;
+        for (let gy = 140; gy <= 320; gy += 45) {
+          x.beginPath();
+          x.moveTo(24, gy);
+          x.lineTo(616, gy);
+          x.stroke();
+        }
+
+        // Bar series
+        x.fillStyle = "rgba(58, 166, 185, 0.55)";
+        for (let i = 0; i < 10; i++) {
+          const h = 28 + ((i * 39 + k * 23) % 95);
+          x.fillRect(32 + i * 58, 332 - h, 30, h);
+        }
+
+        // Trend line
         x.strokeStyle = "#ffcf7a";
-        x.lineWidth = 5;
+        x.lineWidth = 4;
         x.beginPath();
-        [0.7, 0.6, 0.66, 0.45, 0.5, 0.3, 0.36, 0.12].forEach((v, i) => {
-          const px = 24 + i * 66;
-          const py = 110 + (v + k * 0.05) * 150;
+        [0.78, 0.68, 0.72, 0.5, 0.54, 0.34, 0.38, 0.16].forEach((v, i) => {
+          const px = 44 + i * 78;
+          const py = 135 + (v + k * 0.04) * 165;
           if (i) x.lineTo(px, py);
           else x.moveTo(px, py);
         });
         x.stroke();
-        x.fillStyle = "#3aa6b9";
-        for (let i = 0; i < 8; i++) {
-          const h = 20 + ((i * 37 + k * 19) % 70);
-          x.fillRect(24 + i * 62, 280 - h, 38, h);
-        }
+
         const t = track(new THREE.CanvasTexture(c));
         t.colorSpace = THREE.SRGBColorSpace;
         return t;
@@ -348,7 +414,7 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
         g.position.set(x, y, z);
         g.rotation.y = ry;
         S.add(g);
-        add(Bx, M(0x10151c), 0, 0, 0, w + 0.15, h + 0.15, 0.12, g);
+        add(Bx, M(0x161c26, 0, 0.25, 0.7), 0, 0, 0, w + 0.18, h + 0.18, 0.12, g);
         const s = new THREE.Mesh(
           track(new THREE.PlaneGeometry(w, h)),
           track(new THREE.MeshBasicMaterial({ map: tx }))
@@ -374,39 +440,27 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
         g.position.set(x, 0, z);
         g.rotation.y = o.ry || 0;
         S.add(g);
-        const sh = o.shirt || 0xf2f2f2;
-        const skin = 0xe9c9a3;
+        const sh = o.shirt || 0xeef1f6;
+        const skin = 0xe6c29c;
         const sit = o.sit ? -0.45 : 0;
-        if (!o.sit) box(0.5, 0.85, 0.3, 0, 0.42, 0, o.pants || 0x35507a, 0, g);
-        box(0.62, 0.85, 0.36, 0, 1.25 + sit, 0, sh, 0, g);
-        add(Sp, M(skin), 0, 1.9 + sit, 0, 0.22, 0.24, 0.22, g);
-        [
-          [-0.12, 0.1],
-          [0.12, 0.1],
-          [0, 0.16],
-          [-0.18, 0],
-          [0.18, 0],
-          [0, 0.04],
-          [0, 0.1],
-        ].forEach((h, i) =>
-          add(
-            Sp,
-            M(o.hair || 0x2a1a12),
-            h[0],
-            2.05 + sit + h[1] - (i > 4 ? -0.1 : 0),
-            i % 2 ? -0.06 : 0.04,
-            0.11,
-            0.11,
-            0.11,
-            g
-          )
-        );
+        if (!o.sit) {
+          add(Cy, M(o.pants || 0x2d4366, 0, 0.75, 0.05), -0.14, 0.44, 0, 0.13, 0.88, 0.13, g);
+          add(Cy, M(o.pants || 0x2d4366, 0, 0.75, 0.05), 0.14, 0.44, 0, 0.13, 0.88, 0.13, g);
+        }
+        // Torso + shoulders
+        box(0.58, 0.82, 0.32, 0, 1.25 + sit, 0, sh, 0, g, 0.7, 0.05);
+        add(Cy, M(skin, 0, 0.6, 0), 0, 1.7, 0, 0.09, 0.14, 0.09, g);
+        // Head
+        add(Sp, M(skin, 0, 0.55, 0), 0, 1.92 + sit, 0, 0.21, 0.23, 0.21, g);
+        // Hair crown
+        add(Sp, M(o.hair || 0x261810, 0, 0.8, 0.05), 0, 2.04 + sit, -0.02, 0.22, 0.16, 0.22, g);
+
         const arm = (sx: number, rx: number, rz: number) => {
           const a = new THREE.Group();
-          a.position.set(sx * 0.4, 1.6 + sit, 0);
+          a.position.set(sx * 0.37, 1.58 + sit, 0);
           a.rotation.set(rx, 0, rz);
-          add(Cy, M(sh), 0, -0.34, 0, 0.09, 0.68, 0.09, a);
-          add(Sp, M(skin), 0, -0.72, 0, 0.09, 0.09, 0.09, a);
+          add(Cy, M(sh, 0, 0.7, 0.05), 0, -0.32, 0, 0.085, 0.64, 0.085, a);
+          add(Sp, M(skin, 0, 0.55, 0), 0, -0.68, 0, 0.085, 0.085, 0.085, a);
           g.add(a);
         };
         const P = o.pose || [
@@ -418,27 +472,30 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
         return g;
       }
 
-      const desk = (x: number, z: number, w = 2.4) => {
-        box(w, 0.1, 1.1, x, 0.95, z, 0x8b6b4a);
+      const desk = (x: number, z: number, w = 2.4, wood = 0x8d6c4c) => {
+        box(w, 0.08, 1.15, x, 0.95, z, wood, 0, undefined, 0.48, 0.08);
         [
           [-1, -1],
           [1, -1],
           [-1, 1],
           [1, 1],
         ].forEach((q) =>
-          box(0.1, 0.9, 0.1, x + q[0] * (w / 2 - 0.1), 0.47, z + q[1] * 0.45, 0x4a3a2a)
+          box(0.08, 0.9, 0.08, x + q[0] * (w / 2 - 0.12), 0.47, z + q[1] * 0.46, 0x252b34, 0, undefined, 0.35, 0.6)
         );
       };
       const chair = (x: number, z: number) => {
-        box(0.7, 0.1, 0.7, x, 0.55, z, 0x2a2f38);
-        box(0.7, 0.8, 0.1, x, 0.95, z + 0.35, 0x2a2f38);
+        box(0.68, 0.09, 0.68, x, 0.54, z, 0x232830, 0, undefined, 0.6, 0.15);
+        box(0.66, 0.78, 0.09, x, 0.94, z + 0.33, 0x232830, 0, undefined, 0.6, 0.15);
+        add(Cy, M(0x3a404a, 0, 0.3, 0.75), x, 0.27, z, 0.05, 0.5, 0.05);
       };
 
-      // Zone 1: the manual office
+      // Zone 1: the manual office (cool, cluttered, fluorescent overhead)
       [
         [-11, -3],
         [3, 11],
-      ].forEach((a) => box(8, 6, 0.3, (a[0] + a[1]) / 2, 3, -6, 0x8c8f93));
+      ].forEach((a) => box(8, 6.2, 0.3, (a[0] + a[1]) / 2, 3.1, -6, 0x797e85, 0, undefined, 0.85, 0.05));
+      // Overhead fluorescent light bar
+      box(5.5, 0.12, 0.5, 0, 6.2, 0.2, 0xdce7f5, 0x9ab8d9, undefined, 0.2, 0.1);
       for (let i = 0; i < 16; i++) {
         box(
           0.4,
@@ -447,13 +504,17 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
           -9.5 + (i % 8) * 0.9,
           3 + Math.floor(i / 8) * 0.7,
           -5.82,
-          i % 3 ? 0xf2d95c : 0xf29bb4
+          i % 3 ? 0xf2d95c : 0xf29bb4,
+          0,
+          undefined,
+          0.9,
+          0
         );
       }
-      desk(0, 1.2, 3.4);
+      desk(0, 1.2, 3.6, 0x7b634b);
       chair(0, -0.9);
-      box(0.8, 0.05, 0.55, 0, 1.03, 1.1, 0x20242b);
-      box(0.8, 0.5, 0.05, 0, 1.3, 0.85, 0x20242b).rotation.x = -0.2;
+      box(0.85, 0.05, 0.55, 0, 1.02, 1.1, 0x20242b, 0, undefined, 0.35, 0.5);
+      box(0.85, 0.52, 0.05, 0, 1.3, 0.85, 0x20242b, 0, undefined, 0.35, 0.5).rotation.x = -0.2;
       [-1.5, -1.1, 1.1, 1.5, -0.6, 0.7].forEach((x, i) =>
         box(
           0.5,
@@ -462,7 +523,11 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
           x,
           1 + 0.1 + ((i * 37) % 7) * 0.06,
           1.1 + ((i % 2) - 0.5) * 0.3,
-          0xf1efe8
+          0xeae7df,
+          0,
+          undefined,
+          0.92,
+          0
         )
       );
       for (let i = 0; i < 18; i++) {
@@ -473,23 +538,30 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
           -4 + ((i * 53) % 80) / 10,
           0.02,
           2 + ((i * 29) % 40) / 10,
-          0xf1efe8
+          0xeae7df,
+          0,
+          undefined,
+          0.92,
+          0
         );
         m.rotation.y = i;
       }
-      box(1, 2, 0.8, -6, 1, -4.8, 0x6a7077);
-      box(1, 2, 0.8, -7.2, 1, -4.8, 0x6a7077);
-      box(1, 2, 0.8, 6, 1, -4.8, 0x6a7077);
+      // Filing cabinets with drawer seams
+      [-7.2, -6, 6].forEach((cx) => {
+        box(1, 2.1, 0.85, cx, 1.05, -4.8, 0x5c636b, 0, undefined, 0.45, 0.5);
+        [0.5, 1.05, 1.6].forEach((dy) => box(0.88, 0.04, 0.04, cx, dy, -4.36, 0x2b3036));
+      });
       const phoneM = track(
-        new THREE.MeshLambertMaterial({ color: 0xaa2222, emissive: 0xff3b30 })
+        new THREE.MeshStandardMaterial({ color: 0xaa2222, emissive: 0xff3b30, roughness: 0.3, metalness: 0.2 })
       );
-      add(Bx, M(0x15181c), 2.1, 1.04, 1.2, 0.35, 0.1, 0.6);
+      add(Bx, M(0x15181c, 0, 0.35, 0.4), 2.1, 1.03, 1.2, 0.35, 0.1, 0.6);
       add(Sp, phoneM, 2.1, 1.15, 1.2, 0.1, 0.1, 0.1);
       person(0, -0.2, { sit: 1, pose: [[0, 0.05], [-2.7, -0.2]] });
 
-      // Zone 2: the dashboard
-      screen(7.5, 4.2, 6.5, 2.9, -24, -1.25, DT[0]);
-      person(1.2, -24, { ry: 1.1, pose: [[0, 0.1], [-1.35, -0.15]] });
+      // Zone 2: the dashboard command wall
+      box(0.25, 4.6, 0.25, 6.5, 2.3, -24, 0x1a2333, 0, undefined, 0.3, 0.8);
+      screen(8.2, 4.6, 6.4, 3.0, -24, -1.22, DT[0]);
+      person(1.1, -24, { ry: 1.08, shirt: 0xdce4f2, pose: [[0, 0.1], [-1.35, -0.15]] });
 
       // Zone 3: a connected team
       const pulses: Array<{ c: THREE.QuadraticBezierCurve3; pm: THREE.Mesh; o: number }> = [];
@@ -509,7 +581,7 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
           new THREE.Vector3((a[0] + b[0]) / 2, Math.max(a[1], b[1]) + lift, (a[2] + b[2]) / 2),
           new THREE.Vector3(...b)
         );
-        const t = new THREE.Mesh(track(new THREE.TubeGeometry(c, 24, 0.05, 6, false)), mat);
+        const t = new THREE.Mesh(track(new THREE.TubeGeometry(c, 24, 0.045, 6, false)), mat);
         S.add(t);
         const pm = new THREE.Mesh(Sp, pulseMat);
         pm.scale.setScalar(0.14);
@@ -518,7 +590,9 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
         return t;
       };
 
-      add(Sp, track(new THREE.MeshBasicMaterial({ color: 0xffcf7a })), 0, 6, -57, 0.5, 0.5, 0.5);
+      // Central overhead data hub
+      add(Cy, M(0x1f2d47, 0, 0.3, 0.8), 0, 6.2, -57, 0.7, 0.25, 0.7);
+      add(Sp, track(new THREE.MeshBasicMaterial({ color: 0xffcf7a })), 0, 5.95, -57, 0.45, 0.45, 0.45);
       (
         [
           [-5.3, -60],
@@ -532,7 +606,7 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
           [7, -54],
         ] as Array<[number, number]>
       ).forEach((q, i) => {
-        desk(q[0], q[1], 2.4);
+        desk(q[0], q[1], 2.4, 0x9b7a58);
         chair(q[0], q[1] + 1.6);
         person(q[0], q[1] + 1.6, {
           sit: 1,
@@ -544,15 +618,18 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
             [-1.1, -0.1],
           ],
         });
-        screen(1.3, 0.8, q[0], 1.65, q[1] - 0.1, 0, DT[i % 3]);
-        link([q[0], 2.2, q[1]], [0, 6, -57], 3, tubeM);
+        screen(1.35, 0.82, q[0], 1.65, q[1] - 0.1, 0, DT[i % 3]);
+        link([q[0], 2.2, q[1]], [0, 5.95, -57], 3, tubeM);
       });
       person(0, -48, { pose: [[-1.2, 0.9], [-1.2, -0.9]] });
 
       // Zone 4: collaboration
-      add(Cy, M(0xb08a5a), 0, 0.95, -74, 2.1, 0.12, 2.1);
-      add(Cy, M(0x4a3a2a), 0, 0.5, -74, 0.3, 0.9, 0.3);
-      screen(4.2, 2.4, 0, 2.6, -79, 0, DT[1]);
+      add(Cy, M(0xb48c5c, 0, 0.42, 0.1), 0, 0.95, -74, 2.25, 0.12, 2.25);
+      add(Cy, M(0x28303b, 0, 0.35, 0.7), 0, 0.48, -74, 0.34, 0.92, 0.34);
+      // Warm pendant lamp above conference table
+      add(Cy, M(0x1f2530, 0, 0.3, 0.8), 0, 5.2, -74, 0.04, 2.2, 0.04);
+      add(Cy, M(0xffdfb3, 0xffe4bc, 0.2, 0.1, 0.6), 0, 4.05, -74, 0.75, 0.16, 0.75);
+      screen(4.6, 2.6, 0, 2.65, -79.2, 0, DT[1]);
       (
         [
           [0.85, 0xf2f2f2, 0x2a1a12],
@@ -563,8 +640,8 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
         ] as Array<[number, number, number]>
       ).forEach((a, i) => {
         const an = Math.PI * (a[0] + 0.15);
-        const x = 3 * Math.cos(an);
-        const z = -74 + 3 * Math.sin(an);
+        const x = 3.05 * Math.cos(an);
+        const z = -74 + 3.05 * Math.sin(an);
         person(x, z, {
           ry: Math.atan2(-x, -(z + 74)),
           shirt: a[1],
@@ -580,7 +657,7 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
                   [-0.7, -0.1],
                 ],
         });
-        box(0.5, 0.03, 0.35, x * 0.6, 1.03, -74 + (z + 74) * 0.6, 0x7bd88f, 0x1a4a2a);
+        box(0.5, 0.03, 0.35, x * 0.6, 1.03, -74 + (z + 74) * 0.6, 0x7bd88f, 0x1f5936, undefined, 0.3, 0.2);
       });
 
       // Zone 5: a district of different industries
@@ -590,57 +667,77 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
         new THREE.MeshBasicMaterial({ color: 0x8291ea, transparent: true, opacity: 0 })
       );
       const bld = (x: number, w: number, h: number, c: number) => {
-        box(w, h, 5, x, h / 2, -106, c);
-        box(w + 0.3, 0.3, 5.3, x, h + 0.15, -106, 0xdfe3e8);
+        box(w, h, 5.2, x, h / 2, -106, c, 0, undefined, 0.55, 0.12);
+        box(w + 0.35, 0.3, 5.5, x, h + 0.15, -106, 0xdfe3e8, 0, undefined, 0.4, 0.3);
       };
-      bld(-10.5, 6, 4, 0xd9c3a0);
+      // Retail
+      bld(-10.5, 6, 4.1, 0xd9c3a0);
       for (let i = 0; i < 7; i++) {
-        box(0.86, 0.5, 1.4, -13 + i * 0.86, 3, -103.2, i % 2 ? 0xffffff : 0x2f7fb5);
+        box(0.86, 0.5, 1.4, -13 + i * 0.86, 3, -103.1, i % 2 ? 0xffffff : 0x2f7fb5);
       }
-      box(2, 0.8, 0.1, -10.5, 4.5, -103.4, 0xff9f43, 0xff7a1a);
+      box(2.2, 0.75, 0.12, -10.5, 4.5, -103.3, 0xff9f43, 0xff7a1a);
 
-      bld(-3.5, 6, 3.6, 0xcfe3ee);
-      box(5, 2, 0.1, -3.5, 1.6, -103.4, 0x9fd0ea, 0x2b5a74);
-      [-1, 0, 1].forEach((k) => box(1.3, 0.12, 0.5, -3.5 + k * 1.6, 1.2 + (k + 1) * 0.3, -103, 0x6a7077));
+      // Hospitality / Glass
+      bld(-3.5, 6, 3.7, 0xcfe3ee);
+      box(5, 2, 0.12, -3.5, 1.6, -103.3, 0x9fd0ea, 0x2b5a74, undefined, 0.15, 0.4);
+      [-1, 0, 1].forEach((k) => box(1.3, 0.12, 0.5, -3.5 + k * 1.6, 1.2 + (k + 1) * 0.3, -102.9, 0x6a7077));
 
-      bld(3.5, 6, 4.2, 0xf4f6f8);
-      box(0.5, 1.8, 0.1, 3.5, 2.6, -103.4, 0x3aa68a, 0x1a6a55);
-      box(1.8, 0.5, 0.1, 3.5, 2.6, -103.4, 0x3aa68a, 0x1a6a55);
+      // Healthcare
+      bld(3.5, 6, 4.3, 0xf4f6f8);
+      box(0.5, 1.8, 0.12, 3.5, 2.6, -103.3, 0x3aa68a, 0x1a6a55);
+      box(1.8, 0.5, 0.12, 3.5, 2.6, -103.3, 0x3aa68a, 0x1a6a55);
 
-      bld(10.5, 6, 3, 0xb8bec6);
-      box(2.4, 2.2, 0.1, 10.5, 1.1, -103.4, 0x7d858e);
+      // Logistics
+      bld(10.5, 6, 3.1, 0xb8bec6);
+      box(2.4, 2.2, 0.12, 10.5, 1.1, -103.3, 0x7d858e);
       [0, 1, 2, 3].forEach((k) => box(0.9, 0.9, 0.9, 8.4 + k * 1.1, 0.45, -101.8, 0xb08a5a));
 
       [-10.5, -3.5, 3.5, 10.5].forEach((x, i) => {
-        const h = [4, 3.6, 4.2, 3][i];
-        add(Sp, nm, x, h + 1.3, -106, 0.35, 0.35, 0.35);
+        const h = [4.1, 3.7, 4.3, 3.1][i];
+        add(Sp, nm, x, h + 1.35, -106, 0.35, 0.35, 0.35);
         box(0.06, 1, 0.06, x, h + 0.7, -106, 0xdfe3e8);
-        nodes.push([x, h + 1.3, -106]);
+        nodes.push([x, h + 1.35, -106]);
       });
 
-      box(0.9, 11, 0.9, 0, 5.5, -114, 0x1c2a44, 0x0d1a30);
-      add(Sp, track(new THREE.MeshBasicMaterial({ color: 0xffcf7a })), 0, 11.3, -114, 0.8, 0.8, 0.8);
-      nodes.forEach((n) => link(n, [0, 11.3, -114], 5, tubeM2));
+      // KartagoTech Beacon Spire
+      box(1.2, 11.4, 1.2, 0, 5.7, -114, 0x182742, 0x0d1a30, undefined, 0.25, 0.7);
+      box(1.5, 0.25, 1.5, 0, 10.8, -114, 0x8291ea, 0x4252a8);
+      add(Sp, track(new THREE.MeshBasicMaterial({ color: 0xffcf7a })), 0, 11.7, -114, 0.85, 0.85, 0.85);
+      nodes.forEach((n) => link(n, [0, 11.7, -114], 5, tubeM2));
       for (let i = 0; i < 3; i++) link(nodes[i], nodes[i + 1], 3, tubeM2);
       person(0, -96, { ry: 0.25, pose: [[0, 0.1], [-0.5, -0.5]] });
 
-      const WP: Array<[number, number, number]> = [
-        [4, 2, 8],
-        [-1, 1.8, -15.5],
-        [5, 2.5, -38],
-        [-5.5, 2.3, -62],
-        [0, 3, -84],
-        [0, 30, -80],
-      ];
-      const TG: Array<[number, number, number]> = [
-        [0, 1.2, 0],
-        [3, 1.9, -24],
-        [0, 1.5, -48],
-        [0, 1.2, -72.5],
-        [0, 1.8, -98],
-        [0, 0, -106],
-      ];
-      const SW = [0, -4.5, 5, -5, 0];
+      // Smooth continuous Catmull-Rom camera path & lookAt path
+      const camCurve = new THREE.CatmullRomCurve3(
+        [
+          new THREE.Vector3(4.2, 2.1, 8.5),
+          new THREE.Vector3(-1.4, 1.85, -15.5),
+          new THREE.Vector3(5.2, 2.55, -38.5),
+          new THREE.Vector3(-5.6, 2.35, -62.5),
+          new THREE.Vector3(0.4, 3.1, -85),
+          new THREE.Vector3(0, 16, -92),
+          new THREE.Vector3(0, 34, -79),
+        ],
+        false,
+        "catmullrom",
+        0.45
+      );
+      const lookCurve = new THREE.CatmullRomCurve3(
+        [
+          new THREE.Vector3(0, 1.25, 0),
+          new THREE.Vector3(3.2, 2.0, -24),
+          new THREE.Vector3(0, 1.8, -50),
+          new THREE.Vector3(0, 1.3, -73),
+          new THREE.Vector3(0, 2.0, -100),
+          new THREE.Vector3(0, 4.5, -107),
+          new THREE.Vector3(0, 1.5, -107),
+        ],
+        false,
+        "catmullrom",
+        0.45
+      );
+      const camPosTmp = new THREE.Vector3();
+      const lookPosTmp = new THREE.Vector3();
 
       const kf = (a: Array<[number, number]>, p: number) => {
         for (let i = 1; i < a.length; i++) {
@@ -656,20 +753,20 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
       };
 
       const BG: Array<[number, number]> = [
-        [0, 0x6b737a],
-        [0.2, 0x737d85],
-        [0.4, 0x9fb9cf],
-        [0.6, 0xe6d3b0],
-        [0.78, 0xa8c8e6],
+        [0, 0x4b535c],
+        [0.2, 0x5c6874],
+        [0.4, 0x8aa7c2],
+        [0.6, 0xdec8a4],
+        [0.78, 0x93b6d8],
         [0.88, 0x0b1626],
         [1, 0x0a1424],
       ];
       const FL: Array<[number, number]> = [
-        [0, 0x5d6166],
-        [0.3, 0x6a6e72],
-        [0.5, 0xb9a98b],
-        [0.8, 0xcbb894],
-        [1, 0x1b2230],
+        [0, 0x3b4048],
+        [0.3, 0x4c535b],
+        [0.5, 0x998b74],
+        [0.8, 0xaa9a7d],
+        [1, 0x161e2b],
       ];
 
       return {
@@ -679,48 +776,40 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
           cam.fov = w < h ? 64 : 50;
           cam.updateProjectionMatrix();
         },
-        update(p: number, seg: number, loc: number, tm: number) {
-          const a = Math.min(seg, 4);
-          const b = Math.min(seg + 1, 5);
-          const g = seg < BR ? ease(clamp((loc - 0.55) / 0.45)) : 0;
-          const dr = 1 - g;
-          const F = WP[seg];
-          const T2 = WP[b];
-          const L0 = TG[seg];
-          const L1 = TG[b];
-          const sw = (SW[a] || 0) * Math.sin(Math.PI * g) * (seg < BR ? 1 : 0);
-
-          cam.position.set(
-            lerp(F[0], T2[0], g) + sw + Math.sin(loc * 3.1) * 0.5 * dr,
-            lerp(F[1], T2[1], g) + (seg === BR ? loc * 4 : 0),
-            lerp(F[2], T2[2], g) - loc * dr * (seg < BR ? 1 : 0)
-          );
-          cam.lookAt(lerp(L0[0], L1[0], g), lerp(L0[1], L1[1], g), lerp(L0[2], L1[2], g));
+        update(p: number, _seg: number, _loc: number, tm: number) {
+          const u = clamp(p, 0, 1);
+          camCurve.getPoint(u, camPosTmp);
+          lookCurve.getPoint(u, lookPosTmp);
+          // Subtle organic breathing motion
+          camPosTmp.x += Math.sin(tm * 0.45) * 0.08 * (1 - u * 0.5);
+          camPosTmp.y += Math.cos(tm * 0.6) * 0.05 * (1 - u * 0.5);
+          cam.position.copy(camPosTmp);
+          cam.lookAt(lookPosTmp);
 
           const warm = ease(clamp((p - 0.3) / 0.3));
           const bgHex = kf(BG, p);
           (S.background as THREE.Color).setHex(bgHex);
           if (S.fog) S.fog.color.setHex(bgHex);
           fm.color.setHex(kf(FL, p));
-          hemi.intensity = 0.5 + 0.55 * warm;
-          sun.intensity = ease(clamp((p - 0.55) / 0.2)) * (1 - ease(clamp((p - 0.82) / 0.08)));
+          hemi.intensity = 0.6 + 0.55 * warm;
+          sun.intensity = ease(clamp((p - 0.52) / 0.22)) * (1 - ease(clamp((p - 0.82) / 0.08))) * 1.15;
 
           zl[0].intensity =
-            (1 - 0.6 * warm) * (0.85 + 0.15 * Math.sin(tm * 17 + Math.sin(tm * 3) * 4));
-          zl[1].intensity = 1.6 * ease(clamp((p - 0.1) / 0.15));
-          zl[2].intensity = 2.2 * warm;
-          zl[3].intensity = 2.2 * warm;
-          zl[4].intensity = 2.4 * ease(clamp((p - 0.6) / 0.2));
+            (1.4 - 0.8 * warm) * (0.88 + 0.12 * Math.sin(tm * 17 + Math.sin(tm * 3) * 4));
+          zl[1].intensity = 2.0 * ease(clamp((p - 0.1) / 0.15));
+          zl[2].intensity = 2.4 * warm;
+          zl[3].intensity = 2.5 * warm;
+          zl[4].intensity = 2.8 * ease(clamp((p - 0.6) / 0.2));
 
-          phoneM.emissiveIntensity = (0.3 + 0.7 * Math.abs(Math.sin(tm * 6))) * (1 - warm);
+          phoneM.emissiveIntensity = (0.35 + 0.75 * Math.abs(Math.sin(tm * 6))) * (1 - warm);
           const n3 = ease(clamp((p - 0.36) / 0.18));
           const n5 = ease(clamp((p - 0.64) / 0.16));
-          tubeM.opacity = n3 * 0.9;
-          tubeM2.opacity = n5 * 0.9;
+          tubeM.opacity = n3 * 0.92;
+          tubeM2.opacity = n5 * 0.92;
           pulses.forEach((q, i) => {
             const on = i < 9 ? n3 : n5;
             q.pm.visible = on > 0.7;
-            if (on > 0.7) q.pm.position.copy(q.c.getPoint((tm * 0.2 + q.o) % 1));
+            if (on > 0.7) q.pm.position.copy(q.c.getPoint((tm * 0.22 + q.o) % 1));
           });
           R.render(S, cam);
         },
