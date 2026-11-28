@@ -83,10 +83,9 @@ const COPY = {
   },
 } as const;
 
-// Weights proportional to the 6 stitched clips (~33.98s total):
-// Clips 01-04 (~4.53s each), Clip 05 (~7.79s), Clip 06 outside-to-inside return (~8.04s).
-// Brand reveal lands across Clip 06 as the camera glides from the city into the office.
-const WEIGHTS = [133, 133, 133, 133, 258, 210];
+// Weights proportional to the 5 stitched clips (~29.19s total):
+// Clip 01 (~7.54s fly-in), Clips 02-04 (~4.53s each), Clip 05 (~8.04s), plus Brand reveal (140).
+const WEIGHTS = [222, 134, 134, 134, 236, 140];
 const TOTAL_W = WEIGHTS.reduce((a, b) => a + b, 0);
 const ST: number[] = [];
 const EN: number[] = [];
