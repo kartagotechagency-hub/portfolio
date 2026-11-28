@@ -1,39 +1,111 @@
 <#
 .SYNOPSIS
-  Encodes a raw Blender camera-flight render into scroll-world optimized
-  desktop and mobile MP4 files for KartagoTech's homepage.
+  Encodes a single continuous camera-flight render OR stitches a folder of
+  chapter clips (e.g. from Kling, Runway, Veo, Pexels, or Blender) into
+  scroll-scrub-optimized desktop and mobile MP4 files for KartagoTech's homepage.
 
 .EXAMPLE
+  # Single continuous render:
   .\scripts\encode-scroll-video.ps1 -InputFile "C:\renders\kartagotech-flight.mp4"
+
+.EXAMPLE
+  # Folder of sorted chapter clips (e.g. 01-office.mp4 ... 05-city.mp4):
+  .\scripts\encode-scroll-video.ps1 -ClipsDir "C:\renders\clips"
 #>
 param(
-  [Parameter(Mandatory = $true)]
-  [string]$InputFile
+  [string]$InputFile,
+  [string]$ClipsDir,
+  [double]$CrossfadeSeconds = 0.5
 )
 
 $ErrorActionPreference = "Stop"
+
+if (-not $InputFile -and -not $ClipsDir) {
+  throw "Provide either -InputFile <path-to-video> or -ClipsDir <path-to-folder-of-clips>."
+}
+
 $OutDir = Join-Path $PSScriptRoot "..\public\videos"
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 
 $DesktopOut = Join-Path $OutDir "world-flight.mp4"
 $MobileOut = Join-Path $OutDir "world-flight-mobile.mp4"
+$TempMaster = $null
 
-Write-Host "Encoding desktop master (1080p, yuv420p, -g 8, +faststart)..."
-ffmpeg -y -i $InputFile `
-  -vf "scale=1920:-2:flags=lanczos" `
-  -c:v libx264 -pix_fmt yuv420p -crf 20 -g 8 -bf 0 `
-  -movflags +faststart -an $DesktopOut
+try {
+  if ($ClipsDir) {
+    $Clips = Get-ChildItem -Path $ClipsDir -File |
+      Where-Object { $_.Extension -match '^\.(mp4|mov|webm|mkv)$' } |
+      Sort-Object Name
 
-if ($LASTEXITCODE -ne 0) { throw "Desktop encode failed." }
+    if ($Clips.Count -lt 2) {
+      throw "Found $($Clips.Count) clip(s) in '$ClipsDir'. Provide at least 2 clips or use -InputFile for a single file."
+    }
 
-Write-Host "Encoding mobile variant (720p, yuv420p, -g 4, +faststart)..."
-ffmpeg -y -i $InputFile `
-  -vf "scale=1280:-2:flags=lanczos" `
-  -c:v libx264 -pix_fmt yuv420p -crf 22 -g 4 -bf 0 `
-  -movflags +faststart -an $MobileOut
+    Write-Host "Stitching $($Clips.Count) clips with $($CrossfadeSeconds)s crossfades..."
+    $TempMaster = Join-Path ([System.IO.Path]::GetTempPath()) "kartago-stitched-master.mp4"
 
-if ($LASTEXITCODE -ne 0) { throw "Mobile encode failed." }
+    $ffmpegArgs = @("-y")
+    $durations = @()
+    foreach ($clip in $Clips) {
+      $ffmpegArgs += @("-i", $clip.FullName)
+      $durRaw = ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 $clip.FullName
+      $durations += [double]::Parse($durRaw.Trim(), [System.Globalization.CultureInfo]::InvariantCulture)
+    }
 
-Write-Host "Done:"
-Write-Host "  Desktop: $DesktopOut"
-Write-Host "  Mobile:  $MobileOut"
+    # Normalize every input to 1920x1080 cover-crop, 25fps, square pixels, yuv420p
+    $filterParts = @()
+    for ($i = 0; $i -lt $Clips.Count; $i++) {
+      $filterParts += "[$i:v]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=25,setsar=1,format=yuv420p[v$i]"
+    }
+
+    # Chain xfade transitions between normalized streams
+    $prevLabel = "v0"
+    $offset = $durations[0] - $CrossfadeSeconds
+    for ($i = 1; $i -lt $Clips.Count; $i++) {
+      $nextLabel = if ($i -eq ($Clips.Count - 1)) { "vout" } else { "xf$i" }
+      $offsetStr = $offset.ToString("0.###", [System.Globalization.CultureInfo]::InvariantCulture)
+      $fadeStr = $CrossfadeSeconds.ToString("0.###", [System.Globalization.CultureInfo]::InvariantCulture)
+      $filterParts += "[$prevLabel][v$i]xfade=transition=fade:duration=$($fadeStr):offset=$($offsetStr)[$nextLabel]"
+      $prevLabel = $nextLabel
+      $offset += $durations[$i] - $CrossfadeSeconds
+    }
+
+    $filterComplex = $filterParts -join "; "
+    $ffmpegArgs += @(
+      "-filter_complex", $filterComplex,
+      "-map", "[vout]",
+      "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-preset", "medium", "-an",
+      $TempMaster
+    )
+
+    & ffmpeg @ffmpegArgs
+    if ($LASTEXITCODE -ne 0) { throw "Clip stitching failed." }
+    $SourceVideo = $TempMaster
+  } else {
+    $SourceVideo = $InputFile
+  }
+
+  Write-Host "Encoding desktop master (1080p, yuv420p, -g 8, +faststart)..."
+  ffmpeg -y -i $SourceVideo `
+    -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=25,flags=lanczos" `
+    -c:v libx264 -pix_fmt yuv420p -crf 20 -g 8 -bf 0 `
+    -movflags +faststart -an $DesktopOut
+
+  if ($LASTEXITCODE -ne 0) { throw "Desktop encode failed." }
+
+  Write-Host "Encoding mobile variant (720p, yuv420p, -g 4, +faststart)..."
+  ffmpeg -y -i $SourceVideo `
+    -vf "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,fps=25,flags=lanczos" `
+    -c:v libx264 -pix_fmt yuv420p -crf 22 -g 4 -bf 0 `
+    -movflags +faststart -an $MobileOut
+
+  if ($LASTEXITCODE -ne 0) { throw "Mobile encode failed." }
+
+  Write-Host "Done:"
+  Write-Host "  Desktop: $DesktopOut"
+  Write-Host "  Mobile:  $MobileOut"
+} finally {
+  if ($TempMaster -and (Test-Path $TempMaster)) {
+    Remove-Item $TempMaster -Force -ErrorAction SilentlyContinue
+  }
+}
