@@ -83,9 +83,10 @@ const COPY = {
   },
 } as const;
 
-// Weights proportional to effective clip durations after 0.5s xfade overlap at each cut,
-// plus the ~2.57s push-in zoom-through return to the office at the end of Clip 05.
-const WEIGHTS = [145, 145, 145, 145, 300, 120];
+// Weights proportional to the 6 stitched clips (~33.98s total):
+// Clips 01-04 (~4.53s each), Clip 05 (~7.79s), Clip 06 outside-to-inside return (~8.04s).
+// Brand reveal lands across Clip 06 as the camera glides from the city into the office.
+const WEIGHTS = [133, 133, 133, 133, 258, 210];
 const TOTAL_W = WEIGHTS.reduce((a, b) => a + b, 0);
 const ST: number[] = [];
 const EN: number[] = [];
