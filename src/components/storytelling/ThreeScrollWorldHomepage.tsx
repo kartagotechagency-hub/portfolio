@@ -83,7 +83,11 @@ const COPY = {
   },
 } as const;
 
-const WEIGHTS = [180, 170, 170, 170, 170, 140];
+// Weights proportional to effective clip durations after 0.5s xfade overlap at each cut.
+// Clips 01-04: 5.03s − 0.5s overlap = 4.53s effective each
+// Clip 05:     8.04s (last clip, no trailing cut)
+// Brand reveal: fixed generous 140 scroll-units for the final CTA section.
+const WEIGHTS = [150, 149, 149, 149, 263, 140];
 const TOTAL_W = WEIGHTS.reduce((a, b) => a + b, 0);
 const ST: number[] = [];
 const EN: number[] = [];
@@ -176,6 +180,7 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
     window.addEventListener("touchstart", onFirstGesture, { once: true, passive: true });
 
     let cancelled = false;
+    let lastSeekMs = 0; // debounce: only issue a seek if enough wall-time has passed
     if (!reduce && vid) {
       const srcUrl = isMobileViewport()
         ? "/videos/world-flight-mobile.mp4"
@@ -915,7 +920,15 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
         const dur = vid.duration || 1;
         latestTargetT = clamp(p, 0, 0.999) * dur;
         const eps = isMobileViewport() ? 0.02 : 0.008;
-        if (!vid.seeking && Math.abs(vid.currentTime - latestTargetT) > eps) {
+        // Debounce: on mobile limit seeks to every 50ms; on desktop every 16ms (every frame is fine)
+        const nowMs = performance.now();
+        const debounceMs = isMobileViewport() ? 50 : 16;
+        if (
+          !vid.seeking &&
+          Math.abs(vid.currentTime - latestTargetT) > eps &&
+          nowMs - lastSeekMs >= debounceMs
+        ) {
+          lastSeekMs = nowMs;
           try {
             vid.currentTime = latestTargetT;
           } catch {

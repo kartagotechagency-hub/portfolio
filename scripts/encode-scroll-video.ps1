@@ -64,14 +64,15 @@ try {
       $filterParts += "[${i}:v]scale=${maxW}:${maxH}:force_original_aspect_ratio=increase,crop=${maxW}:${maxH},fps=25,setsar=1,format=yuv420p[v$i]"
     }
 
-    # Chain xfade transitions between normalized streams
+    # Chain xfade transitions between normalized streams.
+    # transition=fadeblack gives a cinematic dip-to-black between scenes.
     $prevLabel = "v0"
     $offset = $durations[0] - $CrossfadeSeconds
     for ($i = 1; $i -lt $Clips.Count; $i++) {
       $nextLabel = if ($i -eq ($Clips.Count - 1)) { "vout" } else { "xf$i" }
       $offsetStr = $offset.ToString("0.###", [System.Globalization.CultureInfo]::InvariantCulture)
       $fadeStr = $CrossfadeSeconds.ToString("0.###", [System.Globalization.CultureInfo]::InvariantCulture)
-      $filterParts += "[$prevLabel][v$i]xfade=transition=fade:duration=$($fadeStr):offset=$($offsetStr)[$nextLabel]"
+      $filterParts += "[$prevLabel][v$i]xfade=transition=fadeblack:duration=$($fadeStr):offset=$($offsetStr)[$nextLabel]"
       $prevLabel = $nextLabel
       $offset += $durations[$i] - $CrossfadeSeconds
     }
