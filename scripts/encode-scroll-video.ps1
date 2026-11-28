@@ -69,12 +69,34 @@ try {
     $prevLabel = "v0"
     $offset = $durations[0] - $CrossfadeSeconds
     for ($i = 1; $i -lt $Clips.Count; $i++) {
-      $nextLabel = if ($i -eq ($Clips.Count - 1)) { "vout" } else { "xf$i" }
+      $isLastClip = ($i -eq ($Clips.Count - 1))
+      $nextLabel = if ($isLastClip -and -not (Test-Path (Join-Path $OutDir "world-poster.jpg"))) { "vout" } else { "xf$i" }
       $offsetStr = $offset.ToString("0.###", [System.Globalization.CultureInfo]::InvariantCulture)
       $fadeStr = $CrossfadeSeconds.ToString("0.###", [System.Globalization.CultureInfo]::InvariantCulture)
       $filterParts += "[$prevLabel][v$i]xfade=transition=fadeblack:duration=$($fadeStr):offset=$($offsetStr)[$nextLabel]"
       $prevLabel = $nextLabel
       $offset += $durations[$i] - $CrossfadeSeconds
+    }
+
+    # Approach B: Smooth optical push-in zoom from the last clip into the center building,
+    # dissolving seamlessly back onto world-poster.jpg (frame 0 of clip 01) for a full-circle loop.
+    $PosterPath = Join-Path $OutDir "world-poster.jpg"
+    $CityLastFrame = Join-Path $ClipsDir "05-city-last-frame.jpg"
+    if ((Test-Path $PosterPath) -and (Test-Path $CityLastFrame)) {
+      $zIdx = $Clips.Count
+      $pIdx = $Clips.Count + 1
+      $ffmpegArgs += @("-i", $CityLastFrame, "-i", $PosterPath)
+
+      # Smooth 2.0s cubic push-in zoom toward the foreground-center 5-story glass building (x=0.485, y=0.72)
+      $filterParts += "[${zIdx}:v]scale=3840:2160:flags=lanczos,zoompan=z='1+2.4*pow(on/50,2)':x='iw*0.485-(iw/zoom/2)':y='ih*0.72-(ih/zoom/2)':d=50:s=${maxW}x${maxH}:fps=25,setsar=1,format=yuv420p[zoomtail]"
+      # Gentle 1.52s settle onto the exact opening office frame
+      $filterParts += "[${pIdx}:v]scale=3840:2160:flags=lanczos,zoompan=z='1.08-0.08*(on/38)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=38:s=${maxW}x${maxH}:fps=25,setsar=1,format=yuv420p[postersettle]"
+
+      # Blend smoothly from the end of the last clip into the push-in zoom, then dissolve into the office
+      $tailOffset = ($offset + $CrossfadeSeconds - 0.25).ToString("0.###", [System.Globalization.CultureInfo]::InvariantCulture)
+      $filterParts += "[$prevLabel][zoomtail]xfade=transition=fade:duration=0.25:offset=$($tailOffset)[withtail]"
+      $settleOffset = ($offset + $CrossfadeSeconds - 0.25 + 2.0 - 0.7).ToString("0.###", [System.Globalization.CultureInfo]::InvariantCulture)
+      $filterParts += "[withtail][postersettle]xfade=transition=fade:duration=0.7:offset=$($settleOffset)[vout]"
     }
 
     $filterComplex = $filterParts -join "; "

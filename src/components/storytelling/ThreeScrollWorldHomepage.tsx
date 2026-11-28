@@ -83,11 +83,9 @@ const COPY = {
   },
 } as const;
 
-// Weights proportional to effective clip durations after 0.5s xfade overlap at each cut.
-// Clips 01-04: 5.03s − 0.5s overlap = 4.53s effective each
-// Clip 05:     8.04s (last clip, no trailing cut)
-// Brand reveal: fixed generous 140 scroll-units for the final CTA section.
-const WEIGHTS = [150, 149, 149, 149, 263, 140];
+// Weights proportional to effective clip durations after 0.5s xfade overlap at each cut,
+// plus the ~2.57s push-in zoom-through return to the office at the end of Clip 05.
+const WEIGHTS = [145, 145, 145, 145, 300, 120];
 const TOTAL_W = WEIGHTS.reduce((a, b) => a + b, 0);
 const ST: number[] = [];
 const EN: number[] = [];
@@ -956,7 +954,7 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
 
       const bl = clamp((p - ST[BR]) / (EN[BR] - ST[BR]));
       const bt = ease(clamp(bl / 0.45));
-      if (veilRef.current) veilRef.current.style.opacity = (bt * 0.82).toFixed(3);
+      if (veilRef.current) veilRef.current.style.opacity = (bt * 0.76).toFixed(3);
 
       const brandEl = brandRef.current;
       if (brandEl) {
