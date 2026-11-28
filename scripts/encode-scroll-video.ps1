@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Encodes a single continuous camera-flight render OR stitches a folder of
   chapter clips (e.g. from Kling, Runway, Veo, Pexels, or Blender) into
@@ -100,18 +100,30 @@ try {
     $SourceVideo = $InputFile
   }
 
-  Write-Host "Encoding desktop master (native up to 1080p, yuv420p, -g 8, +faststart)..."
+  Write-Host "Encoding desktop master (native up to 1080p, CRF 18 constant-quality, +faststart)..."
+  # CRF 18: constant perceptual quality — each scene gets exactly the bits it needs.
+  # This matches the quality level of the original source clips (fly-through ~2200kbps,
+  # city aerial ~5000kbps) without averaging-down complex scenes to meet a fixed target.
   ffmpeg -y -i $SourceVideo `
     -vf "scale='min(1920,iw)':'min(1080,ih)':force_original_aspect_ratio=decrease:flags=lanczos,fps=25" `
-    -c:v libx264 -pix_fmt yuv420p -crf 18 -g 8 -bf 2 `
+    -c:v libx264 -pix_fmt yuv420p -crf 18 -maxrate 8000k -bufsize 12000k `
+    -g 8 -bf 2 -preset slow `
     -movflags +faststart -an $DesktopOut
 
   if ($LASTEXITCODE -ne 0) { throw "Desktop encode failed." }
 
-  Write-Host "Encoding mobile variant (720x720 center-crop for portrait/tablet, yuv420p, -g 6, +faststart)..."
+  Write-Host "Encoding mobile variant (720x720 center-crop, 2-pass VBR ~2000kbps, +faststart)..."
+  # Pass 1
   ffmpeg -y -i $SourceVideo `
     -vf "scale=-2:720:flags=lanczos,crop=720:720,fps=25" `
-    -c:v libx264 -pix_fmt yuv420p -crf 21 -g 6 -bf 2 `
+    -c:v libx264 -pix_fmt yuv420p -b:v 2000k -maxrate 2800k -bufsize 4000k `
+    -g 6 -bf 2 -preset slow -pass 1 -an -f null NUL
+  if ($LASTEXITCODE -ne 0) { throw "Mobile pass 1 failed." }
+  # Pass 2
+  ffmpeg -y -i $SourceVideo `
+    -vf "scale=-2:720:flags=lanczos,crop=720:720,fps=25" `
+    -c:v libx264 -pix_fmt yuv420p -b:v 2000k -maxrate 2800k -bufsize 4000k `
+    -g 6 -bf 2 -preset slow -pass 2 `
     -movflags +faststart -an $MobileOut
 
   if ($LASTEXITCODE -ne 0) { throw "Mobile encode failed." }
