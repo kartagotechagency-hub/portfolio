@@ -82,7 +82,7 @@ const COPY = {
   },
 } as const;
 
-const WEIGHTS = [160, 160, 160, 160, 160, 200];
+const WEIGHTS = [180, 170, 170, 170, 170, 140];
 const TOTAL_W = WEIGHTS.reduce((a, b) => a + b, 0);
 const ST: number[] = [];
 const EN: number[] = [];
@@ -198,6 +198,9 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
           vid.addEventListener(
             "loadeddata",
             () => {
+              videoReady = true;
+              videoActive = true;
+              vid.style.opacity = "1";
               try {
                 vid.pause();
               } catch {

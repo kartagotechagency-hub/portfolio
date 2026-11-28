@@ -55,7 +55,7 @@ try {
     # Normalize every input to 1920x1080 cover-crop, 25fps, square pixels, yuv420p
     $filterParts = @()
     for ($i = 0; $i -lt $Clips.Count; $i++) {
-      $filterParts += "[$i:v]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=25,setsar=1,format=yuv420p[v$i]"
+      $filterParts += "[${i}:v]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=25,setsar=1,format=yuv420p[v$i]"
     }
 
     # Chain xfade transitions between normalized streams
@@ -87,7 +87,7 @@ try {
 
   Write-Host "Encoding desktop master (1080p, yuv420p, -g 8, +faststart)..."
   ffmpeg -y -i $SourceVideo `
-    -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=25,flags=lanczos" `
+    -vf "scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,fps=25" `
     -c:v libx264 -pix_fmt yuv420p -crf 20 -g 8 -bf 0 `
     -movflags +faststart -an $DesktopOut
 
@@ -95,7 +95,7 @@ try {
 
   Write-Host "Encoding mobile variant (720p, yuv420p, -g 4, +faststart)..."
   ffmpeg -y -i $SourceVideo `
-    -vf "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,fps=25,flags=lanczos" `
+    -vf "scale=1280:720:force_original_aspect_ratio=increase:flags=lanczos,crop=1280:720,fps=25" `
     -c:v libx264 -pix_fmt yuv420p -crf 22 -g 4 -bf 0 `
     -movflags +faststart -an $MobileOut
 
