@@ -12,8 +12,6 @@ import {
   AudioLines,
   Workflow,
   FileSpreadsheet,
-  Monitor,
-  Smartphone,
 } from "lucide-react";
 
 interface ProjectVisualProps {
@@ -23,8 +21,7 @@ interface ProjectVisualProps {
     | "lexassist"
     | "elearning"
     | "voice-agent"
-    | "rpa-workflow"
-    | "rpa-platform";
+    | "rpa-workflow";
   mockupLabel: string;
   className?: string;
 }
@@ -62,7 +59,6 @@ export function ProjectVisual({
         {type === "elearning" && <ElearningMockup />}
         {type === "voice-agent" && <VoiceAgentMockup />}
         {type === "rpa-workflow" && <RpaWorkflowMockup />}
-        {type === "rpa-platform" && <RpaPlatformMockup />}
       </div>
     </div>
   );
@@ -465,71 +461,6 @@ function RpaWorkflowMockup() {
         <div className="border-t border-[#111318]/10 pt-2 flex items-center justify-between text-[10px] font-mono text-[#777777]">
           <span>WORKFLOW BOT</span>
           <span className="text-[#111318]">SCHEDULED</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function RpaPlatformMockup() {
-  return (
-    <div className="w-full h-full grid grid-cols-12 gap-3 sm:gap-4 transition-transform duration-500 group-hover:scale-[1.015]">
-      <div className="col-span-5 bg-[#1A1D24] border border-white/12 p-3 sm:p-4 flex flex-col justify-between text-white">
-        <div>
-          <div className="flex items-center justify-between border-b border-white/10 pb-2 mb-3">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-white/60">
-              Target Surfaces
-            </span>
-            <span className="text-[9px] font-mono px-1.5 py-0.5 bg-[#8291EA]/20 text-[#8291EA] border border-[#8291EA]/40">
-              IN DEV
-            </span>
-          </div>
-          <div className="space-y-2 text-[10px] sm:text-[11px]">
-            <div className="p-2 border border-white/10 bg-[#111318] flex items-center gap-2">
-              <Monitor className="w-3 h-3 text-[#8291EA]" />
-              <span>Desktop Apps</span>
-            </div>
-            <div className="p-2 border border-white/10 bg-[#111318] flex items-center gap-2">
-              <Globe className="w-3 h-3 text-[#8291EA]" />
-              <span>Web Browsers</span>
-            </div>
-            <div className="p-2 border border-white/10 bg-[#111318] flex items-center gap-2">
-              <Smartphone className="w-3 h-3 text-[#8291EA]" />
-              <span>Mobile Apps</span>
-            </div>
-          </div>
-        </div>
-        <div className="border-t border-white/10 pt-2 flex items-center justify-between text-[10px] font-mono text-white/50">
-          <span>CROSS-SURFACE</span>
-          <span className="text-[#8291EA]">RUNNER</span>
-        </div>
-      </div>
-
-      <div className="col-span-7 bg-[#F5F5F2] text-[#111318] p-3 sm:p-4 flex flex-col justify-between">
-        <div className="flex items-center justify-between border-b border-[#111318]/10 pb-2">
-          <div className="flex items-center gap-2">
-            <Workflow className="w-3.5 h-3.5 text-[#8291EA]" strokeWidth={1.75} />
-            <span className="text-xs font-semibold">Automation Studio</span>
-          </div>
-          <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 bg-[#111318] text-white">
-            IN DEVELOPMENT
-          </span>
-        </div>
-
-        <div className="my-2 space-y-2 text-[10px] sm:text-[11px]">
-          <div className="p-2 bg-white border border-[#111318]/12 flex items-center justify-between">
-            <span>[Trigger] → Capture Desktop UI</span>
-            <span className="font-mono text-[#777777]">STEP 01</span>
-          </div>
-          <div className="p-2 bg-white border border-[#8291EA] flex items-center justify-between">
-            <span>[Action] → Sync Browser & Mobile</span>
-            <span className="font-mono text-[#8291EA]">STEP 02</span>
-          </div>
-        </div>
-
-        <div className="border-t border-[#111318]/10 pt-2 flex items-center justify-between text-[10px] font-mono text-[#777777]">
-          <span>WORKFLOW ENGINE</span>
-          <span className="text-[#111318]">ARCHITECTURE</span>
         </div>
       </div>
     </div>

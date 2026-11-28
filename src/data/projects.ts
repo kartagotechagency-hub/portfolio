@@ -9,8 +9,7 @@ export interface ProjectEntry {
     | "lexassist"
     | "elearning"
     | "voice-agent"
-    | "rpa-workflow"
-    | "rpa-platform";
+    | "rpa-workflow";
   title: Record<Locale, string>;
   category: Record<Locale, string>;
   status: Record<Locale, string>;
@@ -378,64 +377,6 @@ export const projects: ProjectEntry[] = [
       ],
     },
     stack: ["Playwright / Puppeteer", "Python", "Document Parsing", "Workflow Orchestration", "Reporting"],
-  },
-  {
-    slug: "rpa-automation-platform",
-    index: "07",
-    visualType: "rpa-platform",
-    title: {
-      en: "RPA Automation Platform",
-      fr: "Plateforme d'Automatisation RPA",
-    },
-    category: {
-      en: "RPA & Business Process Automation",
-      fr: "RPA & Automatisation des Processus Métier",
-    },
-    status: {
-      en: "In Development",
-      fr: "En développement",
-    },
-    shortDescription: {
-      en: "In Development — A unified automation platform inspired by UiPath, designed to automate desktop applications, web browsers, mobile applications and end-to-end business workflows.",
-      fr: "En développement — Une plateforme d'automatisation unifiée inspirée d'UiPath, conçue pour automatiser applications desktop, navigateurs web, applications mobiles et workflows métier.",
-    },
-    challenge: {
-      en: "Modern business processes rarely live in a single environment; a single workflow often spans a desktop ERP, a web portal, and a mobile interface, requiring unified orchestration.",
-      fr: "Les processus métier modernes s'exécutent rarement dans un seul environnement ; un même flux traverse souvent un ERP desktop, un portail web et une interface mobile.",
-    },
-    solution: {
-      en: "Currently in active development, this platform is architected as a modular, UiPath-inspired studio and execution engine capable of orchestrating cross-surface automations across desktop, web, and mobile targets.",
-      fr: "Actuellement en développement actif, cette plateforme est conçue comme un studio et un moteur d'exécution modulaires inspirés d'UiPath pour orchestrer des automatisations desktop, web et mobiles.",
-    },
-    features: {
-      en: [
-        "Desktop application automation",
-        "Web browser automation",
-        "Mobile application automation",
-        "Visual workflow orchestration",
-      ],
-      fr: [
-        "Automatisation d'applications desktop",
-        "Automatisation de navigateurs web",
-        "Automatisation d'applications mobiles",
-        "Orchestration visuelle des workflows",
-      ],
-    },
-    architectureHighlights: {
-      en: [
-        "Cross-platform runner architecture targeting desktop UI trees, browser DOMs, and mobile automation bridges.",
-        "Composable workflow graph separating reusable action blocks, triggers, and conditional branches.",
-        "Centralized execution queue and state monitoring designed for attended and unattended bots.",
-        "Project currently in development; core studio and runtime modules under active engineering.",
-      ],
-      fr: [
-        "Architecture d'exécution multi-cibles couvrant interfaces desktop, DOM web et passerelles mobiles.",
-        "Graphe de workflow composable séparant blocs d'action réutilisables, déclencheurs et conditions.",
-        "File d'exécution centralisée et supervision des états pour robots assistés ou autonomes.",
-        "Projet en cours de développement ; le studio et le moteur d'exécution sont en ingénierie active.",
-      ],
-    },
-    stack: ["In Development", "Desktop UI Automation", "Browser Engine", "Mobile Bridge", "Orchestrator"],
   },
 ];
 
