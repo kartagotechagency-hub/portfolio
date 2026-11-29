@@ -1,8 +1,15 @@
 import type { Locale } from "@/lib/i18n";
 
+export type ProjectFilterCategory =
+  | "software"
+  | "ai"
+  | "automation"
+  | "web";
+
 export interface ProjectEntry {
   slug: string;
   index: string;
+  filterCategory: ProjectFilterCategory;
   visualType:
     | "restaurant"
     | "chatbotpro"
@@ -25,6 +32,7 @@ export const projects: ProjectEntry[] = [
   {
     slug: "restaurant-management-platform",
     index: "01",
+    filterCategory: "software",
     visualType: "restaurant",
     title: {
       en: "Restaurant Management Platform",
@@ -85,6 +93,7 @@ export const projects: ProjectEntry[] = [
   {
     slug: "chatbotpro",
     index: "02",
+    filterCategory: "ai",
     visualType: "chatbotpro",
     title: {
       en: "ChatbotPro",
@@ -143,6 +152,7 @@ export const projects: ProjectEntry[] = [
   {
     slug: "lexassist",
     index: "03",
+    filterCategory: "ai",
     visualType: "lexassist",
     title: {
       en: "LexAssist",
@@ -203,6 +213,7 @@ export const projects: ProjectEntry[] = [
   {
     slug: "website-and-elearning-platform",
     index: "04",
+    filterCategory: "web",
     visualType: "elearning",
     title: {
       en: "Website & E-learning Platform",
@@ -261,6 +272,7 @@ export const projects: ProjectEntry[] = [
   {
     slug: "ai-voice-agent",
     index: "05",
+    filterCategory: "ai",
     visualType: "voice-agent",
     title: {
       en: "AI Voice Agent",
@@ -319,6 +331,7 @@ export const projects: ProjectEntry[] = [
   {
     slug: "rpa-business-process-automation",
     index: "06",
+    filterCategory: "automation",
     visualType: "rpa-workflow",
     title: {
       en: "RPA & Business Process Automation",

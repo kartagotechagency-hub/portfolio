@@ -8,7 +8,7 @@ import {
   ScrollHero,
   ScrollProgressBar,
 } from "@/components/MotionPrimitives";
-import { ServicesScrollStory } from "@/components/ServicesScrollStory";
+import { ServicesInteractiveExperience } from "@/components/ServicesInteractiveExperience";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata({
@@ -60,27 +60,18 @@ export default function ServicesPage({ params }: { params: { lang: string } }) {
         <p className="text-lg sm:text-xl text-white/70 leading-relaxed max-w-2xl">
           {dict.servicesPage.subtitle}
         </p>
-
-        {/* Quick Anchor Bar */}
-        <div className="mt-12 pt-6 border-t border-white/15 flex flex-wrap gap-x-8 gap-y-3">
-          {dict.servicesPage.sections.map((section) => (
-            <a
-              key={section.id}
-              href={`#${section.id}`}
-              className="text-xs font-mono uppercase tracking-[0.12em] text-white/65 hover:text-white transition-colors flex items-center gap-2"
-            >
-              <span className="text-[#8291EA]">{section.index}</span>
-              <span>{section.title}</span>
-            </a>
-          ))}
-        </div>
       </ScrollHero>
 
-      {/* Detailed Service Sections — Sticky Split-Screen Story */}
-      <ServicesScrollStory
+      {/* Interactive 5-Service Selector & Visual Demonstrations */}
+      <ServicesInteractiveExperience
+        locale={locale}
         sections={dict.servicesPage.sections}
-        businessValueLabel={dict.servicesPage.businessValueLabel}
-        deliverablesLabel={dict.servicesPage.deliverablesLabel}
+        labels={{
+          problemLabel: dict.servicesPage.problemLabel,
+          solutionLabel: dict.servicesPage.solutionLabel,
+          deliverablesLabel: dict.servicesPage.deliverablesLabel,
+          demoLabel: dict.servicesPage.demoLabel,
+        }}
       />
 
       {/* Bottom CTA */}

@@ -96,8 +96,11 @@ export interface Dictionary {
     eyebrow: string;
     title: string;
     subtitle: string;
+    problemLabel: string;
+    solutionLabel: string;
     businessValueLabel: string;
     deliverablesLabel: string;
+    demoLabel: string;
     ctaTitle: string;
     ctaDescription: string;
     ctaButton: string;
@@ -106,11 +109,13 @@ export interface Dictionary {
       index: string;
       title: string;
       summary: string;
+      problem: string;
       businessValue: string;
       deliverables: Array<{
         name: string;
         detail: string;
       }>;
+      ctaLabel: string;
     }>;
   };
   workPage: {
@@ -119,15 +124,27 @@ export interface Dictionary {
     eyebrow: string;
     title: string;
     subtitle: string;
+    filters: {
+      all: string;
+      software: string;
+      ai: string;
+      automation: string;
+      web: string;
+    };
+    emptyFilter: string;
     viewCaseStudy: string;
     featuresLabel: string;
     statusLabel: string;
     mockupLabel: string;
     backToWork: string;
+    introLabel: string;
     challengeLabel: string;
     solutionLabel: string;
+    walkthroughLabel: string;
     architectureLabel: string;
     capabilitiesLabel: string;
+    stackLabel: string;
+    relatedProjectsLabel: string;
     nextProjectLabel: string;
     inquireSimilar: string;
   };
@@ -137,6 +154,11 @@ export interface Dictionary {
     eyebrow: string;
     title: string;
     subtitle: string;
+    philosophyPillars: Array<{
+      index: string;
+      keyword: string;
+      detail: string;
+    }>;
     whoWeAre: {
       label: string;
       title: string;
@@ -446,13 +468,16 @@ const en: Dictionary = {
   servicesPage: {
     metaTitle: "Services — KartagoTech Agency",
     metaDescription:
-      "Web development, custom software, AI & automation, and digital transformation services tailored for business value.",
-    eyebrow: "Capabilities",
-    title: "Technical precision aligned with measurable business value.",
+      "Web & mobile development, custom software, AI solutions, business process automation, and digital transformation.",
+    eyebrow: "From Business Challenge to Digital Solution",
+    title: "We turn complex challenges into intelligent solutions.",
     subtitle:
-      "We do not sell isolated deliverables. We build cohesive digital systems that simplify operations, strengthen brand credibility, and support sustainable growth.",
+      "From custom software to AI-powered automation, we engineer technology that helps businesses operate smarter and move forward.",
+    problemLabel: "The Business Challenge",
+    solutionLabel: "How KartagoTech Solves It",
     businessValueLabel: "Business Value",
-    deliverablesLabel: "Core Deliverables",
+    deliverablesLabel: "Capabilities & Deliverables",
+    demoLabel: "Interactive Technology Preview",
     ctaTitle: "Need a tailored technical scope?",
     ctaDescription:
       "Share your operational goals and we will outline a clear architecture and delivery plan.",
@@ -461,11 +486,13 @@ const en: Dictionary = {
       {
         id: "web-development",
         index: "01",
-        title: "Web Development",
+        title: "Web & Mobile Development",
         summary:
-          "High-performance digital presence engineered for speed, accessibility, and search visibility.",
+          "High-performance digital presence and responsive applications engineered for speed, accessibility, and conversion.",
+        problem:
+          "Slow, fragmented, or outdated web and mobile touchpoints erode brand trust and create friction before a prospect ever speaks to your team.",
         businessValue:
-          "Your website is often the first touchpoint for prospective clients and partners. We build clean, fast-loading web experiences that establish immediate credibility, convert qualified leads, and remain effortless for your team to maintain.",
+          "We build fast-loading, editorial-grade web platforms and responsive mobile applications that establish immediate credibility, support multilingual audiences, and remain effortless for your team to maintain.",
         deliverables: [
           {
             name: "Corporate websites",
@@ -483,11 +510,12 @@ const en: Dictionary = {
               "Streamlined storefronts with reliable checkout flows, inventory sync, and responsive mobile purchasing.",
           },
           {
-            name: "Responsive web applications",
+            name: "Responsive web & mobile apps",
             detail:
-              "Interactive client portals and browser-based tools designed for desktop, tablet, and mobile workflows.",
+              "Interactive client portals and cross-device applications designed for desktop, tablet, and mobile workflows.",
           },
         ],
+        ctaLabel: "Plan a web or mobile build",
       },
       {
         id: "custom-software",
@@ -495,8 +523,10 @@ const en: Dictionary = {
         title: "Custom Software Development",
         summary:
           "Purpose-built platforms tailored to the exact workflows that off-the-shelf tools fail to cover.",
+        problem:
+          "Generic SaaS tools force teams into manual workarounds, disconnected spreadsheets, and rigid processes that slow down daily operations.",
         businessValue:
-          "Generic software forces your teams into manual workarounds and fragmented spreadsheets. Custom systems centralize your business logic, reduce operational errors, and create a durable asset owned by your company.",
+          "Custom systems centralize your business logic, connect departments in real time, reduce operational errors, and create a durable software asset owned by your company.",
         deliverables: [
           {
             name: "Business management systems",
@@ -514,35 +544,38 @@ const en: Dictionary = {
               "Real-time operational views that surface the exact metrics decision-makers need without noise.",
           },
           {
-            name: "API development and integrations",
+            name: "API development & integrations",
             detail:
               "Clean, documented interfaces connecting ERPs, payment providers, CRMs, and third-party services.",
           },
         ],
+        ctaLabel: "Scope a custom platform",
       },
       {
         id: "ai-automation",
         index: "03",
-        title: "AI & Automation",
+        title: "AI Solutions & Integrations",
         summary:
-          "Practical artificial intelligence and workflow automation grounded in your actual business data.",
+          "Practical artificial intelligence grounded in your verified business data, with strict reliability guardrails.",
+        problem:
+          "Teams spend hours searching internal documents or answering repetitive inquiries, while generic AI tools lack context, citations, and data privacy.",
         businessValue:
-          "AI delivers value only when integrated into real workflows with reliable guardrails. We implement focused assistants and automated pipelines that eliminate repetitive tasks and accelerate customer response times.",
+          "We implement focused AI assistants, RAG document search, and intelligent classification pipelines embedded directly into your workflows—with verifiable sources and controlled data access.",
         deliverables: [
           {
-            name: "AI assistants and chatbots",
+            name: "AI assistants & chatbots",
             detail:
               "Conversational interfaces anchored to your verified documentation to answer inquiries accurately.",
           },
           {
-            name: "Business process automation",
+            name: "RAG knowledge retrieval",
             detail:
-              "Automated routing, document processing, notifications, and approvals across departments.",
+              "Private document indexing and semantic search returning exact source citations for teams and clients.",
           },
           {
-            name: "Workflow automation",
+            name: "Voice & conversational AI",
             detail:
-              "Event-driven triggers linking forms, databases, messaging, and reporting tools seamlessly.",
+              "Low-latency real-time voice and chat interfaces connected to telephony and operational backends.",
           },
           {
             name: "Intelligent integrations",
@@ -550,49 +583,21 @@ const en: Dictionary = {
               "Structured LLM and classification pipelines embedded directly into existing software systems.",
           },
         ],
-      },
-      {
-        id: "digital-transformation",
-        index: "04",
-        title: "Digital Transformation",
-        summary:
-          "Pragmatic modernization of legacy processes, disconnected tools, and manual operational bottlenecks.",
-        businessValue:
-          "Modernization does not require disrupting daily business. We audit existing workflows, replace fragile manual steps with unified digital tools, and help teams adopt cleaner ways of working step by step.",
-        deliverables: [
-          {
-            name: "Process optimization",
-            detail:
-              "Mapping operational bottlenecks and redesigning digital handoffs for speed and accountability.",
-          },
-          {
-            name: "Digital tools integration",
-            detail:
-              "Consolidating disparate tools into a coherent ecosystem with a single source of truth.",
-          },
-          {
-            name: "Business workflow modernization",
-            detail:
-              "Replacing paper-based, spreadsheet-heavy, or legacy routines with structured web and mobile tools.",
-          },
-          {
-            name: "Custom digital solutions",
-            detail:
-              "Targeted software modules built to bridge gaps between existing enterprise systems.",
-          },
-        ],
+        ctaLabel: "Explore an AI integration",
       },
       {
         id: "rpa-automation",
-        index: "05",
-        title: "RPA & Business Process Automation",
+        index: "04",
+        title: "Business Process Automation",
         summary:
-          "Deterministic robotic process automation for high-volume operational tasks across browsers, documents, and back-office systems.",
+          "Deterministic automation for repetitive operational tasks across browsers, documents, and back-office systems.",
+        problem:
+          "Operational teams lose hours every week copying data between web portals, spreadsheets, PDFs, and legacy back-office tools that lack APIs.",
         businessValue:
-          "Manual data entry, copy-pasting across portals, and repetitive document handling drain team capacity and introduce human error. We automate these workflows reliably so your team can focus on higher-value decisions.",
+          "We design reliable automation pipelines that handle browser interactions, document extraction, validated data entry, and scheduled reporting—freeing your team for higher-value work.",
         deliverables: [
           {
-            name: "Browser & repetitive task automation",
+            name: "Browser & task automation",
             detail:
               "Automated multi-step web portal interactions, form submissions, and scheduled operational routines.",
           },
@@ -607,33 +612,80 @@ const en: Dictionary = {
               "Automated extraction, structuring, and routing of data from PDFs, invoices, and operational files.",
           },
           {
-            name: "Reporting & workflow automation",
+            name: "Reporting & workflow triggers",
             detail:
-              "Scheduled report generation, consolidation, and end-to-end business workflow execution.",
+              "Event-driven triggers and scheduled report generation across departments and dashboards.",
           },
         ],
+        ctaLabel: "Automate your workflows",
+      },
+      {
+        id: "digital-transformation",
+        index: "05",
+        title: "Digital Transformation",
+        summary:
+          "Pragmatic modernization turning disconnected legacy tools into one connected digital ecosystem.",
+        problem:
+          "Growing businesses outgrow patchwork tools—creating data silos, duplicated manual work, and zero shared visibility across teams.",
+        businessValue:
+          "Modernization does not require disrupting daily business. We audit existing workflows, replace fragile manual steps with unified digital tools, and connect your ecosystem step by step.",
+        deliverables: [
+          {
+            name: "Process optimization",
+            detail:
+              "Mapping operational bottlenecks and redesigning digital handoffs for speed and accountability.",
+          },
+          {
+            name: "Digital tools integration",
+            detail:
+              "Consolidating disparate tools into a coherent ecosystem with a single source of truth.",
+          },
+          {
+            name: "Workflow modernization",
+            detail:
+              "Replacing paper-based, spreadsheet-heavy, or legacy routines with structured web and mobile tools.",
+          },
+          {
+            name: "Connected business modules",
+            detail:
+              "Targeted software modules built to bridge gaps between existing enterprise systems.",
+          },
+        ],
+        ctaLabel: "Modernize your ecosystem",
       },
     ],
   },
   workPage: {
-    metaTitle: "Work & Case Studies — KartagoTech Agency",
+    metaTitle: "Projects & Case Studies — KartagoTech Agency",
     metaDescription:
-      "Explore KartagoTech Agency's software, AI, and enterprise platform engineering projects.",
+      "Explore the platforms, applications and intelligent systems engineered by KartagoTech Agency.",
     eyebrow: "Selected Work",
-    title: "Digital systems designed around real operational workflows.",
+    title: "Engineered to solve real-world challenges.",
     subtitle:
-      "A curated view of platforms and automation systems across hospitality, applied AI, web, and RPA.",
-    viewCaseStudy: "Inspect case study",
-    featuresLabel: "Key Capabilities",
-    statusLabel: "Project Status",
-    mockupLabel: "System Preview",
-    backToWork: "Back to all work",
-    challengeLabel: "Operational Context",
-    solutionLabel: "System Architecture & Approach",
-    architectureLabel: "Technical Highlights",
-    capabilitiesLabel: "Implemented Modules",
+      "Explore the platforms, applications and intelligent systems we've designed and developed.",
+    filters: {
+      all: "All Projects",
+      software: "Software & Platforms",
+      ai: "Artificial Intelligence",
+      automation: "Automation",
+      web: "Web & Digital Experiences",
+    },
+    emptyFilter: "No projects match this filter.",
+    viewCaseStudy: "Explore project",
+    featuresLabel: "Main Features",
+    statusLabel: "Project Focus",
+    mockupLabel: "System Interface",
+    backToWork: "Back to all projects",
+    introLabel: "01 — Project Introduction",
+    challengeLabel: "02 — Business Challenge",
+    solutionLabel: "03 — Our Approach & Solution",
+    walkthroughLabel: "04 — Product Interface & Visual Walkthrough",
+    architectureLabel: "System Architecture",
+    capabilitiesLabel: "05 — Main Features",
+    stackLabel: "06 — Technology Stack",
+    relatedProjectsLabel: "07 — Related Projects",
     nextProjectLabel: "Next Project",
-    inquireSimilar: "Inquire about a similar system",
+    inquireSimilar: "Discuss a similar project",
   },
   aboutPage: {
     metaTitle: "About — KartagoTech Agency",
@@ -643,6 +695,32 @@ const en: Dictionary = {
     title: "An engineering-led digital studio built on clarity and execution.",
     subtitle:
       "We partner with ambitious businesses to design, architect, and ship digital products that solve concrete operational problems.",
+    philosophyPillars: [
+      {
+        index: "01",
+        keyword: "UNDERSTAND.",
+        detail:
+          "Map real operational workflows, constraints, and business goals before writing a single line of code.",
+      },
+      {
+        index: "02",
+        keyword: "DESIGN.",
+        detail:
+          "Structure clean, editorial interfaces and resilient system architectures built for clarity.",
+      },
+      {
+        index: "03",
+        keyword: "ENGINEER.",
+        detail:
+          "Build maintainable software, AI integrations, and deterministic automation with strict engineering discipline.",
+      },
+      {
+        index: "04",
+        keyword: "EVOLVE.",
+        detail:
+          "Iterate, measure, and expand connected systems as your operations and ambitions grow.",
+      },
+    ],
     whoWeAre: {
       label: "01 — Who We Are",
       title: "Technical rigor meets editorial restraint.",
@@ -1003,13 +1081,16 @@ const fr: Dictionary = {
   servicesPage: {
     metaTitle: "Services — KartagoTech Agency",
     metaDescription:
-      "Développement web, logiciels sur mesure, IA & automatisation et transformation digitale orientés valeur métier.",
-    eyebrow: "Expertises",
-    title: "La précision technique au service d'une valeur métier mesurable.",
+      "Développement web et mobile, logiciels sur mesure, solutions IA, automatisation des processus métier et transformation digitale.",
+    eyebrow: "Du Défi Métier à la Solution Digitale",
+    title: "Nous transformons les défis complexes en solutions intelligentes.",
     subtitle:
-      "Nous ne livrons pas de simples prestations isolées. Nous bâtissons des systèmes digitaux cohérents qui simplifient vos opérations et renforcent votre crédibilité.",
+      "Du logiciel sur mesure à l'automatisation propulsée par l'IA, nous concevons des technologies qui permettent aux entreprises d'opérer plus intelligemment et d'avancer.",
+    problemLabel: "Le Défi Métier",
+    solutionLabel: "Comment KartagoTech le Résout",
     businessValueLabel: "Valeur Métier",
-    deliverablesLabel: "Livrables Clés",
+    deliverablesLabel: "Capacités & Livrables",
+    demoLabel: "Aperçu Technologique Interactif",
     ctaTitle: "Besoin d'un cadrage technique sur mesure ?",
     ctaDescription:
       "Partagez vos enjeux opérationnels et nous vous proposerons une architecture claire ainsi qu'un plan de livraison.",
@@ -1018,11 +1099,13 @@ const fr: Dictionary = {
       {
         id: "web-development",
         index: "01",
-        title: "Développement Web",
+        title: "Développement Web & Mobile",
         summary:
-          "Une présence digitale haute performance conçue pour la rapidité, l'accessibilité et le référencement naturel.",
+          "Une présence digitale haute performance et des applications responsives conçues pour la rapidité, l'accessibilité et la conversion.",
+        problem:
+          "Des interfaces web ou mobiles lentes, datées ou fragmentées fragilisent la crédibilité de votre marque et créent de la friction avant même le premier échange.",
         businessValue:
-          "Votre site web est souvent le premier point de contact avec vos futurs clients et partenaires. Nous créons des expériences rapides et lisibles qui inspirent immédiatement confiance et facilitent la prise de contact.",
+          "Nous concevons des plateformes web éditoriales rapides et des applications mobiles responsives qui inspirent immédiatement confiance, s'adaptent au multilingue et restent simples à administrer.",
         deliverables: [
           {
             name: "Sites institutionnels",
@@ -1040,11 +1123,12 @@ const fr: Dictionary = {
               "Boutiques en ligne fluides avec parcours d'achat fiables, synchronisation des stocks et ergonomie mobile soignée.",
           },
           {
-            name: "Applications web responsives",
+            name: "Applications web & mobiles",
             detail:
-              "Portails clients interactifs et outils métier accessibles sur ordinateur, tablette et mobile.",
+              "Portails clients interactifs et outils métier accessibles sur ordinateur, tablette et smartphone.",
           },
         ],
+        ctaLabel: "Planifier un projet web ou mobile",
       },
       {
         id: "custom-software",
@@ -1052,8 +1136,10 @@ const fr: Dictionary = {
         title: "Logiciels sur Mesure",
         summary:
           "Des plateformes pensées spécifiquement pour les flux métier que les logiciels standards ne couvrent pas.",
+        problem:
+          "Les outils génériques imposent des contournements manuels, des tableurs dispersés et des processus rigides qui freinent vos opérations quotidiennes.",
         businessValue:
-          "Les outils génériques imposent souvent des contournements manuels et des tableurs dispersés. Un logiciel sur mesure centralise votre logique métier, réduit les erreurs et devient un actif durable pour votre entreprise.",
+          "Un logiciel sur mesure centralise votre logique métier, connecte vos équipes en temps réel, réduit les erreurs et devient un actif durable appartenant à votre entreprise.",
         deliverables: [
           {
             name: "Systèmes de gestion métier",
@@ -1071,20 +1157,23 @@ const fr: Dictionary = {
               "Vues opérationnelles en temps réel mettant en avant les indicateurs essentiels pour décider vite.",
           },
           {
-            name: "Développement d'API et intégrations",
+            name: "Développement d'API & intégrations",
             detail:
               "Interfaces propres et documentées reliant ERP, prestataires de paiement, CRM et services tiers.",
           },
         ],
+        ctaLabel: "Cadrer un logiciel sur mesure",
       },
       {
         id: "ai-automation",
         index: "03",
-        title: "IA & Automatisation",
+        title: "Solutions & Intégrations IA",
         summary:
-          "Intelligence artificielle appliquée et automatisation des flux ancrées dans vos données métier réelles.",
+          "Intelligence artificielle appliquée ancrée dans vos données métier vérifiées, avec des garde-fous stricts.",
+        problem:
+          "Les équipes perdent du temps à chercher dans des documents internes ou à traiter des demandes répétitives, tandis que les outils IA génériques manquent de contexte et de confidentialité.",
         businessValue:
-          "L'IA n'apporte de valeur que lorsqu'elle s'intègre à des processus concrets avec des garde-fous fiables. Nous déployons des assistants ciblés et des workflows automatisés qui suppriment les tâches répétitives.",
+          "Nous déployons des assistants IA ciblés, de la recherche documentaire RAG et des pipelines intelligents intégrés directement à vos outils—avec sources vérifiables et maîtrise des données.",
         deliverables: [
           {
             name: "Assistants IA et chatbots",
@@ -1092,14 +1181,14 @@ const fr: Dictionary = {
               "Interfaces conversationnelles basées sur votre base documentaire vérifiée pour répondre avec précision.",
           },
           {
-            name: "Automatisation des processus métier",
+            name: "Recherche documentaire RAG",
             detail:
-              "Routage automatique, traitement de documents, notifications et circuits de validation inter-équipes.",
+              "Indexation privée de vos dossiers avec citations exactes des sources pour vos équipes et clients.",
           },
           {
-            name: "Automatisation des workflows",
+            name: "IA vocale & conversationnelle",
             detail:
-              "Déclencheurs événementiels reliant formulaires, bases de données, messagerie et outils de reporting.",
+              "Assistants vocaux temps réel à faible latence connectés à votre téléphonie et vos systèmes métier.",
           },
           {
             name: "Intégrations intelligentes",
@@ -1107,15 +1196,52 @@ const fr: Dictionary = {
               "Pipelines LLM structurés et classification intégrés directement au cœur de vos outils existants.",
           },
         ],
+        ctaLabel: "Explorer une intégration IA",
+      },
+      {
+        id: "rpa-automation",
+        index: "04",
+        title: "Automatisation des Processus Métier",
+        summary:
+          "Automatisation déterministe des tâches répétitives sur navigateurs, documents et outils back-office.",
+        problem:
+          "La saisie manuelle, les copier-coller entre portails web, tableurs, PDF et outils internes dépourvus d'API mobilisent inutilement vos équipes.",
+        businessValue:
+          "Nous concevons des pipelines fiables qui automatisent les interactions navigateur, l'extraction documentaire, la saisie validée et le reporting planifié.",
+        deliverables: [
+          {
+            name: "Automatisation navigateur & tâches",
+            detail:
+              "Exécution automatisée de parcours multi-étapes sur portails web, formulaires et routines planifiées.",
+          },
+          {
+            name: "Saisie & synchronisation de données",
+            detail:
+              "Transferts contrôlés et validés entre tableurs, CRM, ERP et outils métier sans API.",
+          },
+          {
+            name: "Traitement documentaire",
+            detail:
+              "Extraction, structuration et routage automatisés de données issues de PDF, factures et dossiers.",
+          },
+          {
+            name: "Reporting & déclencheurs métier",
+            detail:
+              "Génération planifiée de rapports et orchestration complète de processus inter-équipes.",
+          },
+        ],
+        ctaLabel: "Automatiser vos processus",
       },
       {
         id: "digital-transformation",
-        index: "04",
+        index: "05",
         title: "Transformation Digitale",
         summary:
-          "Modernisation pragmatique des processus hérités, outils cloisonnés et goulets d'étranglement manuels.",
+          "Modernisation pragmatique transformant des outils cloisonnés en un écosystème digital connecté.",
+        problem:
+          "En grandissant, les entreprises accumulent des outils disparates — créant des silos de données, des doubles saisies et un manque de visibilité globale.",
         businessValue:
-          "Moderniser ne signifie pas perturber votre activité quotidienne. Nous auditons vos flux, remplaçons les étapes manuelles fragiles par des outils unifiés et accompagnons vos équipes pas à pas.",
+          "Moderniser ne signifie pas perturber votre activité quotidienne. Nous auditons vos flux, remplaçons les étapes manuelles fragiles et connectons votre écosystème étape par étape.",
         deliverables: [
           {
             name: "Optimisation des processus",
@@ -1133,64 +1259,46 @@ const fr: Dictionary = {
               "Remplacement des routines papier ou tableurs lourds par des applications web et mobiles structurées.",
           },
           {
-            name: "Solutions digitales sur mesure",
+            name: "Modules métier connectés",
             detail:
               "Modules logiciels ciblés conçus pour combler les écarts entre vos systèmes d'entreprise existants.",
           },
         ],
-      },
-      {
-        id: "rpa-automation",
-        index: "05",
-        title: "RPA & Automatisation des Processus Métier",
-        summary:
-          "Automatisation robotisée déterministe pour les tâches opérationnelles récurrentes sur navigateurs, documents et outils back-office.",
-        businessValue:
-          "La saisie manuelle, les copier-coller entre portails et le traitement répétitif de documents mobilisent inutilement vos équipes et génèrent des erreurs. Nous automatisons ces flux de manière fiable pour libérer du temps à forte valeur ajoutée.",
-        deliverables: [
-          {
-            name: "Automatisation navigateur & tâches répétitives",
-            detail:
-              "Exécution automatisée de parcours multi-étapes sur portails web, formulaires et routines planifiées.",
-          },
-          {
-            name: "Saisie & synchronisation de données",
-            detail:
-              "Transferts contrôlés et validés entre tableurs, CRM, ERP et outils métier sans API.",
-          },
-          {
-            name: "Traitement documentaire",
-            detail:
-              "Extraction, structuration et routage automatisés de données issues de PDF, factures et dossiers.",
-          },
-          {
-            name: "Reporting & workflows métier",
-            detail:
-              "Génération planifiée de rapports, consolidation et orchestration complète de processus métier.",
-          },
-        ],
+        ctaLabel: "Moderniser votre écosystème",
       },
     ],
   },
   workPage: {
     metaTitle: "Projets & Études de cas — KartagoTech Agency",
     metaDescription:
-      "Découvrez les projets de KartagoTech Agency en logiciels métier, intelligence artificielle et plateformes d'entreprise.",
+      "Découvrez les plateformes, applications et systèmes intelligents conçus et développés par KartagoTech Agency.",
     eyebrow: "Projets Sélectionnés",
-    title: "Des systèmes digitaux bâtis autour de flux opérationnels réels.",
+    title: "Conçus pour résoudre des défis concrets.",
     subtitle:
-      "Un aperçu de plateformes et systèmes d'automatisation en restauration, IA appliquée, web et RPA.",
-    viewCaseStudy: "Voir l'étude de cas",
+      "Découvrez les plateformes, applications et systèmes intelligents que nous avons conçus et développés.",
+    filters: {
+      all: "Tous les Projets",
+      software: "Logiciels & Plateformes",
+      ai: "Intelligence Artificielle",
+      automation: "Automatisation",
+      web: "Web & Expériences Digitales",
+    },
+    emptyFilter: "Aucun projet ne correspond à ce filtre.",
+    viewCaseStudy: "Explorer le projet",
     featuresLabel: "Fonctionnalités Clés",
-    statusLabel: "Statut du projet",
-    mockupLabel: "Aperçu Système",
+    statusLabel: "Domaine",
+    mockupLabel: "Interface Système",
     backToWork: "Retour aux projets",
-    challengeLabel: "Contexte Opérationnel",
-    solutionLabel: "Architecture & Approche",
-    architectureLabel: "Points Clés Techniques",
-    capabilitiesLabel: "Modules Implémentés",
+    introLabel: "01 — Introduction du Projet",
+    challengeLabel: "02 — Défi Métier",
+    solutionLabel: "03 — Notre Approche & Solution",
+    walkthroughLabel: "04 — Interface Produit & Aperçu Visuel",
+    architectureLabel: "Architecture Système",
+    capabilitiesLabel: "05 — Fonctionnalités Principales",
+    stackLabel: "06 — Stack Technologique",
+    relatedProjectsLabel: "07 — Projets Similaires",
     nextProjectLabel: "Projet Suivant",
-    inquireSimilar: "Discuter d'un système similaire",
+    inquireSimilar: "Discuter d'un projet similaire",
   },
   aboutPage: {
     metaTitle: "À propos — KartagoTech Agency",
@@ -1200,6 +1308,32 @@ const fr: Dictionary = {
     title: "Un studio digital guidé par l'ingénierie, fondé sur la clarté et l'exécution.",
     subtitle:
       "Nous accompagnons les entreprises ambitieuses dans la conception, l'architecture et le déploiement de produits digitaux utiles.",
+    philosophyPillars: [
+      {
+        index: "01",
+        keyword: "COMPRENDRE.",
+        detail:
+          "Cartographier vos flux opérationnels réels, contraintes et objectifs métier avant d'écrire la première ligne de code.",
+      },
+      {
+        index: "02",
+        keyword: "CONCEVOIR.",
+        detail:
+          "Structurer des interfaces éditoriales épurées et des architectures système résilientes pensées pour la clarté.",
+      },
+      {
+        index: "03",
+        keyword: "INGÉNIERIER.",
+        detail:
+          "Développer des logiciels maintenables, intégrations IA et automatisations déterministes avec rigueur.",
+      },
+      {
+        index: "04",
+        keyword: "ÉVOLUER.",
+        detail:
+          "Itérer, mesurer et étendre vos systèmes connectés au rythme de votre croissance.",
+      },
+    ],
     whoWeAre: {
       label: "01 — Qui nous sommes",
       title: "La rigueur technique alliée à la sobriété éditoriale.",

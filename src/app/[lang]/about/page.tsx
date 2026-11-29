@@ -64,6 +64,31 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
         </p>
       </ScrollHero>
 
+      {/* Engineering Philosophy Pillars: UNDERSTAND. DESIGN. ENGINEER. EVOLVE. */}
+      <section className="bg-[#0B1018] text-white border-b border-white/10">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-white/12">
+            {dict.aboutPage.philosophyPillars.map((pillar, idx) => (
+              <FadeIn
+                key={pillar.keyword}
+                delay={idx * 0.05}
+                className="border-r border-b border-white/12 p-7 bg-[#111520]/60"
+              >
+                <span className="block text-xs font-mono text-[#8291EA] mb-3">
+                  {pillar.index}
+                </span>
+                <h2 className="font-display text-xl sm:text-2xl font-medium tracking-tight text-white mb-2.5">
+                  {pillar.keyword}
+                </h2>
+                <p className="text-sm text-white/65 leading-relaxed">
+                  {pillar.detail}
+                </p>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Who We Are */}
       <section className="py-20 sm:py-28 bg-white border-b border-[#111318]/12">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">

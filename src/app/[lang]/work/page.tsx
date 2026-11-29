@@ -7,7 +7,7 @@ import {
   ScrollHero,
   ScrollProgressBar,
 } from "@/components/MotionPrimitives";
-import { WorkScrollStory } from "@/components/WorkScrollStory";
+import { WorkEditorialGallery } from "@/components/WorkEditorialGallery";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata({
@@ -61,16 +61,16 @@ export default function WorkPage({ params }: { params: { lang: string } }) {
         </p>
       </ScrollHero>
 
-      {/* Project Gallery — Dark Obsidian Scroll Showcase */}
-      <WorkScrollStory
+      {/* Editorial Grid with Category Filters */}
+      <WorkEditorialGallery
         projects={projects}
         locale={locale}
         labels={{
+          filters: dict.workPage.filters,
+          emptyFilter: dict.workPage.emptyFilter,
           mockupLabel: dict.workPage.mockupLabel,
-          challengeLabel: dict.workPage.challengeLabel,
-          solutionLabel: dict.workPage.solutionLabel,
-          featuresLabel: dict.workPage.featuresLabel,
           viewCaseStudy: dict.workPage.viewCaseStudy,
+          featuresLabel: dict.workPage.featuresLabel,
         }}
       />
     </>

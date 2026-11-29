@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { isValidLocale, getLocalizedPath, locales, type Locale } from "@/lib/i18n";
 import { getDictionary } from "@/lib/dictionaries";
 import { projects, getProjectBySlug } from "@/data/projects";
@@ -73,11 +73,21 @@ export default function CaseStudyPage({
   const currentIndex = projects.findIndex((p) => p.slug === project.slug);
   const nextProject = projects[(currentIndex + 1) % projects.length];
 
+  // Related projects: prioritize same filterCategory, excluding current project
+  const others = projects.filter((p) => p.slug !== project.slug);
+  const sameCategory = others.filter(
+    (p) => p.filterCategory === project.filterCategory
+  );
+  const fallback = others.filter(
+    (p) => p.filterCategory !== project.filterCategory
+  );
+  const relatedProjects = [...sameCategory, ...fallback].slice(0, 2);
+
   return (
     <>
       <ScrollProgressBar />
 
-      {/* Top Breadcrumb & Title */}
+      {/* 01 — Project Introduction */}
       <ScrollHero className="pt-12 pb-16 sm:pt-16 sm:pb-24">
         <Link
           href={getLocalizedPath("/work", locale)}
@@ -86,6 +96,10 @@ export default function CaseStudyPage({
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>{dict.workPage.backToWork}</span>
         </Link>
+
+        <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-3">
+          {dict.workPage.introLabel}
+        </p>
 
         <div className="flex flex-wrap items-center gap-4 mb-5">
           <span className="text-xs font-mono text-[#8291EA]">
@@ -100,7 +114,7 @@ export default function CaseStudyPage({
           {project.title[locale]}
         </h1>
 
-        <p className="text-lg sm:text-xl text-white/70 leading-relaxed max-w-3xl mb-10">
+        <p className="text-lg sm:text-xl text-white/75 leading-relaxed max-w-3xl mb-10">
           {project.shortDescription[locale]}
         </p>
 
@@ -116,7 +130,7 @@ export default function CaseStudyPage({
           </div>
           <div className="sm:col-span-2">
             <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-white/55 mb-2">
-              Stack & Architecture
+              {dict.workPage.stackLabel}
             </p>
             <div className="flex flex-wrap gap-2">
               {project.stack.map((tech) => (
@@ -132,107 +146,199 @@ export default function CaseStudyPage({
         </div>
       </ScrollHero>
 
-      {/* Hero Visual */}
-      <section className="py-12 sm:py-16 bg-white border-b border-[#111318]/12">
+      {/* 02 & 03 — Business Challenge & Our Approach & Solution */}
+      <section className="py-16 sm:py-24 bg-[#F7F6F2] border-b border-[#111318]/12">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+          <FadeIn className="lg:col-span-6 p-8 bg-white border border-[#111318]/12">
+            <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[#245BDB] mb-4">
+              {dict.workPage.challengeLabel}
+            </h2>
+            <p className="text-base sm:text-lg text-[#111318] leading-relaxed">
+              {project.challenge[locale]}
+            </p>
+          </FadeIn>
+
+          <FadeIn
+            delay={0.08}
+            className="lg:col-span-6 p-8 bg-[#0B1018] text-white border border-[#0B1018]"
+          >
+            <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-4">
+              {dict.workPage.solutionLabel}
+            </h2>
+            <p className="text-base sm:text-lg text-white/85 leading-relaxed">
+              {project.solution[locale]}
+            </p>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* 04 — Product Interface & Visual Walkthrough */}
+      <section className="py-16 sm:py-24 bg-white border-b border-[#111318]/12">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-          <ScrollParallax offset={20}>
+          <FadeIn className="mb-8">
+            <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[#245BDB] mb-2">
+              {dict.workPage.walkthroughLabel}
+            </h2>
+          </FadeIn>
+
+          <ScrollParallax offset={18}>
             <ProjectVisual
               type={project.visualType}
               mockupLabel={dict.workPage.mockupLabel}
             />
           </ScrollParallax>
+
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+            {project.architectureHighlights[locale].map((item, i) => (
+              <FadeIn
+                key={item}
+                delay={i * 0.04}
+                className="p-6 bg-[#F7F6F2] border border-[#111318]/10 flex items-start gap-4"
+              >
+                <span className="text-xs font-mono text-[#245BDB] shrink-0 mt-0.5">
+                  0{i + 1}
+                </span>
+                <p className="text-sm sm:text-base text-[#111318]/85 leading-relaxed">
+                  {item}
+                </p>
+              </FadeIn>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Case Study Content */}
-      <section className="py-20 sm:py-28 bg-[#F5F5F2] border-b border-[#111318]/12">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          {/* Left: Context & Solution */}
-          <div className="lg:col-span-7 space-y-12">
-            <FadeIn>
-              <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-4">
-                {dict.workPage.challengeLabel}
-              </h2>
-              <p className="text-lg text-[#111318] leading-relaxed">
-                {project.challenge[locale]}
-              </p>
-            </FadeIn>
+      {/* 05 & 06 — Main Features & Technology Stack */}
+      <section className="py-16 sm:py-24 bg-[#F7F6F2] border-b border-[#111318]/12">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <FadeIn className="lg:col-span-7 bg-white border border-[#111318]/12 p-8">
+            <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[#245BDB] mb-6">
+              {dict.workPage.capabilitiesLabel}
+            </h2>
+            <ul className="divide-y divide-[#111318]/10">
+              {project.features[locale].map((feature, i) => (
+                <li
+                  key={feature}
+                  className="py-4 flex items-center justify-between text-sm sm:text-base text-[#111318]"
+                >
+                  <span>{feature}</span>
+                  <span className="text-xs font-mono text-[#245BDB]">
+                    0{i + 1}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </FadeIn>
 
-            <FadeIn delay={0.08}>
-              <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-4">
-                {dict.workPage.solutionLabel}
+          <FadeIn
+            delay={0.08}
+            className="lg:col-span-5 bg-white border border-[#111318]/12 p-8 flex flex-col justify-between"
+          >
+            <div>
+              <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[#245BDB] mb-6">
+                {dict.workPage.stackLabel}
               </h2>
-              <p className="text-lg text-[#777777] leading-relaxed">
-                {project.solution[locale]}
-              </p>
-            </FadeIn>
-
-            <FadeIn delay={0.14}>
-              <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-5">
-                {dict.workPage.architectureLabel}
-              </h2>
-              <ul className="space-y-4 border-t border-[#111318]/12 pt-6">
-                {project.architectureHighlights[locale].map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-3 text-base text-[#111318]/85 leading-relaxed"
+              <div className="flex flex-wrap gap-2.5 mb-8">
+                {project.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-3 py-1.5 text-xs font-mono bg-[#F7F6F2] border border-[#111318]/12 text-[#111318]"
                   >
-                    <span className="w-2 h-2 bg-[#8291EA] mt-2 shrink-0" />
-                    <span>{item}</span>
-                  </li>
+                    {tech}
+                  </span>
                 ))}
-              </ul>
-            </FadeIn>
+              </div>
+            </div>
+
+            <Link
+              href={getLocalizedPath("/contact", locale)}
+              className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 bg-[#0B1018] text-white font-medium text-sm tracking-wide hover:bg-[#245BDB] transition-colors"
+            >
+              <span>{dict.workPage.inquireSimilar}</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* 07 — Related Projects */}
+      <section className="py-16 sm:py-24 bg-white border-b border-[#111318]/12">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="flex items-center justify-between gap-4 mb-10">
+            <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[#245BDB]">
+              {dict.workPage.relatedProjectsLabel}
+            </h2>
+            <Link
+              href={getLocalizedPath("/work", locale)}
+              className="text-xs font-mono uppercase tracking-[0.12em] text-[#4A5870] hover:text-[#111318] transition-colors"
+            >
+              {dict.workPage.backToWork}
+            </Link>
           </div>
 
-          {/* Right: Modules & CTA */}
-          <div className="lg:col-span-5">
-            <FadeIn delay={0.1}>
-              <div className="bg-white border border-[#111318]/12 p-8">
-                <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[#111318] mb-6">
-                  {dict.workPage.capabilitiesLabel}
-                </h2>
-                <ul className="divide-y divide-[#111318]/10 mb-8">
-                  {project.features[locale].map((feature, i) => (
-                    <li
-                      key={feature}
-                      className="py-3.5 flex items-center justify-between text-sm text-[#111318]"
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {relatedProjects.map((rel) => (
+              <article
+                key={rel.slug}
+                className="border border-[#111318]/12 bg-[#F7F6F2] p-6 sm:p-8 flex flex-col justify-between hover:border-[#245BDB]/50 transition-colors"
+              >
+                <div>
+                  <Link
+                    href={getLocalizedPath(`/work/${rel.slug}`, locale)}
+                    className="block mb-6"
+                  >
+                    <ProjectVisual
+                      type={rel.visualType}
+                      mockupLabel={dict.workPage.mockupLabel}
+                    />
+                  </Link>
+                  <div className="flex items-center justify-between gap-3 mb-2">
+                    <span className="text-xs font-mono text-[#245BDB]">
+                      PROJECT {rel.index}
+                    </span>
+                    <span className="text-[11px] font-mono uppercase text-[#777777]">
+                      {rel.category[locale]}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-2xl font-medium text-[#111318] mb-3">
+                    <Link
+                      href={getLocalizedPath(`/work/${rel.slug}`, locale)}
+                      className="hover:text-[#245BDB] transition-colors"
                     >
-                      <span>{feature}</span>
-                      <span className="text-xs font-mono text-[#8291EA]">
-                        0{i + 1}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                      {rel.title[locale]}
+                    </Link>
+                  </h3>
+                  <p className="text-sm text-[#4A5870] leading-relaxed mb-6">
+                    {rel.shortDescription[locale]}
+                  </p>
+                </div>
 
                 <Link
-                  href={getLocalizedPath("/contact", locale)}
-                  className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 bg-[#8291EA] text-[#111318] font-medium text-sm tracking-wide hover:bg-[#6e7fe3] transition-colors"
+                  href={getLocalizedPath(`/work/${rel.slug}`, locale)}
+                  className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.12em] text-[#111318] hover:text-[#245BDB] transition-colors"
                 >
-                  <span>{dict.workPage.inquireSimilar}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span>{dict.workPage.viewCaseStudy}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
-              </div>
-            </FadeIn>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Next Project Navigation */}
-      <section className="py-16 sm:py-20 bg-white">
+      <section className="py-14 sm:py-18 bg-[#0B1018] text-white">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
-            <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#777777] mb-2">
+            <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-2">
               {dict.workPage.nextProjectLabel}
             </p>
-            <h3 className="font-display text-2xl sm:text-3xl font-medium text-[#111318]">
+            <h3 className="font-display text-2xl sm:text-3xl font-medium text-white">
               {nextProject.title[locale]}
             </h3>
           </div>
           <Link
             href={getLocalizedPath(`/work/${nextProject.slug}`, locale)}
-            className="inline-flex items-center gap-2.5 px-7 py-4 border border-[#111318] text-[#111318] font-medium text-sm hover:bg-[#111318] hover:text-white transition-colors shrink-0"
+            className="inline-flex items-center gap-2.5 px-7 py-4 bg-[#8291EA] text-[#0B1018] font-medium text-sm hover:bg-[#9aa6f0] transition-colors shrink-0"
           >
             <span>{dict.workPage.viewCaseStudy}</span>
             <ArrowRight className="w-4 h-4" />
