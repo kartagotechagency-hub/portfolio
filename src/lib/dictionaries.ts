@@ -196,6 +196,9 @@ export interface Dictionary {
     eyebrow: string;
     title: string;
     subtitle: string;
+    projectIntroLabel: string;
+    projectIntroText: string;
+    projectTypes: { icon: string; label: string; description: string }[];
     directContactLabel: string;
     emailLabel: string;
     emailValue: string;
@@ -789,10 +792,20 @@ const en: Dictionary = {
     metaTitle: "Contact — KartagoTech Agency",
     metaDescription:
       "Start a conversation with KartagoTech Agency about your web, custom software, AI, or digital transformation project.",
-    eyebrow: "Contact",
-    title: "Let's discuss what we can build together.",
+    eyebrow: "Start a Project",
+    title: "Tell us what you're building.",
     subtitle:
-      "Tell us about your project, timeline, and goals. We review every inquiry carefully and respond directly.",
+      "Share your challenge and we'll outline a clear approach. Every inquiry gets a direct, thoughtful response.",
+    projectIntroLabel: "What are you working on?",
+    projectIntroText:
+      "Select the type of project that best describes your challenge — it helps us respond with the right expertise from day one.",
+    projectTypes: [
+      { icon: "🌐", label: "Web & Mobile App", description: "Consumer-facing product, internal tool or mobile experience" },
+      { icon: "⚙️", label: "Custom Software", description: "Business platform, ERP integration or bespoke operations system" },
+      { icon: "🤖", label: "AI & Automation", description: "Intelligent assistant, data pipeline or process automation" },
+      { icon: "🔄", label: "Digital Transformation", description: "Modernising legacy systems or connecting disconnected tools" },
+      { icon: "💡", label: "Advisory / Multiple", description: "Strategic guidance across domains or a multi-track engagement" },
+    ],
     directContactLabel: "Direct Contact",
     emailLabel: "Email",
     emailValue: "kartagotechagency@gmail.com",
@@ -1402,10 +1415,20 @@ const fr: Dictionary = {
     metaTitle: "Contact — KartagoTech Agency",
     metaDescription:
       "Contactez KartagoTech Agency pour discuter de votre projet web, logiciel sur mesure, IA ou transformation digitale.",
-    eyebrow: "Contact",
-    title: "Parlons de ce que nous pouvons bâtir ensemble.",
+    eyebrow: "Démarrer un Projet",
+    title: "Parlez-nous de ce que vous construisez.",
     subtitle:
-      "Présentez-nous votre projet, vos délais et vos objectifs. Chaque demande est étudiée avec attention pour une réponse directe.",
+      "Partagez votre défi et nous définirons une approche claire. Chaque demande reçoit une réponse directe et personnalisée.",
+    projectIntroLabel: "Sur quoi travaillez-vous ?",
+    projectIntroText:
+      "Sélectionnez le type de projet qui décrit le mieux votre besoin — cela nous permet de vous répondre avec la bonne expertise dès le départ.",
+    projectTypes: [
+      { icon: "🌐", label: "Application Web & Mobile", description: "Produit grand public, outil interne ou expérience mobile" },
+      { icon: "⚙️", label: "Logiciel sur Mesure", description: "Plateforme métier, intégration ERP ou système opérationnel" },
+      { icon: "🤖", label: "IA & Automatisation", description: "Assistant intelligent, pipeline de données ou automatisation de processus" },
+      { icon: "🔄", label: "Transformation Digitale", description: "Modernisation de systèmes existants ou connexion d'outils cloisonnés" },
+      { icon: "💡", label: "Conseil / Multiple", description: "Accompagnement stratégique multi-domaines ou engagement multi-axes" },
+    ],
     directContactLabel: "Contact Direct",
     emailLabel: "E-mail",
     emailValue: "kartagotechagency@gmail.com",

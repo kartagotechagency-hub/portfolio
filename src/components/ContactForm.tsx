@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { ArrowRight, CheckCircle2, AlertCircle } from "lucide-react";
 import type { Dictionary } from "@/lib/dictionaries";
 
 interface ContactFormProps {
   dict: Dictionary["contactPage"]["form"];
+  preSelectedService?: string;
 }
 
 interface FormState {
@@ -26,8 +27,22 @@ const initialState: FormState = {
   description: "",
 };
 
-export function ContactForm({ dict }: ContactFormProps) {
-  const [form, setForm] = useState<FormState>(initialState);
+export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
+  const [form, setForm] = useState<FormState>({
+    name: "",
+    email: "",
+    company: "",
+    service: preSelectedService ?? "",
+    budget: "",
+    description: "",
+  });
+
+  // Keep service field in sync when parent sends a pre-selection
+  useEffect(() => {
+    if (preSelectedService) {
+      setForm((prev) => ({ ...prev, service: preSelectedService }));
+    }
+  }, [preSelectedService]);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
