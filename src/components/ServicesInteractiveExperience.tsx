@@ -66,12 +66,12 @@ export function ServicesInteractiveExperience({
 
   return (
     <section className="bg-[#F7F6F2] text-[#111318] border-b border-[#111318]/12 py-14 sm:py-20">
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-        {/* Interactive 5-Service Selector */}
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        {/* Left: Five Selectable Services Rail */}
         <div
           role="tablist"
           aria-label="Services selector"
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-l border-[#111318]/15 mb-12 bg-white"
+          className="lg:col-span-4 lg:sticky lg:top-28 border-t border-l border-[#111318]/15 bg-white"
         >
           {sections.map((service) => {
             const isActive = service.id === activeService.id;
@@ -82,26 +82,31 @@ export function ServicesInteractiveExperience({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => handleSelect(service.id)}
-                className={`relative text-left p-5 border-r border-b border-[#111318]/15 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB] ${
+                className={`relative w-full text-left p-5 sm:p-6 border-r border-b border-[#111318]/15 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB] ${
                   isActive
                     ? "bg-[#0B1018] text-white"
                     : "bg-white text-[#111318] hover:bg-[#F5F5F2]"
                 }`}
               >
-                <span
-                  className={`block text-[11px] font-mono mb-2 ${
-                    isActive ? "text-[#8291EA]" : "text-[#777777]"
-                  }`}
-                >
-                  {service.index}
-                </span>
-                <span className="block font-display text-sm sm:text-base font-medium leading-snug">
+                <div className="flex items-center justify-between mb-1.5">
+                  <span
+                    className={`text-[11px] font-mono ${
+                      isActive ? "text-[#8291EA]" : "text-[#777777]"
+                    }`}
+                  >
+                    {service.index}
+                  </span>
+                  {isActive && (
+                    <ArrowRight className="w-3.5 h-3.5 text-[#8291EA]" />
+                  )}
+                </div>
+                <span className="block font-display text-base sm:text-lg font-medium leading-snug">
                   {service.title}
                 </span>
                 {isActive && (
                   <motion.span
-                    layoutId="service-tab-indicator"
-                    className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#8291EA]"
+                    layoutId="service-rail-indicator"
+                    className="absolute top-0 bottom-0 left-0 w-[3px] bg-[#8291EA]"
                   />
                 )}
               </button>
@@ -109,45 +114,52 @@ export function ServicesInteractiveExperience({
           })}
         </div>
 
-        {/* Dynamic Presentation Area */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeService.id}
-            initial={
-              shouldReduceMotion
-                ? { opacity: 1 }
-                : { opacity: 0, y: 12 }
-            }
-            animate={{ opacity: 1, y: 0 }}
-            exit={
-              shouldReduceMotion
-                ? { opacity: 1 }
-                : { opacity: 0, y: -8 }
-            }
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start"
-          >
-            {/* Left: Problem, Solution, Capabilities, CTA */}
-            <div className="lg:col-span-6 space-y-8">
+        {/* Right: Large Realistic Product Visualization + Concise Technical Context */}
+        <div className="lg:col-span-8">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeService.id}
+              initial={
+                shouldReduceMotion
+                  ? { opacity: 1 }
+                  : { opacity: 0, y: 10 }
+              }
+              animate={{ opacity: 1, y: 0 }}
+              exit={
+                shouldReduceMotion
+                  ? { opacity: 1 }
+                  : { opacity: 0, y: -6 }
+              }
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="space-y-8"
+            >
+              {/* Primary Visual Demonstration */}
               <div>
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="text-xs font-mono text-[#245BDB]">
-                    {activeService.index}
+                <div className="mb-3 flex items-center justify-between">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#777777]">
+                    {labels.demoLabel}
                   </span>
-                  <span className="h-px w-8 bg-[#111318]/20" />
-                  <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#777777]">
-                    {activeService.title}
+                  <span className="text-[11px] font-mono text-[#245BDB]">
+                    {activeService.index} / 0{sections.length}
                   </span>
                 </div>
-                <h2 className="font-display text-3xl sm:text-4xl font-medium tracking-editorial text-[#111318] mb-4">
+                <ServiceDemonstration
+                  serviceId={activeService.id}
+                  locale={locale}
+                />
+              </div>
+
+              {/* Service Title & Summary */}
+              <div className="pt-2">
+                <h2 className="font-display text-2xl sm:text-3xl font-medium tracking-editorial text-[#111318] mb-3">
                   {activeService.title}
                 </h2>
-                <p className="text-base sm:text-lg text-[#4A5870] leading-relaxed">
+                <p className="text-base text-[#4A5870] leading-relaxed max-w-2xl">
                   {activeService.summary}
                 </p>
               </div>
 
-              {/* Business Problem vs KartagoTech Solution */}
+              {/* Concise Business Problem vs Solution */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-5 bg-white border border-[#111318]/12">
                   <h3 className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#777777] mb-2">
@@ -167,18 +179,18 @@ export function ServicesInteractiveExperience({
                 </div>
               </div>
 
-              {/* Concrete Capabilities & Deliverables */}
+              {/* Scannable Capabilities & Deliverables */}
               <div>
-                <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#777777] mb-4">
+                <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#777777] mb-3">
                   {labels.deliverablesLabel}
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-[#111318]/12 bg-white">
                   {activeService.deliverables.map((item) => (
                     <div
                       key={item.name}
-                      className="border-r border-b border-[#111318]/12 p-5"
+                      className="border-r border-b border-[#111318]/12 p-4 sm:p-5"
                     >
-                      <h4 className="font-display text-base font-medium text-[#111318] mb-1.5">
+                      <h4 className="font-display text-sm sm:text-base font-medium text-[#111318] mb-1">
                         {item.name}
                       </h4>
                       <p className="text-xs sm:text-sm text-[#777777] leading-relaxed">
@@ -189,8 +201,8 @@ export function ServicesInteractiveExperience({
                 </div>
               </div>
 
-              {/* Relevant CTA */}
-              <div className="pt-2">
+              {/* Action CTA */}
+              <div className="pt-1">
                 <Link
                   href={getLocalizedPath("/contact", locale)}
                   className="inline-flex items-center gap-3 px-7 py-4 bg-[#111318] text-white text-sm font-medium tracking-wide hover:bg-[#245BDB] transition-colors"
@@ -199,25 +211,9 @@ export function ServicesInteractiveExperience({
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
-            </div>
-
-            {/* Right: Realistic Visual Demonstration */}
-            <div className="lg:col-span-6 lg:sticky lg:top-28">
-              <div className="mb-3 flex items-center justify-between">
-                <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#777777]">
-                  {labels.demoLabel}
-                </span>
-                <span className="text-[11px] font-mono text-[#245BDB]">
-                  {activeService.index} / 0{sections.length}
-                </span>
-              </div>
-              <ServiceDemonstration
-                serviceId={activeService.id}
-                locale={locale}
-              />
-            </div>
-          </motion.div>
-        </AnimatePresence>
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </div>
     </section>
   );
