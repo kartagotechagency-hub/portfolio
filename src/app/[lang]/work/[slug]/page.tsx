@@ -179,12 +179,18 @@ export default function CaseStudyPage({
             <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[#245BDB] mb-2">
               {dict.workPage.walkthroughLabel}
             </h2>
+            <p className="text-xs font-mono text-[#777777] flex items-center gap-2">
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#8291EA] animate-pulse" />
+              {dict.workPage.walkthroughInteractiveHint}
+            </p>
           </FadeIn>
 
           <ScrollParallax offset={18}>
             <ProjectVisual
               type={project.visualType}
               mockupLabel={dict.workPage.mockupLabel}
+              interactive={true}
+              interactiveHint={dict.workPage.walkthroughInteractiveHint}
             />
           </ScrollParallax>
 

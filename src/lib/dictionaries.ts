@@ -101,6 +101,18 @@ export interface Dictionary {
     businessValueLabel: string;
     deliverablesLabel: string;
     demoLabel: string;
+    transformationBridge: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      beforeLabel: string;
+      beforeTitle: string;
+      beforeItems: string[];
+      afterLabel: string;
+      afterTitle: string;
+      afterItems: string[];
+      convergenceLabel: string;
+    };
     ctaTitle: string;
     ctaDescription: string;
     ctaButton: string;
@@ -141,6 +153,7 @@ export interface Dictionary {
     challengeLabel: string;
     solutionLabel: string;
     walkthroughLabel: string;
+    walkthroughInteractiveHint: string;
     architectureLabel: string;
     capabilitiesLabel: string;
     stackLabel: string;
@@ -481,6 +494,29 @@ const en: Dictionary = {
     businessValueLabel: "Business Value",
     deliverablesLabel: "Capabilities & Deliverables",
     demoLabel: "Interactive Technology Preview",
+    transformationBridge: {
+      eyebrow: "From Manual to Intelligent",
+      title: "Turning disconnected operations into one cohesive system.",
+      subtitle:
+        "Most businesses don't lack tools — they lack connection between them. As we engineer your solution, manual friction converges into one orchestrated workflow.",
+      beforeLabel: "Before // Fragmented Operations",
+      beforeTitle: "Repetitive manual work",
+      beforeItems: [
+        "Scattered spreadsheets & duplicate data entry",
+        "Manual copy-paste between ERP, CRM & email",
+        "Delayed reporting with no single source of truth",
+        "Human bottlenecks on routine approvals",
+      ],
+      afterLabel: "After // Connected Architecture",
+      afterTitle: "One intelligent digital workflow",
+      afterItems: [
+        "Unified data model synced in real time",
+        "API-driven workflows & automated triggers",
+        "AI-assisted triage, search & document routing",
+        "Clear operational visibility from one dashboard",
+      ],
+      convergenceLabel: "SYSTEM CONVERGENCE",
+    },
     ctaTitle: "Need a tailored technical scope?",
     ctaDescription:
       "Share your operational goals and we will outline a clear architecture and delivery plan.",
@@ -683,6 +719,7 @@ const en: Dictionary = {
     challengeLabel: "02 — Business Challenge",
     solutionLabel: "03 — Our Approach & Solution",
     walkthroughLabel: "04 — Product Interface & Visual Walkthrough",
+    walkthroughInteractiveHint: "INTERACTIVE // EXPLORE THE INTERFACE",
     architectureLabel: "System Architecture",
     capabilitiesLabel: "05 — Main Features",
     stackLabel: "06 — Technology Stack",
@@ -1104,6 +1141,29 @@ const fr: Dictionary = {
     businessValueLabel: "Valeur Métier",
     deliverablesLabel: "Capacités & Livrables",
     demoLabel: "Aperçu Technologique Interactif",
+    transformationBridge: {
+      eyebrow: "Du Manuel à l'Intelligent",
+      title: "Transformer des opérations cloisonnées en un système unifié.",
+      subtitle:
+        "La plupart des entreprises ne manquent pas d'outils — elles manquent de connexion entre eux. Nous transformons la friction manuelle en un flux orchestré.",
+      beforeLabel: "Avant // Opérations Fragmentées",
+      beforeTitle: "Tâches manuelles répétitives",
+      beforeItems: [
+        "Tableurs dispersés & double saisie des données",
+        "Copier-coller manuel entre ERP, CRM et e-mails",
+        "Reporting tardif sans source de vérité unique",
+        "Goulots d'étranglement sur les validations courantes",
+      ],
+      afterLabel: "Après // Architecture Connectée",
+      afterTitle: "Un flux digital intelligent et unifié",
+      afterItems: [
+        "Modèle de données unifié et synchronisé en temps réel",
+        "Workflows pilotés par API & déclencheurs automatisés",
+        "Tri, recherche et routage documentaire assistés par IA",
+        "Visibilité opérationnelle claire depuis un seul tableau de bord",
+      ],
+      convergenceLabel: "CONVERGENCE SYSTÈME",
+    },
     ctaTitle: "Besoin d'un cadrage technique sur mesure ?",
     ctaDescription:
       "Partagez vos enjeux opérationnels et nous vous proposerons une architecture claire ainsi qu'un plan de livraison.",
@@ -1306,6 +1366,7 @@ const fr: Dictionary = {
     challengeLabel: "02 — Défi Métier",
     solutionLabel: "03 — Notre Approche & Solution",
     walkthroughLabel: "04 — Interface Produit & Aperçu Visuel",
+    walkthroughInteractiveHint: "INTERACTIF // EXPLOREZ L'INTERFACE",
     architectureLabel: "Architecture Système",
     capabilitiesLabel: "05 — Fonctionnalités Principales",
     stackLabel: "06 — Stack Technologique",

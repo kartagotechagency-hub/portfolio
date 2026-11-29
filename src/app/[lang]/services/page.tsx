@@ -9,6 +9,7 @@ import {
   ScrollProgressBar,
 } from "@/components/MotionPrimitives";
 import { ServicesInteractiveExperience } from "@/components/ServicesInteractiveExperience";
+import { ServicesTransformationSection } from "@/components/ServicesTransformationSection";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata({
@@ -72,6 +73,11 @@ export default function ServicesPage({ params }: { params: { lang: string } }) {
           deliverablesLabel: dict.servicesPage.deliverablesLabel,
           demoLabel: dict.servicesPage.demoLabel,
         }}
+      />
+
+      {/* Transition Bridge: From Manual to Intelligent */}
+      <ServicesTransformationSection
+        data={dict.servicesPage.transformationBridge}
       />
 
       {/* Bottom CTA */}

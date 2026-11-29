@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import {
   QrCode,
   Printer,
@@ -23,20 +25,28 @@ interface ProjectVisualProps {
     | "voice-agent"
     | "rpa-workflow";
   mockupLabel: string;
+  interactive?: boolean;
+  interactiveHint?: string;
   className?: string;
 }
 
 /**
  * Editorial, Swiss-styled system previews for KartagoTech's portfolio projects.
+ * Supports an interactive mode for case study pages so visitors can explore
+ * live product states without leaving the walkthrough.
  */
 export function ProjectVisual({
   type,
   mockupLabel,
+  interactive = false,
+  interactiveHint,
   className = "",
 }: ProjectVisualProps) {
   return (
     <div
-      className={`relative w-full aspect-[16/10] bg-[#111318] border border-[#111318]/15 overflow-hidden select-none group ${className}`}
+      className={`relative w-full aspect-[16/10] bg-[#111318] border border-[#111318]/15 overflow-hidden group ${
+        interactive ? "select-text" : "select-none"
+      } ${className}`}
     >
       {/* Top status bar */}
       <div className="relative z-10 flex items-center justify-between px-4 sm:px-6 py-3 border-b border-white/10 bg-[#111318]">
@@ -46,27 +56,44 @@ export function ProjectVisual({
             {mockupLabel}
           </span>
         </div>
-        <span className="text-[10px] font-mono text-white/40 hidden sm:inline">
-          KARTAGOTECH // SYSTEM
+        <span className="text-[10px] font-mono text-[#8291EA]/90 hidden sm:inline">
+          {interactive && interactiveHint ? interactiveHint : "KARTAGOTECH // SYSTEM"}
         </span>
       </div>
 
       {/* Visual Body */}
       <div className="relative z-10 h-[calc(100%-41px)] p-4 sm:p-6 md:p-8 flex items-center justify-center">
-        {type === "restaurant" && <RestaurantMockup />}
-        {type === "chatbotpro" && <ChatbotProMockup />}
-        {type === "lexassist" && <LexAssistMockup />}
-        {type === "elearning" && <ElearningMockup />}
-        {type === "voice-agent" && <VoiceAgentMockup />}
-        {type === "rpa-workflow" && <RpaWorkflowMockup />}
+        {type === "restaurant" && <RestaurantMockup interactive={interactive} />}
+        {type === "chatbotpro" && <ChatbotProMockup interactive={interactive} />}
+        {type === "lexassist" && <LexAssistMockup interactive={interactive} />}
+        {type === "elearning" && <ElearningMockup interactive={interactive} />}
+        {type === "voice-agent" && <VoiceAgentMockup interactive={interactive} />}
+        {type === "rpa-workflow" && <RpaWorkflowMockup interactive={interactive} />}
       </div>
     </div>
   );
 }
 
-function RestaurantMockup() {
+type TicketStatus = "NEW" | "PREP" | "READY";
+
+function RestaurantMockup({ interactive }: { interactive: boolean }) {
+  const [ticketStatuses, setTicketStatuses] = useState<Record<string, TicketStatus>>({
+    "#104": "PREP",
+    "#105": "NEW",
+  });
+
+  function cycleTicket(id: string) {
+    if (!interactive) return;
+    setTicketStatuses((prev) => {
+      const current = prev[id];
+      const next: TicketStatus =
+        current === "NEW" ? "PREP" : current === "PREP" ? "READY" : "NEW";
+      return { ...prev, [id]: next };
+    });
+  }
+
   return (
-    <div className="w-full h-full grid grid-cols-12 gap-3 sm:gap-4 transition-transform duration-500 group-hover:scale-[1.015]">
+    <div className="w-full h-full grid grid-cols-12 gap-3 sm:gap-4 transition-transform duration-500 group-hover:scale-[1.01]">
       <div className="col-span-5 bg-[#F5F5F2] text-[#111318] p-3 sm:p-4 flex flex-col justify-between border border-white/10">
         <div>
           <div className="flex items-center justify-between border-b border-[#111318]/10 pb-2 mb-3">
@@ -81,7 +108,7 @@ function RestaurantMockup() {
           <div className="space-y-1.5 text-[10px] sm:text-[11px]">
             <div className="flex justify-between py-1 border-b border-[#111318]/8">
               <span>2x Entrée Saison</span>
-              <span className="font-mono text-[#777777]">PREP</span>
+              <span className="font-mono text-[#777777]">{ticketStatuses["#104"]}</span>
             </div>
             <div className="flex justify-between py-1 border-b border-[#111318]/8">
               <span>1x Plat Signature</span>
@@ -108,26 +135,41 @@ function RestaurantMockup() {
             <Printer className="w-3.5 h-3.5 text-[#8291EA]" strokeWidth={1.75} />
           </div>
           <div className="grid grid-cols-2 gap-2.5">
-            <div className="border border-white/10 bg-[#111318] p-2.5">
-              <div className="flex items-center justify-between text-[10px] font-mono text-[#8291EA] mb-1.5">
-                <span>TICKET #104</span>
-                <span>04:12</span>
-              </div>
-              <div className="space-y-1 text-[10px] text-white/80">
-                <p>• Table 04 — Main</p>
-                <p>• Table 04 — Side</p>
-              </div>
-            </div>
-            <div className="border border-white/10 bg-[#111318] p-2.5">
-              <div className="flex items-center justify-between text-[10px] font-mono text-white/50 mb-1.5">
-                <span>RECEIPT #105</span>
-                <span>PRINT</span>
-              </div>
-              <div className="space-y-1 text-[10px] text-white/80">
-                <p>• QR Takeaway</p>
-                <p>• Thermal queued</p>
-              </div>
-            </div>
+            {(["#104", "#105"] as const).map((id) => {
+              const status = ticketStatuses[id];
+              const isReady = status === "READY";
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  disabled={!interactive}
+                  onClick={() => cycleTicket(id)}
+                  className={`text-left border p-2.5 transition-colors ${
+                    interactive
+                      ? "cursor-pointer hover:border-[#8291EA]/60"
+                      : "cursor-default"
+                  } ${
+                    isReady
+                      ? "border-[#8291EA] bg-[#8291EA]/12"
+                      : "border-white/10 bg-[#111318]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between text-[10px] font-mono text-[#8291EA] mb-1.5">
+                    <span>TICKET {id}</span>
+                    <span>{status}</span>
+                  </div>
+                  <div className="space-y-1 text-[10px] text-white/80">
+                    <p>{id === "#104" ? "• Table 04 — Main" : "• QR Takeaway"}</p>
+                    <p>{id === "#104" ? "• Table 04 — Side" : "• Thermal queued"}</p>
+                  </div>
+                  {interactive && (
+                    <p className="mt-2 text-[9px] font-mono text-white/45">
+                      Click to advance →
+                    </p>
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -142,9 +184,29 @@ function RestaurantMockup() {
   );
 }
 
-function ChatbotProMockup() {
+const CHATBOT_PRESETS = [
+  {
+    name: "Periwinkle",
+    accent: "#8291EA",
+    tenant: "org_94a2",
+    tone: "Concise",
+    reply: "Yes. Each tenant has isolated docs, tone, and one-line JS embed.",
+  },
+  {
+    name: "Cobalt",
+    accent: "#245BDB",
+    tenant: "org_legal_07",
+    tone: "Formal",
+    reply: "All responses are scoped strictly to your tenant's indexed documents.",
+  },
+];
+
+function ChatbotProMockup({ interactive }: { interactive: boolean }) {
+  const [presetIdx, setPresetIdx] = useState(0);
+  const preset = CHATBOT_PRESETS[presetIdx];
+
   return (
-    <div className="w-full h-full grid grid-cols-12 gap-3 sm:gap-4 transition-transform duration-500 group-hover:scale-[1.015]">
+    <div className="w-full h-full grid grid-cols-12 gap-3 sm:gap-4 transition-transform duration-500 group-hover:scale-[1.01]">
       <div className="col-span-6 bg-[#1A1D24] border border-white/12 p-3 sm:p-4 flex flex-col justify-between text-white">
         <div>
           <div className="flex items-center justify-between border-b border-white/10 pb-2 mb-3">
@@ -153,15 +215,40 @@ function ChatbotProMockup() {
             </span>
             <Code2 className="w-3.5 h-3.5 text-[#8291EA]" strokeWidth={1.75} />
           </div>
+
+          {interactive && (
+            <div className="flex items-center gap-1.5 mb-2.5">
+              {CHATBOT_PRESETS.map((item, idx) => (
+                <button
+                  key={item.tenant}
+                  type="button"
+                  onClick={() => setPresetIdx(idx)}
+                  className={`px-2 py-1 text-[9px] font-mono uppercase border transition-colors ${
+                    presetIdx === idx
+                      ? "border-[#8291EA] bg-[#8291EA]/20 text-white"
+                      : "border-white/15 text-white/55 hover:text-white"
+                  }`}
+                >
+                  {item.tone}
+                </button>
+              ))}
+            </div>
+          )}
+
           <div className="space-y-2 text-[10px] sm:text-[11px] mb-3">
-            <div className="flex items-center justify-between p-2 border border-[#8291EA]/40 bg-[#8291EA]/10">
+            <div
+              className="flex items-center justify-between p-2 border bg-white/5"
+              style={{ borderColor: preset.accent }}
+            >
               <span>Brand Accent</span>
-              <span className="font-mono text-[#8291EA]">#8291EA</span>
+              <span className="font-mono" style={{ color: preset.accent }}>
+                {preset.accent}
+              </span>
             </div>
             <div className="p-2 border border-white/10 bg-[#111318] font-mono text-[9px] sm:text-[10px] text-white/80 leading-relaxed overflow-hidden">
               {`<script src="cdn.chatbotpro.io/w.js"`}
               <br />
-              {`  data-tenant="org_94a2" async />`}
+              {`  data-tenant="${preset.tenant}" async />`}
             </div>
           </div>
         </div>
@@ -174,7 +261,7 @@ function ChatbotProMockup() {
       <div className="col-span-6 bg-[#F5F5F2] text-[#111318] p-3 sm:p-4 flex flex-col justify-between">
         <div className="flex items-center justify-between border-b border-[#111318]/10 pb-2">
           <div className="flex items-center gap-2">
-            <Bot className="w-3.5 h-3.5 text-[#8291EA]" strokeWidth={1.75} />
+            <Bot className="w-3.5 h-3.5" style={{ color: preset.accent }} strokeWidth={1.75} />
             <span className="text-xs font-semibold">ChatbotPro Widget</span>
           </div>
           <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 bg-[#111318] text-white">
@@ -186,10 +273,11 @@ function ChatbotProMockup() {
           <div className="bg-white border border-[#111318]/10 p-2 ml-6">
             <p>Can we customize the assistant per domain?</p>
           </div>
-          <div className="bg-[#111318] text-white p-2.5 mr-4">
-            <p className="text-white/90 leading-relaxed">
-              Yes. Each tenant has isolated docs, tone, and one-line JS embed.
-            </p>
+          <div
+            className="text-white p-2.5 mr-4 border-l-2"
+            style={{ backgroundColor: "#111318", borderLeftColor: preset.accent }}
+          >
+            <p className="text-white/90 leading-relaxed">{preset.reply}</p>
           </div>
         </div>
 
@@ -202,9 +290,28 @@ function ChatbotProMockup() {
   );
 }
 
-function LexAssistMockup() {
+const LEX_DOCS = [
+  {
+    tag: "CLIENT DOSSIER",
+    name: "Commercial Lease §4.2",
+    answer: "Notice period requires 90 days written delivery prior to renewal.",
+    cite: "CITE: Lease_Agreement.pdf · Page 12, Clause 4.2",
+  },
+  {
+    tag: "LOCAL RAG INDEX",
+    name: "Case_Brief_2026.pdf",
+    answer: "Indemnity cap is limited to 12 months of recurring service fees.",
+    cite: "CITE: Case_Brief_2026.pdf · Page 4, Section 2.1",
+  },
+];
+
+function LexAssistMockup({ interactive }: { interactive: boolean }) {
+  const [docIdx, setDocIdx] = useState(0);
+  const [webSearch, setWebSearch] = useState(false);
+  const doc = LEX_DOCS[docIdx];
+
   return (
-    <div className="w-full h-full grid grid-cols-12 gap-3 sm:gap-4 transition-transform duration-500 group-hover:scale-[1.015]">
+    <div className="w-full h-full grid grid-cols-12 gap-3 sm:gap-4 transition-transform duration-500 group-hover:scale-[1.01]">
       <div className="col-span-5 bg-[#1A1D24] border border-white/12 p-3 sm:p-4 flex flex-col justify-between text-white">
         <div>
           <div className="flex items-center justify-between border-b border-white/10 pb-2 mb-3">
@@ -214,18 +321,33 @@ function LexAssistMockup() {
             <Scale className="w-3.5 h-3.5 text-[#8291EA]" strokeWidth={1.75} />
           </div>
           <div className="space-y-2 text-[10px] sm:text-[11px]">
-            <div className="p-2 border border-[#8291EA]/40 bg-[#8291EA]/10">
-              <p className="font-mono text-[9px] text-[#8291EA] mb-0.5">
-                CLIENT DOSSIER
-              </p>
-              <p className="text-white/90 truncate">Commercial Lease §4.2</p>
-            </div>
-            <div className="p-2 border border-white/10 bg-[#111318]">
-              <p className="font-mono text-[9px] text-white/40 mb-0.5">
-                LOCAL RAG INDEX
-              </p>
-              <p className="text-white/75 truncate">Case_Brief_2026.pdf</p>
-            </div>
+            {LEX_DOCS.map((item, idx) => {
+              const active = docIdx === idx;
+              return (
+                <button
+                  key={item.name}
+                  type="button"
+                  disabled={!interactive}
+                  onClick={() => setDocIdx(idx)}
+                  className={`w-full text-left p-2 border transition-colors ${
+                    interactive ? "cursor-pointer" : "cursor-default"
+                  } ${
+                    active
+                      ? "border-[#8291EA]/60 bg-[#8291EA]/12"
+                      : "border-white/10 bg-[#111318] hover:border-white/25"
+                  }`}
+                >
+                  <p
+                    className={`font-mono text-[9px] mb-0.5 ${
+                      active ? "text-[#8291EA]" : "text-white/40"
+                    }`}
+                  >
+                    {item.tag}
+                  </p>
+                  <p className="text-white/90 truncate">{item.name}</p>
+                </button>
+              );
+            })}
           </div>
         </div>
         <div className="border-t border-white/10 pt-2 flex items-center justify-between text-[10px] font-mono text-white/50">
@@ -240,18 +362,25 @@ function LexAssistMockup() {
             <FileSearch className="w-3.5 h-3.5 text-[#8291EA]" strokeWidth={1.75} />
             <span className="text-xs font-semibold">LexAssist Desktop</span>
           </div>
-          <span className="inline-flex items-center gap-1 text-[9px] font-mono px-1.5 py-0.5 border border-[#111318]/20 text-[#777777]">
-            <Globe className="w-2.5 h-2.5" /> WEB: OPT
-          </span>
+          <button
+            type="button"
+            disabled={!interactive}
+            onClick={() => setWebSearch((v) => !v)}
+            className={`inline-flex items-center gap-1 text-[9px] font-mono px-1.5 py-0.5 border transition-colors ${
+              webSearch
+                ? "border-[#245BDB] bg-[#245BDB]/10 text-[#245BDB]"
+                : "border-[#111318]/20 text-[#777777]"
+            }`}
+          >
+            <Globe className="w-2.5 h-2.5" /> WEB: {webSearch ? "ON" : "OPT"}
+          </button>
         </div>
 
         <div className="space-y-2 my-2 text-[10px] sm:text-[11px]">
           <div className="bg-white border border-[#111318]/10 p-2.5">
-            <p className="text-[#111318] leading-relaxed">
-              Notice period requires 90 days written delivery prior to renewal.
-            </p>
+            <p className="text-[#111318] leading-relaxed">{doc.answer}</p>
             <p className="mt-1.5 text-[9px] font-mono text-[#8291EA]">
-              CITE: Lease_Agreement.pdf · Page 12, Clause 4.2
+              {doc.cite}
             </p>
           </div>
         </div>
@@ -265,9 +394,17 @@ function LexAssistMockup() {
   );
 }
 
-function ElearningMockup() {
+const ELEARNING_STEPS = [
+  { label: "01. Social Inquiry", tag: "MANYCHAT", detail: "Auto-qualify lead → Send course registration link" },
+  { label: "02. Course Onboarding", tag: "WP LMS", detail: "Learner enrolled → Unlock Modules 01–06 & quizzes" },
+];
+
+function ElearningMockup({ interactive }: { interactive: boolean }) {
+  const [stepIdx, setStepIdx] = useState(0);
+  const current = ELEARNING_STEPS[stepIdx];
+
   return (
-    <div className="w-full h-full grid grid-cols-12 gap-3 sm:gap-4 transition-transform duration-500 group-hover:scale-[1.015]">
+    <div className="w-full h-full grid grid-cols-12 gap-3 sm:gap-4 transition-transform duration-500 group-hover:scale-[1.01]">
       <div className="col-span-5 bg-[#F5F5F2] text-[#111318] p-3 sm:p-4 flex flex-col justify-between">
         <div>
           <div className="flex items-center justify-between border-b border-[#111318]/10 pb-2 mb-3">
@@ -310,21 +447,25 @@ function ElearningMockup() {
           </div>
           <div className="border border-[#8291EA]/40 bg-[#8291EA]/10 p-3 mb-2.5">
             <p className="text-[9px] font-mono text-[#8291EA] mb-1">
-              TRIGGER // SOCIAL DM & COMMENT
+              TRIGGER // {current.tag}
             </p>
-            <p className="text-xs text-white/90">
-              Auto-qualify lead → Send course registration link
-            </p>
+            <p className="text-xs text-white/90">{current.detail}</p>
           </div>
           <div className="space-y-1.5 text-[10px] text-white/75">
-            <div className="flex justify-between">
-              <span>01. Social Inquiry</span>
-              <span className="font-mono text-[#8291EA]">MANYCHAT</span>
-            </div>
-            <div className="flex justify-between">
-              <span>02. Course Onboarding</span>
-              <span className="font-mono text-white/60">WP LMS</span>
-            </div>
+            {ELEARNING_STEPS.map((s, idx) => (
+              <button
+                key={s.label}
+                type="button"
+                disabled={!interactive}
+                onClick={() => setStepIdx(idx)}
+                className={`w-full flex justify-between px-2 py-1 transition-colors ${
+                  interactive ? "cursor-pointer hover:bg-white/5" : "cursor-default"
+                } ${stepIdx === idx ? "bg-white/5 text-white" : "text-white/60"}`}
+              >
+                <span>{s.label}</span>
+                <span className="font-mono text-[#8291EA]">{s.tag}</span>
+              </button>
+            ))}
           </div>
         </div>
         <div className="border-t border-white/10 pt-2 flex items-center justify-between text-[10px] font-mono">
@@ -336,9 +477,14 @@ function ElearningMockup() {
   );
 }
 
-function VoiceAgentMockup() {
+const VOICE_STATES = ["LISTENING", "BARGE-IN", "RESPONDING"] as const;
+
+function VoiceAgentMockup({ interactive }: { interactive: boolean }) {
+  const [stateIdx, setStateIdx] = useState(0);
+  const stateLabel = VOICE_STATES[stateIdx];
+
   return (
-    <div className="w-full h-full grid grid-cols-12 gap-3 sm:gap-4 transition-transform duration-500 group-hover:scale-[1.015]">
+    <div className="w-full h-full grid grid-cols-12 gap-3 sm:gap-4 transition-transform duration-500 group-hover:scale-[1.01]">
       <div className="col-span-5 bg-[#1A1D24] border border-white/12 p-3 sm:p-4 flex flex-col justify-between text-white">
         <div>
           <div className="flex items-center justify-between border-b border-white/10 pb-2 mb-3">
@@ -374,17 +520,31 @@ function VoiceAgentMockup() {
             <AudioLines className="w-3.5 h-3.5 text-[#8291EA]" strokeWidth={1.75} />
             <span className="text-xs font-semibold">Realtime Voice Session</span>
           </div>
-          <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 bg-[#111318] text-white">
-            ACTIVE CALL
-          </span>
+          {interactive ? (
+            <button
+              type="button"
+              onClick={() => setStateIdx((i) => (i + 1) % VOICE_STATES.length)}
+              className="text-[9px] font-mono uppercase px-2 py-0.5 bg-[#111318] text-white hover:bg-[#245BDB] transition-colors"
+            >
+              CYCLE STATE
+            </button>
+          ) : (
+            <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 bg-[#111318] text-white">
+              ACTIVE CALL
+            </span>
+          )}
         </div>
 
         <div className="my-2 p-3 bg-[#111318] flex items-center justify-center gap-1.5 h-16">
           {[35, 70, 45, 90, 60, 80, 40, 65, 85, 50, 75, 35].map((h, i) => (
             <span
               key={i}
-              style={{ height: `${h}%` }}
-              className={`w-1.5 ${i % 3 === 0 ? "bg-[#8291EA]" : "bg-white/60"}`}
+              style={{
+                height: `${stateIdx === 1 ? Math.min(95, h + 15) : h}%`,
+              }}
+              className={`w-1.5 transition-all duration-300 ${
+                i % 3 === 0 ? "bg-[#8291EA]" : "bg-white/60"
+              }`}
             />
           ))}
         </div>
@@ -396,7 +556,7 @@ function VoiceAgentMockup() {
           </div>
           <div className="flex justify-between">
             <span>SESSION STATE</span>
-            <span className="text-[#8291EA]">LISTENING</span>
+            <span className="text-[#8291EA]">{stateLabel}</span>
           </div>
         </div>
       </div>
@@ -404,9 +564,17 @@ function VoiceAgentMockup() {
   );
 }
 
-function RpaWorkflowMockup() {
+const RPA_STEPS = [
+  { label: "01. Browser Automation", tag: "DOM" },
+  { label: "02. Document Processing", tag: "PDF/XLS" },
+  { label: "03. Automated Data Entry", tag: "VERIFIED" },
+];
+
+function RpaWorkflowMockup({ interactive }: { interactive: boolean }) {
+  const [activeStep, setActiveStep] = useState(2);
+
   return (
-    <div className="w-full h-full grid grid-cols-12 gap-3 sm:gap-4 transition-transform duration-500 group-hover:scale-[1.015]">
+    <div className="w-full h-full grid grid-cols-12 gap-3 sm:gap-4 transition-transform duration-500 group-hover:scale-[1.01]">
       <div className="col-span-6 bg-[#1A1D24] border border-white/12 p-3 sm:p-4 flex flex-col justify-between text-white">
         <div>
           <div className="flex items-center justify-between border-b border-white/10 pb-2 mb-3">
@@ -416,18 +584,33 @@ function RpaWorkflowMockup() {
             <Workflow className="w-3.5 h-3.5 text-[#8291EA]" strokeWidth={1.75} />
           </div>
           <div className="space-y-2 text-[10px] sm:text-[11px]">
-            <div className="p-2 border border-white/10 bg-[#111318] flex justify-between">
-              <span>01. Browser Automation</span>
-              <span className="font-mono text-[#8291EA]">DOM</span>
-            </div>
-            <div className="p-2 border border-white/10 bg-[#111318] flex justify-between">
-              <span>02. Document Processing</span>
-              <span className="font-mono text-white/65">PDF/XLS</span>
-            </div>
-            <div className="p-2 border border-[#8291EA]/40 bg-[#8291EA]/10 flex justify-between">
-              <span>03. Automated Data Entry</span>
-              <span className="font-mono text-[#8291EA]">VERIFIED</span>
-            </div>
+            {RPA_STEPS.map((step, idx) => {
+              const isSelected = activeStep === idx;
+              return (
+                <button
+                  key={step.label}
+                  type="button"
+                  disabled={!interactive}
+                  onClick={() => setActiveStep(idx)}
+                  className={`w-full p-2 border flex justify-between text-left transition-colors ${
+                    interactive ? "cursor-pointer" : "cursor-default"
+                  } ${
+                    isSelected
+                      ? "border-[#8291EA]/60 bg-[#8291EA]/12 text-white"
+                      : "border-white/10 bg-[#111318] text-white/75 hover:border-white/25"
+                  }`}
+                >
+                  <span>{step.label}</span>
+                  <span
+                    className={`font-mono ${
+                      isSelected ? "text-[#8291EA]" : "text-white/55"
+                    }`}
+                  >
+                    {step.tag}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
         <div className="border-t border-white/10 pt-2 flex items-center justify-between text-[10px] font-mono text-white/50">
@@ -443,18 +626,22 @@ function RpaWorkflowMockup() {
             <span className="text-xs font-semibold">Workflow & Reporting</span>
           </div>
           <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 bg-[#111318] text-white">
-            BATCH
+            STEP 0{activeStep + 1}
           </span>
         </div>
 
         <div className="space-y-2 my-2 text-[10px] sm:text-[11px]">
           <div className="p-2 bg-white border border-[#111318]/10 flex justify-between">
             <span>Invoice Extraction</span>
-            <span className="font-mono text-[#8291EA]">QUEUED</span>
+            <span className="font-mono text-[#8291EA]">
+              {activeStep >= 1 ? "DONE" : "QUEUED"}
+            </span>
           </div>
           <div className="p-2 bg-white border border-[#111318]/10 flex justify-between">
             <span>Scheduled Report Export</span>
-            <span className="font-mono text-[#111318]">CSV / PDF</span>
+            <span className="font-mono text-[#111318]">
+              {activeStep === 2 ? "SYNCED" : "CSV / PDF"}
+            </span>
           </div>
         </div>
 
