@@ -52,6 +52,11 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${manrope.variable} ${spaceGrotesk.variable}`}
     >
+      <head>
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+      </head>
       <body className="font-sans bg-[#F7F6F2] text-[#4A5870] antialiased min-h-screen flex flex-col">
         {children}
       </body>

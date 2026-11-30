@@ -16,7 +16,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     background-color: #F7F6F2;
     color: #4A5870;
     -webkit-font-smoothing: antialiased;
@@ -61,5 +60,20 @@
 @media (min-width: 768px) {
   .story-media {
     object-position: var(--pos-d, 50% 30%);
+  }
+}
+
+/* Smooth anchor scrolling only for people who have not asked for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Scroll reveals must never hide content: no-JS and reduced-motion show it immediately */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

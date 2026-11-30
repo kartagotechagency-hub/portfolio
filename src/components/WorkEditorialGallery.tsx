@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { useMediaPreferences } from "@/lib/useMediaPreferences";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { getLocalizedPath } from "@/lib/i18n";
@@ -30,7 +31,7 @@ export function WorkEditorialGallery({
   labels,
 }: WorkEditorialGalleryProps) {
   const [activeFilter, setActiveFilter] = useState<FilterKey>("all");
-  const shouldReduceMotion = useReducedMotion();
+  const { reducedMotion: shouldReduceMotion } = useMediaPreferences();
 
   const filterKeys: FilterKey[] = [
     "all",
@@ -65,7 +66,22 @@ export function WorkEditorialGallery({
                 key={key}
                 type="button"
                 role="tab"
+                id={`work-tab-${key}`}
                 aria-selected={isActive}
+                aria-controls="work-panel"
+                tabIndex={isActive ? 0 : -1}
+                onKeyDown={(e) => {
+                  const i = filterKeys.indexOf(key);
+                  const next =
+                    e.key === "ArrowRight" ? filterKeys[(i + 1) % filterKeys.length]
+                    : e.key === "ArrowLeft" ? filterKeys[(i - 1 + filterKeys.length) % filterKeys.length]
+                    : null;
+                  if (next) {
+                    e.preventDefault();
+                    setActiveFilter(next);
+                    document.getElementById(`work-tab-${next}`)?.focus();
+                  }
+                }}
                 onClick={() => setActiveFilter(key)}
                 className={`px-4 py-2.5 text-xs font-mono uppercase tracking-[0.1em] border transition-colors flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB] ${
                   isActive
@@ -76,7 +92,7 @@ export function WorkEditorialGallery({
                 <span>{labels.filters[key]}</span>
                 <span
                   className={`text-[10px] ${
-                    isActive ? "text-[#8291EA]" : "text-[#777777]"
+                    isActive ? "text-[#8291EA]" : "text-[#5F6675]"
                   }`}
                 >
                   {count}
@@ -88,7 +104,7 @@ export function WorkEditorialGallery({
 
         {/* Editorial Grid with Varied Visual Proportions */}
         {filteredProjects.length === 0 ? (
-          <p className="text-base text-[#777777] py-16 text-center">
+          <p className="text-base text-[#5F6675] py-16 text-center">
             {labels.emptyFilter}
           </p>
         ) : (
@@ -99,20 +115,27 @@ export function WorkEditorialGallery({
               animate={{ opacity: 1, y: 0 }}
               exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
               transition={{ duration: 0.25 }}
+              id="work-panel"
+              role="tabpanel"
+              aria-labelledby={`work-tab-${activeFilter}`}
               className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10"
             >
               {filteredProjects.map((project, idx) => {
-                // Varied editorial proportions with visual dominance:
-                // 0, 3 -> Full-width featured 12-col split showcase (8-col visual / 4-col meta)
-                // 1, 2 -> Asymmetric 7-col / 5-col pair
-                // 4, 5 -> Balanced 6-col / 6-col pair
-                const pattern = idx % 4;
-                const isLead = pattern === 0 || (pattern === 3 && filteredProjects.length > 3);
-                const colSpan = isLead
-                  ? "lg:col-span-12"
-                  : idx % 3 === 1
-                  ? "lg:col-span-7"
-                  : "lg:col-span-5";
+                // Deterministic 12-col rhythm that never orphans a card:
+                // full-width lead, then 7+5, 5+7 pairs; a trailing single card is full-width.
+                const n = filteredProjects.length;
+                const rhythm = [12, 7, 5, 12, 5, 7];
+                let span = rhythm[idx % rhythm.length];
+                const isLast = idx === n - 1;
+                const prevSpan = idx > 0 ? rhythm[(idx - 1) % rhythm.length] : 12;
+                // A card left alone on its row (last card after a full row, or after an
+                // unpaired half) expands to full width.
+                if (isLast && (span === 7 || span === 5) && (prevSpan === 12 || idx === 0)) {
+                  span = 12;
+                }
+                const isLead = span === 12;
+                const colSpan =
+                  span === 12 ? "lg:col-span-12" : span === 7 ? "lg:col-span-7" : "lg:col-span-5";
 
                 return (
                   <article
@@ -207,7 +230,7 @@ function ProjectCardMeta({
           <span className="text-xs font-mono text-[#245BDB]">
             PROJECT {project.index}
           </span>
-          <span className="text-[11px] font-mono uppercase tracking-[0.1em] text-[#777777]">
+          <span className="text-[11px] font-mono uppercase tracking-[0.1em] text-[#5F6675]">
             {project.category[locale]}
           </span>
         </div>

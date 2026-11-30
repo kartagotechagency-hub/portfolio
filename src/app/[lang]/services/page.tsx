@@ -1,7 +1,5 @@
 import React from "react";
-import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
 import { isValidLocale, getLocalizedPath, type Locale } from "@/lib/i18n";
 import { getDictionary } from "@/lib/dictionaries";
 import {
@@ -10,6 +8,7 @@ import {
 } from "@/components/MotionPrimitives";
 import { ServicesInteractiveExperience } from "@/components/ServicesInteractiveExperience";
 import { ServicesTransformationSection } from "@/components/ServicesTransformationSection";
+import { ChapterHandoff } from "@/components/ChapterHandoff";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata({
@@ -50,8 +49,8 @@ export default function ServicesPage({ params }: { params: { lang: string } }) {
     <>
       <ScrollProgressBar />
 
-      {/* Page Header */}
-      <ScrollHero>
+      {/* Page Header — Through the Screen */}
+      <ScrollHero variant="screen" chapter={dict.chapters.servicesHeroChapter}>
         <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-4">
           {dict.servicesPage.eyebrow}
         </p>
@@ -78,28 +77,28 @@ export default function ServicesPage({ params }: { params: { lang: string } }) {
       {/* Transition Bridge: From Manual to Intelligent */}
       <ServicesTransformationSection
         data={dict.servicesPage.transformationBridge}
+        monoLabels={
+          locale === "fr"
+            ? {
+                beforeLeft: "OUTILS_CLOISONNÉS",
+                beforeRight: "SYNCHRO_MANUELLE",
+                afterLeft: "SYSTÈME_CONNECTÉ",
+                afterRight: "FLUX_TEMPS_RÉEL",
+              }
+            : undefined
+        }
       />
 
-      {/* Bottom CTA */}
-      <section className="bg-[#111318] text-white py-20 sm:py-24">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <div>
-            <h2 className="font-display text-3xl sm:text-4xl font-medium tracking-tight mb-3">
-              {dict.servicesPage.ctaTitle}
-            </h2>
-            <p className="text-white/65 text-base sm:text-lg max-w-xl">
-              {dict.servicesPage.ctaDescription}
-            </p>
-          </div>
-          <Link
-            href={getLocalizedPath("/contact", locale)}
-            className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#8291EA] text-[#111318] font-medium text-sm tracking-wide hover:bg-[#6e7fe3] transition-colors shrink-0"
-          >
-            <span>{dict.servicesPage.ctaButton}</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </section>
+      {/* Chapter 03 Handoff: Services -> Projects */}
+      <ChapterHandoff
+        chapterLabel={dict.chapters.toWork.label}
+        title={dict.chapters.toWork.title}
+        description={dict.chapters.toWork.description}
+        primaryCtaLabel={dict.chapters.toWork.cta}
+        primaryHref={getLocalizedPath("/work", locale)}
+        secondaryCtaLabel={dict.servicesPage.ctaButton}
+        secondaryHref={getLocalizedPath("/contact", locale)}
+      />
     </>
   );
 }

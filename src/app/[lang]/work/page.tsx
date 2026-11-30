@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { isValidLocale, type Locale } from "@/lib/i18n";
+import { isValidLocale, getLocalizedPath, type Locale } from "@/lib/i18n";
 import { getDictionary } from "@/lib/dictionaries";
 import { projects } from "@/data/projects";
 import {
@@ -8,6 +8,7 @@ import {
   ScrollProgressBar,
 } from "@/components/MotionPrimitives";
 import { WorkEditorialGallery } from "@/components/WorkEditorialGallery";
+import { ChapterHandoff } from "@/components/ChapterHandoff";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata({
@@ -49,7 +50,7 @@ export default function WorkPage({ params }: { params: { lang: string } }) {
       <ScrollProgressBar />
 
       {/* Header */}
-      <ScrollHero>
+      <ScrollHero chapter={dict.chapters.workHeroChapter}>
         <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-4">
           {dict.workPage.eyebrow}
         </p>
@@ -72,6 +73,17 @@ export default function WorkPage({ params }: { params: { lang: string } }) {
           viewCaseStudy: dict.workPage.viewCaseStudy,
           featuresLabel: dict.workPage.featuresLabel,
         }}
+      />
+
+      {/* Chapter 04 Handoff: Projects -> About */}
+      <ChapterHandoff
+        chapterLabel={dict.chapters.toAbout.label}
+        title={dict.chapters.toAbout.title}
+        description={dict.chapters.toAbout.description}
+        primaryCtaLabel={dict.chapters.toAbout.cta}
+        primaryHref={getLocalizedPath("/about", locale)}
+        secondaryCtaLabel={dict.chapters.toContact.cta}
+        secondaryHref={getLocalizedPath("/contact", locale)}
       />
     </>
   );

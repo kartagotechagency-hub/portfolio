@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useMediaPreferences } from "@/lib/useMediaPreferences";
+import { motion } from "framer-motion";
 import {
   Monitor,
   Smartphone,
@@ -92,7 +93,7 @@ function WebMobileDemo({ locale }: { locale: Locale }) {
               <span className="w-2 h-2 rounded-full bg-[#111318]/20" />
               <span className="w-2 h-2 rounded-full bg-[#8291EA]" />
             </div>
-            <span className="text-[9px] font-mono text-[#777777]">
+            <span className="text-[9px] font-mono text-[#5F6675]">
               app.client-platform.io
             </span>
           </div>
@@ -357,7 +358,7 @@ function AiAssistantDemo({ locale }: { locale: Locale }) {
 
 function AutomationWorkflowDemo({ locale }: { locale: Locale }) {
   const isFr = locale === "fr";
-  const shouldReduceMotion = useReducedMotion();
+  const { reducedMotion: shouldReduceMotion } = useMediaPreferences();
   const [activeStep, setActiveStep] = useState(0);
 
   const steps = isFr

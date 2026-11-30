@@ -1,5 +1,8 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import type { Locale } from "@/lib/i18n";
@@ -13,6 +16,9 @@ interface FooterProps {
 
 export function Footer({ locale, dict }: FooterProps) {
   const currentYear = new Date().getFullYear();
+  const pathname = usePathname() || `/${locale}`;
+  const linkedinUrl = process.env.NEXT_PUBLIC_LINKEDIN_URL;
+  const githubUrl = process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/kartagotechagency-hub";
 
   const navLinks = [
     { label: dict.nav.home, href: getLocalizedPath("/", locale) },
@@ -100,17 +106,19 @@ export function Footer({ locale, dict }: FooterProps) {
                 {dict.contactPage.emailValue}
               </a>
               <div className="flex flex-col gap-2.5 pt-2">
+                {linkedinUrl && (
+                  <a
+                    href={linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm text-white/70 hover:text-white transition-colors"
+                  >
+                    <span>LinkedIn</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#8291EA]" />
+                  </a>
+                )}
                 <a
-                  href="https://www.linkedin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-white/70 hover:text-white transition-colors"
-                >
-                  <span>LinkedIn</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#8291EA]" />
-                </a>
-                <a
-                  href="https://github.com"
+                  href={githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-sm text-white/70 hover:text-white transition-colors"
@@ -130,7 +138,8 @@ export function Footer({ locale, dict }: FooterProps) {
           </p>
           <div className="flex items-center gap-4 font-mono">
             <Link
-              href={getLocalizedPath("/", "en")}
+              href={getLocalizedPath(pathname, "en")}
+              hrefLang="en"
               className={`hover:text-white transition-colors ${
                 locale === "en" ? "text-[#8291EA]" : ""
               }`}
@@ -139,7 +148,7 @@ export function Footer({ locale, dict }: FooterProps) {
             </Link>
             <span>/</span>
             <Link
-              href={getLocalizedPath("/", "fr")}
+              href={getLocalizedPath(pathname, "fr")}
               className={`hover:text-white transition-colors ${
                 locale === "fr" ? "text-[#8291EA]" : ""
               }`}

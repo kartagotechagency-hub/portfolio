@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { ArrowRight, CheckCircle2, AlertCircle } from "lucide-react";
 import type { Dictionary } from "@/lib/dictionaries";
 
@@ -46,6 +46,8 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [honeypot, setHoneypot] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
   const [submittedMode, setSubmittedMode] = useState<"email" | "development_fallback" | null>(
     null
   );
@@ -67,6 +69,18 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
     }
 
     setErrors(nextErrors);
+    const firstKey = (Object.keys(nextErrors) as Array<keyof FormState>)[0];
+    if (firstKey) {
+      const idMap: Record<keyof FormState, string> = {
+        name: "contact-name",
+        email: "contact-email",
+        company: "contact-company",
+        service: "contact-service",
+        budget: "contact-budget",
+        description: "contact-description",
+      };
+      requestAnimationFrame(() => document.getElementById(idMap[firstKey])?.focus());
+    }
     return Object.keys(nextErrors).length === 0;
   };
 
@@ -83,7 +97,7 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, website: honeypot }),
       });
 
       const data = await response.json();
@@ -93,7 +107,7 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
       }
 
       setSubmittedMode(data.mode || "development_fallback");
-      setForm(initialState);
+      setForm({ ...initialState, service: preSelectedService ?? "" });
       setErrors({});
     } catch {
       setServerError(dict.errors.genericError);
@@ -104,21 +118,21 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
 
   if (submittedMode) {
     return (
-      <div className="bg-white border border-[#111318]/12 p-8 sm:p-10">
+      <div role="status" aria-live="polite" className="bg-white border border-[#111318]/12 p-8 sm:p-10">
         <div className="flex items-start gap-4 mb-6">
           <CheckCircle2 className="w-6 h-6 text-[#8291EA] shrink-0 mt-0.5" />
           <div>
             <h2 className="font-display text-2xl font-medium text-[#111318] mb-2">
               {dict.successTitle}
             </h2>
-            <p className="text-[#777777] text-base leading-relaxed">
+            <p className="text-[#5F6675] text-base leading-relaxed">
               {dict.successMessage}
             </p>
           </div>
         </div>
 
         {submittedMode === "development_fallback" && (
-          <p className="text-xs font-mono text-[#777777] bg-[#F5F5F2] border border-[#111318]/10 p-3.5 mb-6">
+          <p className="text-xs font-mono text-[#5F6675] bg-[#F5F5F2] border border-[#111318]/10 p-3.5 mb-6">
             {dict.devNote}
           </p>
         )}
@@ -136,9 +150,10 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
 
   return (
     <form
+      ref={formRef}
       onSubmit={handleSubmit}
       noValidate
-      className="bg-white border border-[#111318]/12 p-7 sm:p-10 space-y-6"
+      className="relative bg-white border border-[#111318]/12 p-7 sm:p-10 space-y-6"
     >
       {serverError && (
         <div
@@ -149,6 +164,20 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
           <span>{serverError}</span>
         </div>
       )}
+
+      {/* Honeypot: hidden from people and assistive tech, bots fill it */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label htmlFor="contact-website">Website</label>
+        <input
+          id="contact-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         {/* Name */}
@@ -163,14 +192,17 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
             id="contact-name"
             name="name"
             type="text"
+            autoComplete="name"
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             placeholder={dict.namePlaceholder}
             aria-invalid={Boolean(errors.name)}
-            className="w-full px-4 py-3 bg-[#F5F5F2]/70 border border-[#111318]/15 text-[#111318] text-sm placeholder:text-[#777777]/60 focus:outline-none focus:border-[#8291EA] focus:bg-white transition-colors"
+            aria-required="true"
+            aria-describedby={errors.name ? "contact-name-error" : undefined}
+            className="w-full px-4 py-3 bg-[#F5F5F2]/70 border border-[#111318]/15 text-[#111318] text-sm placeholder:text-[#5F6675]/80 focus:outline-none focus:border-[#8291EA] focus:bg-white transition-colors"
           />
           {errors.name && (
-            <p className="mt-1.5 text-xs text-red-600">{errors.name}</p>
+            <p id="contact-name-error" role="alert" className="mt-1.5 text-xs text-red-600">{errors.name}</p>
           )}
         </div>
 
@@ -186,14 +218,17 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
             id="contact-email"
             name="email"
             type="email"
+            autoComplete="email"
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
             placeholder={dict.emailPlaceholder}
             aria-invalid={Boolean(errors.email)}
-            className="w-full px-4 py-3 bg-[#F5F5F2]/70 border border-[#111318]/15 text-[#111318] text-sm placeholder:text-[#777777]/60 focus:outline-none focus:border-[#8291EA] focus:bg-white transition-colors"
+            aria-required="true"
+            aria-describedby={errors.email ? "contact-email-error" : undefined}
+            className="w-full px-4 py-3 bg-[#F5F5F2]/70 border border-[#111318]/15 text-[#111318] text-sm placeholder:text-[#5F6675]/80 focus:outline-none focus:border-[#8291EA] focus:bg-white transition-colors"
           />
           {errors.email && (
-            <p className="mt-1.5 text-xs text-red-600">{errors.email}</p>
+            <p id="contact-email-error" role="alert" className="mt-1.5 text-xs text-red-600">{errors.email}</p>
           )}
         </div>
       </div>
@@ -211,10 +246,11 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
             id="contact-company"
             name="company"
             type="text"
+            autoComplete="organization"
             value={form.company}
             onChange={(e) => setForm({ ...form, company: e.target.value })}
             placeholder={dict.companyPlaceholder}
-            className="w-full px-4 py-3 bg-[#F5F5F2]/70 border border-[#111318]/15 text-[#111318] text-sm placeholder:text-[#777777]/60 focus:outline-none focus:border-[#8291EA] focus:bg-white transition-colors"
+            className="w-full px-4 py-3 bg-[#F5F5F2]/70 border border-[#111318]/15 text-[#111318] text-sm placeholder:text-[#5F6675]/80 focus:outline-none focus:border-[#8291EA] focus:bg-white transition-colors"
           />
         </div>
 
@@ -232,6 +268,8 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
             value={form.service}
             onChange={(e) => setForm({ ...form, service: e.target.value })}
             aria-invalid={Boolean(errors.service)}
+            aria-required="true"
+            aria-describedby={errors.service ? "contact-service-error" : undefined}
             className="w-full px-4 py-3 bg-[#F5F5F2]/70 border border-[#111318]/15 text-[#111318] text-sm focus:outline-none focus:border-[#8291EA] focus:bg-white transition-colors"
           >
             <option value="">{dict.servicePlaceholder}</option>
@@ -242,7 +280,7 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
             ))}
           </select>
           {errors.service && (
-            <p className="mt-1.5 text-xs text-red-600">{errors.service}</p>
+            <p id="contact-service-error" role="alert" className="mt-1.5 text-xs text-red-600">{errors.service}</p>
           )}
         </div>
       </div>
@@ -254,7 +292,7 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
           className="block text-xs font-mono uppercase tracking-[0.12em] text-[#111318] mb-2"
         >
           {dict.budgetLabel}{" "}
-          <span className="text-[#777777] normal-case tracking-normal">
+          <span className="text-[#5F6675] normal-case tracking-normal">
             {dict.budgetOptional}
           </span>
         </label>
@@ -290,10 +328,12 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
           onChange={(e) => setForm({ ...form, description: e.target.value })}
           placeholder={dict.descriptionPlaceholder}
           aria-invalid={Boolean(errors.description)}
-          className="w-full px-4 py-3 bg-[#F5F5F2]/70 border border-[#111318]/15 text-[#111318] text-sm placeholder:text-[#777777]/60 focus:outline-none focus:border-[#8291EA] focus:bg-white transition-colors resize-y"
+            aria-required="true"
+            aria-describedby={errors.description ? "contact-description-error" : undefined}
+          className="w-full px-4 py-3 bg-[#F5F5F2]/70 border border-[#111318]/15 text-[#111318] text-sm placeholder:text-[#5F6675]/80 focus:outline-none focus:border-[#8291EA] focus:bg-white transition-colors resize-y"
         />
         {errors.description && (
-          <p className="mt-1.5 text-xs text-red-600">{errors.description}</p>
+          <p id="contact-description-error" role="alert" className="mt-1.5 text-xs text-red-600">{errors.description}</p>
         )}
       </div>
 

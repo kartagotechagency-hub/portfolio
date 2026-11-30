@@ -179,7 +179,7 @@ export default function CaseStudyPage({
             <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[#245BDB] mb-2">
               {dict.workPage.walkthroughLabel}
             </h2>
-            <p className="text-xs font-mono text-[#777777] flex items-center gap-2">
+            <p className="text-xs font-mono text-[#5F6675] flex items-center gap-2">
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#8291EA] animate-pulse" />
               {dict.workPage.walkthroughInteractiveHint}
             </p>
@@ -301,7 +301,7 @@ export default function CaseStudyPage({
                     <span className="text-xs font-mono text-[#245BDB]">
                       PROJECT {rel.index}
                     </span>
-                    <span className="text-[11px] font-mono uppercase text-[#777777]">
+                    <span className="text-[11px] font-mono uppercase text-[#5F6675]">
                       {rel.category[locale]}
                     </span>
                   </div>

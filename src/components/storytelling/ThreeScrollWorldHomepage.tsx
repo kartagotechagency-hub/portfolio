@@ -8,6 +8,8 @@ import type { Locale } from "@/lib/i18n";
 import { getLocalizedPath } from "@/lib/i18n";
 import type { Dictionary } from "@/lib/dictionaries";
 import { ContactForm } from "@/components/ContactForm";
+import { FadeIn, ScrollParallax } from "@/components/MotionPrimitives";
+import { ArrowRight } from "lucide-react";
 
 interface Props {
   locale: Locale;
@@ -22,6 +24,7 @@ const COPY = {
   en: {
     srHeading: "Build the business you want to become.",
     scrollHint: "Scroll ↓",
+    skip: "Skip intro ↓",
     hudBrand: "KartagoTech",
     scenes: [
       { r: 0, lab: "The problem", l: ["Your business is working.", "But is it working smarter?"] },
@@ -53,6 +56,7 @@ const COPY = {
   fr: {
     srHeading: "Construisez l'entreprise que vous voulez devenir.",
     scrollHint: "Défiler ↓",
+    skip: "Passer l’intro ↓",
     hudBrand: "KartagoTech",
     scenes: [
       { r: 0, lab: "Le problème", l: ["Votre entreprise fonctionne.", "Mais travaille-t-elle plus intelligemment ?"] },
@@ -133,7 +137,16 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
     const cv = canvasRef.current;
     if (!runway || !stage || !cv) return;
 
+    // Always start at scene one: no browser scroll restoration inside the runway
+    const prevRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+    if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const conn = (navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    }).connection;
+    const lowBandwidth = Boolean(conn?.saveData) || /(^|-)2g$/.test(conn?.effectiveType ?? "");
     const coarse = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
     const isMobileViewport = () => coarse || window.innerWidth <= 860;
     const N = 5;
@@ -178,8 +191,9 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
     window.addEventListener("touchstart", onFirstGesture, { once: true, passive: true });
 
     let cancelled = false;
+    let abortFetch: () => void = () => {};
     let lastSeekMs = 0; // debounce: only issue a seek if enough wall-time has passed
-    if (!reduce && vid) {
+    if (!reduce && !lowBandwidth && vid) {
       const srcUrl = isMobileViewport()
         ? "/videos/world-flight-mobile.mp4"
         : "/videos/world-flight.mp4";
@@ -208,7 +222,20 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
         return new Blob(chunks, { type: "video/mp4" });
       };
 
-      fetch(srcUrl)
+      const ac = new AbortController();
+      const abortTimer = window.setTimeout(() => ac.abort(), 45000);
+      abortFetch = () => {
+        window.clearTimeout(abortTimer);
+        ac.abort();
+      };
+      vid.addEventListener("error", () => {
+        videoReady = false;
+        videoActive = false;
+        vid.style.opacity = "0";
+        if (posterEl) posterEl.style.opacity = "0";
+        if (loadBarEl) loadBarEl.style.opacity = "0";
+      });
+      fetch(srcUrl, { signal: ac.signal })
         .then((r) => (r.ok ? readBlobWithProgress(r) : Promise.reject(new Error("no-video"))))
         .then((blob) => {
           if (cancelled || !vid) return;
@@ -986,6 +1013,8 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
 
     return () => {
       cancelled = true;
+      abortFetch();
+      window.history.scrollRestoration = prevRestoration;
       if (raf) cancelAnimationFrame(raf);
       observer.disconnect();
       window.removeEventListener("resize", fit);
@@ -1008,12 +1037,17 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
   return (
     <div className="bg-[#111318] text-white">
       <h1 className="sr-only">{copy.srHeading}</h1>
+      <a
+        href="#after-story"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-24 focus:left-5 focus:z-[300] focus:bg-[#8291EA] focus:text-[#111318] focus:px-4 focus:py-2 focus:text-sm"
+      >
+        {copy.skip.replace(" ↓", "")}
+      </a>
 
       {/* ── 3D SCROLL WORLD RUNWAY ────────────────────────────────────────── */}
       <div
         ref={runwayRef}
-        className="relative"
-        style={{ height: `${TOTAL_W}svh` }}
+        className="relative h-[1000svh] max-[860px]:h-[650svh]"
       >
         <div
           ref={stageRef}
@@ -1227,6 +1261,14 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
             ))}
           </nav>
 
+          {/* Skip intro (pointer users): jumps past the runway */}
+          <a
+            href="#after-story"
+            className="absolute right-5 sm:right-8 lg:right-12 top-6 z-40 font-mono font-medium text-[10px] tracking-[0.2em] uppercase text-white/70 hover:text-white border border-white/25 hover:border-white/60 px-3 py-1.5 transition-colors"
+          >
+            {copy.skip}
+          </a>
+
           {/* Scroll Hint */}
           <div
             ref={hintRef}
@@ -1237,6 +1279,58 @@ export function ThreeScrollWorldHomepage({ locale, dict }: Props) {
           </div>
         </div>
       </div>
+
+      {/* ── CHAPTER 02 BRIDGE: the screen from the last scene opens into Services ── */}
+      <section
+        id="after-story"
+        aria-label={dict.chapters.toServices.label}
+        className="relative bg-[#0B1018] border-t border-white/10 py-20 sm:py-28 overflow-hidden scroll-mt-20"
+      >
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <FadeIn className="lg:col-span-5">
+            <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#8291EA] mb-4">
+              {dict.chapters.toServices.label}
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight leading-[1.08] text-white mb-5">
+              {dict.servicesPage.title}
+            </h2>
+            <p className="text-white/65 text-base sm:text-lg leading-relaxed mb-8 max-w-md">
+              {dict.servicesPage.subtitle}
+            </p>
+            <Link
+              href={getLocalizedPath("/services", locale)}
+              className="inline-flex items-center gap-3 px-7 py-4 bg-[#8291EA] text-[#0B1018] font-medium text-sm tracking-wide hover:bg-[#6e7fe3] transition-colors"
+            >
+              <span>{dict.chapters.toServices.cta}</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </FadeIn>
+
+          {/* CSS monitor: the same screen frame the Services page opens from */}
+          <div className="lg:col-span-7" aria-hidden="true">
+            <ScrollParallax offset={18}>
+              <div className="border border-[#8291EA]/35 bg-[#111520] p-3 sm:p-4">
+                <div className="aspect-[16/10] bg-[#0B1018] border border-white/10 p-4 sm:p-6 flex flex-col gap-3">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-white/20" />
+                    <span className="w-2 h-2 rounded-full bg-white/20" />
+                    <span className="w-2 h-2 rounded-full bg-[#8291EA]" />
+                  </div>
+                  <div className="grid grid-cols-4 gap-2 sm:gap-3">
+                    {[0, 1, 2, 3].map((i) => (
+                      <div key={i} className="h-12 sm:h-16 border border-white/10 bg-white/[0.03] border-t-2 border-t-[#8291EA]/70" />
+                    ))}
+                  </div>
+                  <div className="flex-1 grid grid-cols-3 gap-2 sm:gap-3">
+                    <div className="col-span-2 border border-white/10 bg-white/[0.02]" />
+                    <div className="border border-white/10 bg-white/[0.02]" />
+                  </div>
+                </div>
+              </div>
+            </ScrollParallax>
+          </div>
+        </div>
+      </section>
 
       {/* ── CONTACT FINALE ────────────────────────────────────────────────── */}
       <section

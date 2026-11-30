@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { useMediaPreferences } from "@/lib/useMediaPreferences";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { getLocalizedPath } from "@/lib/i18n";
@@ -39,7 +40,7 @@ export function ServicesInteractiveExperience({
   labels,
 }: ServicesInteractiveExperienceProps) {
   const [activeId, setActiveId] = useState<string>(sections[0]?.id ?? "");
-  const shouldReduceMotion = useReducedMotion();
+  const { reducedMotion: shouldReduceMotion } = useMediaPreferences();
 
   // Sync with URL hash if user lands on /services#custom-software
   useEffect(() => {
@@ -80,7 +81,22 @@ export function ServicesInteractiveExperience({
                 key={service.id}
                 type="button"
                 role="tab"
+                id={`service-tab-${service.id}`}
                 aria-selected={isActive}
+                aria-controls="service-panel"
+                tabIndex={isActive ? 0 : -1}
+                onKeyDown={(e) => {
+                  const i = sections.findIndex((x) => x.id === service.id);
+                  const next =
+                    e.key === "ArrowDown" || e.key === "ArrowRight" ? sections[(i + 1) % sections.length]
+                    : e.key === "ArrowUp" || e.key === "ArrowLeft" ? sections[(i - 1 + sections.length) % sections.length]
+                    : null;
+                  if (next) {
+                    e.preventDefault();
+                    handleSelect(next.id);
+                    document.getElementById(`service-tab-${next.id}`)?.focus();
+                  }
+                }}
                 onClick={() => handleSelect(service.id)}
                 className={`relative w-full text-left p-5 sm:p-6 border-r border-b border-[#111318]/15 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB] ${
                   isActive
@@ -91,7 +107,7 @@ export function ServicesInteractiveExperience({
                 <div className="flex items-center justify-between mb-1.5">
                   <span
                     className={`text-[11px] font-mono ${
-                      isActive ? "text-[#8291EA]" : "text-[#777777]"
+                      isActive ? "text-[#8291EA]" : "text-[#5F6675]"
                     }`}
                   >
                     {service.index}
@@ -115,7 +131,12 @@ export function ServicesInteractiveExperience({
         </div>
 
         {/* Right: Large Realistic Product Visualization + Concise Technical Context */}
-        <div className="lg:col-span-8">
+        <div
+          id="service-panel"
+          role="tabpanel"
+          aria-labelledby={`service-tab-${activeService.id}`}
+          className="lg:col-span-8"
+        >
           <AnimatePresence mode="wait">
             <motion.div
               key={activeService.id}
@@ -136,7 +157,7 @@ export function ServicesInteractiveExperience({
               {/* Primary Visual Demonstration */}
               <div>
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#777777]">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#5F6675]">
                     {labels.demoLabel}
                   </span>
                   <span className="text-[11px] font-mono text-[#245BDB]">
@@ -162,7 +183,7 @@ export function ServicesInteractiveExperience({
               {/* Concise Business Problem vs Solution */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-5 bg-white border border-[#111318]/12">
-                  <h3 className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#777777] mb-2">
+                  <h3 className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#5F6675] mb-2">
                     {labels.problemLabel}
                   </h3>
                   <p className="text-sm text-[#4A5870] leading-relaxed">
@@ -181,7 +202,7 @@ export function ServicesInteractiveExperience({
 
               {/* Scannable Capabilities & Deliverables */}
               <div>
-                <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#777777] mb-3">
+                <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#5F6675] mb-3">
                   {labels.deliverablesLabel}
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-[#111318]/12 bg-white">
@@ -193,7 +214,7 @@ export function ServicesInteractiveExperience({
                       <h4 className="font-display text-sm sm:text-base font-medium text-[#111318] mb-1">
                         {item.name}
                       </h4>
-                      <p className="text-xs sm:text-sm text-[#777777] leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#5F6675] leading-relaxed">
                         {item.detail}
                       </p>
                     </div>

@@ -24,6 +24,19 @@ export function Navbar({ locale, dict }: NavbarProps) {
     setMobileOpen(false);
   }, [pathname]);
 
+  // Escape closes the mobile drawer and returns focus to its toggle
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        document.getElementById("mobile-nav-toggle")?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
+
   const navItems = [
     { label: dict.nav.home, href: getLocalizedPath("/", locale), match: `/${locale}` },
     {
@@ -55,8 +68,12 @@ export function Navbar({ locale, dict }: NavbarProps) {
     return pathname.startsWith(match);
   };
 
-  const enPath = getLocalizedPath(pathname, "en");
-  const frPath = getLocalizedPath(pathname, "fr");
+  const [suffix, setSuffix] = useState("");
+  useEffect(() => {
+    setSuffix(window.location.search + window.location.hash);
+  }, [pathname]);
+  const enPath = getLocalizedPath(pathname, "en") + suffix;
+  const frPath = getLocalizedPath(pathname, "fr") + suffix;
 
   return (
     <header className="sticky top-0 z-[200] w-full bg-[#F7F6F2]/85 backdrop-blur-md border-b border-[#D8DFEC]">
@@ -102,6 +119,12 @@ export function Navbar({ locale, dict }: NavbarProps) {
 
         {/* Right: Language Switcher & Mobile Toggle */}
         <div className="flex items-center gap-4">
+          <Link
+            href={getLocalizedPath("/contact", locale)}
+            className="hidden md:inline-flex items-center px-4 py-2 bg-[#142B52] text-white text-[12px] font-medium tracking-[0.04em] uppercase hover:bg-[#245BDB] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB]"
+          >
+            {dict.nav.startProject}
+          </Link>
           <div
             className="flex items-center border border-[#111318]/15 bg-white/60 text-[12px] font-mono"
             role="group"
@@ -112,7 +135,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
               className={`px-2.5 py-1.5 transition-colors ${
                 locale === "en"
                   ? "bg-[#111318] text-white font-medium"
-                  : "text-[#777777] hover:text-[#111318]"
+                  : "text-[#5F6675] hover:text-[#111318]"
               }`}
               aria-current={locale === "en" ? "page" : undefined}
             >
@@ -123,7 +146,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
               className={`px-2.5 py-1.5 transition-colors ${
                 locale === "fr"
                   ? "bg-[#111318] text-white font-medium"
-                  : "text-[#777777] hover:text-[#111318]"
+                  : "text-[#5F6675] hover:text-[#111318]"
               }`}
               aria-current={locale === "fr" ? "page" : undefined}
             >
@@ -132,7 +155,9 @@ export function Navbar({ locale, dict }: NavbarProps) {
           </div>
 
           <button
+            id="mobile-nav-toggle"
             type="button"
+            aria-controls="mobile-nav"
             onClick={() => setMobileOpen((prev) => !prev)}
             className="md:hidden p-2 text-[#111318] border border-[#111318]/15 bg-white/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8291EA]"
             aria-expanded={mobileOpen}
@@ -147,6 +172,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="mobile-nav-panel"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
@@ -154,6 +180,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
             className="md:hidden overflow-hidden bg-[#F5F5F2] border-b border-[#111318]/15"
           >
             <nav
+              id="mobile-nav"
               aria-label="Mobile"
               className="px-5 py-6 flex flex-col divide-y divide-[#111318]/10"
             >
@@ -164,7 +191,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
                     key={item.href}
                     href={item.href}
                     className={`py-4 text-lg font-medium tracking-tight flex items-center justify-between ${
-                      active ? "text-[#111318]" : "text-[#777777]"
+                      active ? "text-[#111318]" : "text-[#5F6675]"
                     }`}
                   >
                     <span>{item.label}</span>

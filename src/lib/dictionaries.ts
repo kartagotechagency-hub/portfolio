@@ -250,6 +250,34 @@ export interface Dictionary {
       };
     };
   };
+  chapters: {
+    servicesHeroChapter: string;
+    workHeroChapter: string;
+    aboutHeroChapter: string;
+    contactHeroChapter: string;
+    toServices: {
+      label: string;
+      cta: string;
+    };
+    toWork: {
+      label: string;
+      title: string;
+      description: string;
+      cta: string;
+    };
+    toAbout: {
+      label: string;
+      title: string;
+      description: string;
+      cta: string;
+    };
+    toContact: {
+      label: string;
+      title: string;
+      description: string;
+      cta: string;
+    };
+  };
   footer: {
     statement: string;
     navigationTitle: string;
@@ -895,6 +923,37 @@ const en: Dictionary = {
         descriptionRequired: "Please provide a brief description of your project.",
         genericError: "Unable to send your inquiry right now. Please try again or email us directly.",
       },
+    },
+  },
+  chapters: {
+    servicesHeroChapter: "Chapter 02 / 05 — From Story to Solutions",
+    workHeroChapter: "Chapter 03 / 05 — Real-World Proof",
+    aboutHeroChapter: "Chapter 04 / 05 — The Engineering Mindset",
+    contactHeroChapter: "Chapter 05 / 05 — The Next Chapter",
+    toServices: {
+      label: "Chapter 02 — Solutions",
+      cta: "Step inside our solutions",
+    },
+    toWork: {
+      label: "Chapter 03 / 05 — Real-World Proof",
+      title: "See these capabilities running in real products.",
+      description:
+        "Move from architecture to deployed software — explore the platforms, AI assistants, and automation pipelines we have built.",
+      cta: "Explore real projects",
+    },
+    toAbout: {
+      label: "Chapter 04 / 05 — Behind the Systems",
+      title: "Step back from the screen and meet the engineering mindset.",
+      description:
+        "Discover how KartagoTech approaches complex business problems — from first discovery to long-term evolution.",
+      cta: "Meet the agency",
+    },
+    toContact: {
+      label: "Chapter 05 / 05 — Your Turn",
+      title: "Bring your business challenge to the table.",
+      description:
+        "Start a direct, focused conversation about what you want to build, automate, or modernize next.",
+      cta: "Start a project",
     },
   },
   footer: {
@@ -1543,6 +1602,37 @@ const fr: Dictionary = {
         genericError:
           "Impossible d'envoyer votre demande pour le moment. Veuillez réessayer ou nous écrire directement.",
       },
+    },
+  },
+  chapters: {
+    servicesHeroChapter: "Chapitre 02 / 05 — De l'Histoire aux Solutions",
+    workHeroChapter: "Chapitre 03 / 05 — Preuves Concrètes",
+    aboutHeroChapter: "Chapitre 04 / 05 — L'Esprit d'Ingénierie",
+    contactHeroChapter: "Chapitre 05 / 05 — Le Prochain Chapitre",
+    toServices: {
+      label: "Chapitre 02 — Solutions",
+      cta: "Découvrir nos solutions",
+    },
+    toWork: {
+      label: "Chapitre 03 / 05 — Preuves Concrètes",
+      title: "Découvrez ces capacités en action dans de vrais produits.",
+      description:
+        "Passez de l'architecture au logiciel déployé — explorez les plateformes, assistants IA et pipelines d'automatisation que nous avons conçus.",
+      cta: "Explorer les projets",
+    },
+    toAbout: {
+      label: "Chapitre 04 / 05 — Derrière les Systèmes",
+      title: "Prenez du recul et découvrez notre approche d'ingénierie.",
+      description:
+        "Découvrez comment KartagoTech aborde les défis métier complexes — de la compréhension initiale à l'évolution continue.",
+      cta: "Découvrir l'agence",
+    },
+    toContact: {
+      label: "Chapitre 05 / 05 — À Vous de Jouer",
+      title: "Apportez votre prochain défi métier.",
+      description:
+        "Engagez une conversation directe et structurée sur ce que vous souhaitez concevoir, automatiser ou moderniser.",
+      cta: "Démarrer un projet",
     },
   },
   footer: {

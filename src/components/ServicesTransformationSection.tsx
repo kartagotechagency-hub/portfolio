@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useMediaPreferences } from "@/lib/useMediaPreferences";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Check, FileSpreadsheet, Layers, Unlink2, Workflow } from "lucide-react";
 
 interface ServicesTransformationSectionProps {
@@ -17,6 +18,12 @@ interface ServicesTransformationSectionProps {
     afterItems: string[];
     convergenceLabel: string;
   };
+  monoLabels?: {
+    beforeLeft: string;
+    beforeRight: string;
+    afterLeft: string;
+    afterRight: string;
+  };
 }
 
 /**
@@ -25,9 +32,15 @@ interface ServicesTransformationSectionProps {
  */
 export function ServicesTransformationSection({
   data,
+  monoLabels = {
+    beforeLeft: "SILOED_TOOLS",
+    beforeRight: "MANUAL_SYNC",
+    afterLeft: "CONNECTED_SYSTEM",
+    afterRight: "REALTIME_FLOW",
+  },
 }: ServicesTransformationSectionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
+  const { reducedMotion: shouldReduceMotion } = useMediaPreferences();
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -99,8 +112,8 @@ export function ServicesTransformationSection({
             </div>
 
             <div className="mt-8 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-white/35">
-              <span>SILOED_TOOLS</span>
-              <span>MANUAL_SYNC</span>
+              <span>{monoLabels.beforeLeft}</span>
+              <span>{monoLabels.beforeRight}</span>
             </div>
           </motion.div>
 
@@ -171,8 +184,8 @@ export function ServicesTransformationSection({
             </div>
 
             <div className="mt-8 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-[#8291EA]">
-              <span>CONNECTED_SYSTEM</span>
-              <span>REALTIME_FLOW</span>
+              <span>{monoLabels.afterLeft}</span>
+              <span>{monoLabels.afterRight}</span>
             </div>
           </motion.div>
         </div>

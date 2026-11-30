@@ -11,6 +11,7 @@ import {
   ScrollParallax,
   ScrollProgressBar,
 } from "@/components/MotionPrimitives";
+import { ChapterHandoff } from "@/components/ChapterHandoff";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata({
@@ -51,8 +52,8 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
     <>
       <ScrollProgressBar />
 
-      {/* Hero Header */}
-      <ScrollHero>
+      {/* Hero Header — Pull-back to Studio */}
+      <ScrollHero variant="pullback" chapter={dict.chapters.aboutHeroChapter}>
         <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-4">
           {dict.aboutPage.eyebrow}
         </p>
@@ -105,7 +106,7 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
               {dict.aboutPage.whoWeAre.body.map((paragraph) => (
                 <p
                   key={paragraph}
-                  className="text-lg text-[#777777] leading-relaxed"
+                  className="text-lg text-[#5F6675] leading-relaxed"
                 >
                   {paragraph}
                 </p>
@@ -137,7 +138,7 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
             <h2 className="font-display text-3xl sm:text-4xl font-medium tracking-editorial text-[#111318] mb-4">
               {dict.aboutPage.mindset.title}
             </h2>
-            <p className="text-lg text-[#777777] leading-relaxed">
+            <p className="text-lg text-[#5F6675] leading-relaxed">
               {dict.aboutPage.mindset.body}
             </p>
           </FadeIn>
@@ -155,7 +156,7 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
                 <h3 className="font-display text-xl sm:text-2xl font-medium text-[#111318] mb-3">
                   {principle.title}
                 </h3>
-                <p className="text-base text-[#777777] leading-relaxed">
+                <p className="text-base text-[#5F6675] leading-relaxed">
                   {principle.description}
                 </p>
               </FadeIn>
@@ -200,7 +201,7 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
             <h2 className="font-display text-3xl sm:text-4xl font-medium tracking-editorial text-[#111318] mb-4">
               {dict.aboutPage.international.title}
             </h2>
-            <p className="text-lg text-[#777777] leading-relaxed">
+            <p className="text-lg text-[#5F6675] leading-relaxed">
               {dict.aboutPage.international.body}
             </p>
           </FadeIn>
@@ -218,29 +219,23 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
                 <h3 className="font-display text-2xl font-medium text-[#111318] mb-3">
                   {region.name}
                 </h3>
-                <p className="text-sm text-[#777777] leading-relaxed">
+                <p className="text-sm text-[#5F6675] leading-relaxed">
                   {region.detail}
                 </p>
               </FadeIn>
             ))}
           </div>
-
-          <FadeIn>
-            <div className="pt-10 border-t border-[#111318]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-              <h3 className="font-display text-2xl sm:text-3xl font-medium text-[#111318]">
-                {dict.home.contactCta.headline}
-              </h3>
-              <Link
-                href={getLocalizedPath("/contact", locale)}
-                className="inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-[#8291EA] text-[#111318] font-medium text-sm tracking-wide hover:bg-[#6e7fe3] transition-colors shrink-0"
-              >
-                <span>{dict.home.contactCta.button}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </FadeIn>
         </div>
       </section>
+
+      {/* Chapter 05 Handoff: About -> Contact */}
+      <ChapterHandoff
+        chapterLabel={dict.chapters.toContact.label}
+        title={dict.chapters.toContact.title}
+        description={dict.chapters.toContact.description}
+        primaryCtaLabel={dict.chapters.toContact.cta}
+        primaryHref={getLocalizedPath("/contact", locale)}
+      />
     </>
   );
 }

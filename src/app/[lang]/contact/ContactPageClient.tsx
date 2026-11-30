@@ -125,7 +125,7 @@ export default function ContactPageClient({ dict }: { dict: Dictionary }) {
     <>
       <ScrollProgressBar />
 
-      <ScrollHero>
+      <ScrollHero variant="finale" chapter={dict.chapters.contactHeroChapter}>
         <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-4">
           {dict.contactPage.eyebrow}
         </p>
@@ -168,7 +168,7 @@ export default function ContactPageClient({ dict }: { dict: Dictionary }) {
                 <div className="pt-6 pb-2 flex items-start gap-3.5">
                   <Mail className="w-4 h-4 text-[#8291EA] shrink-0 mt-1" />
                   <div>
-                    <p className="text-xs font-mono uppercase tracking-[0.12em] text-[#777777] mb-1">
+                    <p className="text-xs font-mono uppercase tracking-[0.12em] text-[#5F6675] mb-1">
                       {dict.contactPage.emailLabel}
                     </p>
                     <a
@@ -183,7 +183,7 @@ export default function ContactPageClient({ dict }: { dict: Dictionary }) {
                 <div className="pt-6 pb-2 flex items-start gap-3.5">
                   <Globe className="w-4 h-4 text-[#8291EA] shrink-0 mt-1" />
                   <div>
-                    <p className="text-xs font-mono uppercase tracking-[0.12em] text-[#777777] mb-1">
+                    <p className="text-xs font-mono uppercase tracking-[0.12em] text-[#5F6675] mb-1">
                       {dict.contactPage.presenceLabel}
                     </p>
                     <p className="text-base font-medium text-[#111318]">
@@ -195,7 +195,7 @@ export default function ContactPageClient({ dict }: { dict: Dictionary }) {
                 <div className="pt-6 pb-6 flex items-start gap-3.5">
                   <Languages className="w-4 h-4 text-[#8291EA] shrink-0 mt-1" />
                   <div>
-                    <p className="text-xs font-mono uppercase tracking-[0.12em] text-[#777777] mb-1">
+                    <p className="text-xs font-mono uppercase tracking-[0.12em] text-[#5F6675] mb-1">
                       {dict.contactPage.responseLabel}
                     </p>
                     <p className="text-base font-medium text-[#111318]">
