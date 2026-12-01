@@ -118,7 +118,7 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
 
   if (submittedMode) {
     return (
-      <div role="status" aria-live="polite" className="rounded-[28px] bg-white border border-black/[0.08] shadow-[0_14px_40px_-18px_rgba(11,16,24,0.10)] p-8 sm:p-10">
+      <div role="status" aria-live="polite" className="rounded-[28px] apple-glass p-8 sm:p-10">
         <div className="flex items-start gap-4 mb-6">
           <CheckCircle2 className="w-6 h-6 text-[#245BDB] shrink-0 mt-0.5" />
           <div>
@@ -153,7 +153,7 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
       ref={formRef}
       onSubmit={handleSubmit}
       noValidate
-      className="relative rounded-[28px] bg-white border border-black/[0.08] shadow-[0_14px_40px_-18px_rgba(11,16,24,0.10)] p-7 sm:p-10 space-y-6"
+      className="relative rounded-[28px] apple-glass p-7 sm:p-10 space-y-6"
     >
       {serverError && (
         <div
@@ -199,7 +199,7 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
             aria-invalid={Boolean(errors.name)}
             aria-required="true"
             aria-describedby={errors.name ? "contact-name-error" : undefined}
-            className="w-full px-4 py-3 rounded-xl bg-[#F5F5F7] border border-black/[0.08] text-[#111318] text-sm placeholder:text-[#6E6E73]/80 focus:outline-none focus:border-[#245BDB] focus:ring-4 focus:ring-[#245BDB]/10 focus:bg-white transition-all"
+            className="w-full px-4 py-3 rounded-xl bg-white/65 border border-black/[0.08] text-[#111318] text-sm placeholder:text-[#6E6E73]/80 focus:outline-none focus:border-[#245BDB] focus:ring-4 focus:ring-[#245BDB]/10 focus:bg-white transition-all"
           />
           {errors.name && (
             <p id="contact-name-error" role="alert" className="mt-1.5 text-xs text-red-600">{errors.name}</p>
@@ -225,7 +225,7 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
             aria-invalid={Boolean(errors.email)}
             aria-required="true"
             aria-describedby={errors.email ? "contact-email-error" : undefined}
-            className="w-full px-4 py-3 rounded-xl bg-[#F5F5F7] border border-black/[0.08] text-[#111318] text-sm placeholder:text-[#6E6E73]/80 focus:outline-none focus:border-[#245BDB] focus:ring-4 focus:ring-[#245BDB]/10 focus:bg-white transition-all"
+            className="w-full px-4 py-3 rounded-xl bg-white/65 border border-black/[0.08] text-[#111318] text-sm placeholder:text-[#6E6E73]/80 focus:outline-none focus:border-[#245BDB] focus:ring-4 focus:ring-[#245BDB]/10 focus:bg-white transition-all"
           />
           {errors.email && (
             <p id="contact-email-error" role="alert" className="mt-1.5 text-xs text-red-600">{errors.email}</p>
@@ -250,7 +250,7 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
             value={form.company}
             onChange={(e) => setForm({ ...form, company: e.target.value })}
             placeholder={dict.companyPlaceholder}
-            className="w-full px-4 py-3 rounded-xl bg-[#F5F5F7] border border-black/[0.08] text-[#111318] text-sm placeholder:text-[#6E6E73]/80 focus:outline-none focus:border-[#245BDB] focus:ring-4 focus:ring-[#245BDB]/10 focus:bg-white transition-all"
+            className="w-full px-4 py-3 rounded-xl bg-white/65 border border-black/[0.08] text-[#111318] text-sm placeholder:text-[#6E6E73]/80 focus:outline-none focus:border-[#245BDB] focus:ring-4 focus:ring-[#245BDB]/10 focus:bg-white transition-all"
           />
         </div>
 
@@ -270,7 +270,7 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
             aria-invalid={Boolean(errors.service)}
             aria-required="true"
             aria-describedby={errors.service ? "contact-service-error" : undefined}
-            className="w-full px-4 py-3 rounded-xl bg-[#F5F5F7] border border-black/[0.08] text-[#111318] text-sm focus:outline-none focus:border-[#245BDB] focus:ring-4 focus:ring-[#245BDB]/10 focus:bg-white transition-all"
+            className="w-full px-4 py-3 rounded-xl bg-white/65 border border-black/[0.08] text-[#111318] text-sm focus:outline-none focus:border-[#245BDB] focus:ring-4 focus:ring-[#245BDB]/10 focus:bg-white transition-all"
           >
             <option value="">{dict.servicePlaceholder}</option>
             {dict.serviceOptions.map((opt) => (
@@ -301,7 +301,7 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
           name="budget"
           value={form.budget}
           onChange={(e) => setForm({ ...form, budget: e.target.value })}
-          className="w-full px-4 py-3 rounded-xl bg-[#F5F5F7] border border-black/[0.08] text-[#111318] text-sm focus:outline-none focus:border-[#245BDB] focus:ring-4 focus:ring-[#245BDB]/10 focus:bg-white transition-all"
+          className="w-full px-4 py-3 rounded-xl bg-white/65 border border-black/[0.08] text-[#111318] text-sm focus:outline-none focus:border-[#245BDB] focus:ring-4 focus:ring-[#245BDB]/10 focus:bg-white transition-all"
         >
           <option value="">{dict.budgetPlaceholder}</option>
           {dict.budgetOptions.map((opt) => (
@@ -330,7 +330,7 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
           aria-invalid={Boolean(errors.description)}
             aria-required="true"
             aria-describedby={errors.description ? "contact-description-error" : undefined}
-          className="w-full px-4 py-3 rounded-xl bg-[#F5F5F7] border border-black/[0.08] text-[#111318] text-sm placeholder:text-[#6E6E73]/80 focus:outline-none focus:border-[#245BDB] focus:ring-4 focus:ring-[#245BDB]/10 focus:bg-white transition-all resize-y"
+          className="w-full px-4 py-3 rounded-xl bg-white/65 border border-black/[0.08] text-[#111318] text-sm placeholder:text-[#6E6E73]/80 focus:outline-none focus:border-[#245BDB] focus:ring-4 focus:ring-[#245BDB]/10 focus:bg-white transition-all resize-y"
         />
         {errors.description && (
           <p id="contact-description-error" role="alert" className="mt-1.5 text-xs text-red-600">{errors.description}</p>

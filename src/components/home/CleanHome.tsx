@@ -124,7 +124,7 @@ export function CleanHome({ locale, dict }: Props) {
           }}
         />
         <div className="relative max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-12 pt-20 sm:pt-28 lg:pt-36 pb-20 sm:pb-28 text-center">
-          <p className="rise inline-flex items-center rounded-full border border-black/[0.08] bg-white/80 px-4 py-1.5 text-[11px] font-mono uppercase tracking-[0.18em] text-[#4A5870] shadow-sm">
+          <p className="rise inline-flex items-center rounded-full apple-glass px-4 py-1.5 text-[11px] font-mono uppercase tracking-[0.18em] text-[#4A5870]">
             {c.eyebrow}
           </p>
           <h1 className="rise rise-2 mt-7 font-display font-medium text-[#111318] tracking-tightest leading-[1.02] text-[clamp(2.6rem,7.5vw,5.75rem)] max-w-5xl mx-auto">
@@ -147,7 +147,7 @@ export function CleanHome({ locale, dict }: Props) {
             </Link>
             <a
               href="#work"
-              className="inline-flex items-center px-7 py-4 rounded-full border border-black/[0.12] bg-white/80 text-[#111318] text-sm font-medium tracking-tight hover:border-black/30 hover:bg-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB]"
+              className="inline-flex items-center px-7 py-4 rounded-full apple-glass text-[#111318] text-sm font-medium tracking-tight hover:bg-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB]"
             >
               {c.ctaSecondary}
             </a>
@@ -174,7 +174,7 @@ export function CleanHome({ locale, dict }: Props) {
           }}
         />
         <div className="relative max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-12 py-24 sm:py-32">
-          <div className="rounded-[28px] border border-white/[0.1] bg-white/[0.03] p-8 sm:p-12 lg:p-14 grid lg:grid-cols-12 gap-8 items-start">
+          <div className="rounded-[28px] apple-glass-dark p-8 sm:p-12 lg:p-14 grid lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-4">
               <span className="inline-flex items-center rounded-full border border-[#8291EA]/30 bg-[#8291EA]/10 px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.18em] text-[#8291EA]">
                 {c.reassureLabel}
@@ -193,8 +193,16 @@ export function CleanHome({ locale, dict }: Props) {
       </section>
 
       {/* 3. SERVICES BENTO GRID */}
-      <section id="agency-overview" className="bg-[#F5F5F7] scroll-mt-20">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-12 py-24 sm:py-32">
+      <section id="agency-overview" className="relative overflow-hidden bg-[#F5F5F7] scroll-mt-20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-16 left-1/3 w-[720px] h-[440px] rounded-full opacity-55 blur-3xl"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(130,145,234,0.22) 0%, rgba(245,245,247,0) 70%)",
+          }}
+        />
+        <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-12 py-24 sm:py-32">
           <div className="max-w-3xl mb-14">
             <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#245BDB]">
               {c.servicesLabel}
@@ -218,7 +226,7 @@ export function CleanHome({ locale, dict }: Props) {
                   className={`${spanClass} group relative rounded-[26px] p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB] ${
                     isFeatured
                       ? "bg-[#0B1018] text-white border border-white/10 shadow-[0_20px_50px_-20px_rgba(11,16,24,0.45)]"
-                      : "bg-white text-[#111318] border border-black/[0.08] shadow-[0_10px_30px_-15px_rgba(11,16,24,0.08)] hover:shadow-[0_20px_45px_-15px_rgba(11,16,24,0.14)]"
+                      : "apple-glass text-[#111318] hover:bg-white/90 hover:shadow-[0_22px_50px_-16px_rgba(11,16,24,0.16)]"
                   }`}
                 >
                   <div>
@@ -342,7 +350,7 @@ export function CleanHome({ locale, dict }: Props) {
             {c.steps.map((s) => (
               <li
                 key={s.n}
-                className="rounded-[26px] bg-white border border-black/[0.07] p-7 sm:p-8 shadow-[0_8px_28px_-14px_rgba(11,16,24,0.06)]"
+                className="rounded-[26px] apple-glass p-7 sm:p-8"
               >
                 <span className="inline-flex items-center justify-center rounded-full bg-[#245BDB]/10 text-[#245BDB] px-3 py-1 text-xs font-mono font-medium">
                   {s.n}

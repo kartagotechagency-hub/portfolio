@@ -47,13 +47,21 @@ export function WorkEditorialGallery({
   }, [activeFilter, projects]);
 
   return (
-    <section className="bg-[#F5F5F7] text-[#111318] py-16 sm:py-24 border-b border-black/[0.08]">
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
+    <section className="relative overflow-hidden bg-[#F5F5F7] text-[#111318] py-16 sm:py-24 border-b border-black/[0.08]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-24 left-1/3 w-[760px] h-[460px] rounded-full opacity-50 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(130,145,234,0.22) 0%, rgba(245,245,247,0) 70%)",
+        }}
+      />
+      <div className="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
         {/* Category Filter Pill Bar */}
         <div
           role="tablist"
           aria-label="Project category filters"
-          className="inline-flex flex-wrap items-center gap-1.5 rounded-full bg-white p-1.5 border border-black/[0.08] shadow-sm mb-12"
+          className="inline-flex flex-wrap items-center gap-1.5 rounded-full apple-glass p-1.5 mb-12"
         >
           {filterKeys.map((key) => {
             const isActive = activeFilter === key;
@@ -138,7 +146,7 @@ export function WorkEditorialGallery({
                 return (
                   <article
                     key={project.slug}
-                    className={`${colSpan} rounded-[28px] bg-white border border-black/[0.07] shadow-[0_12px_38px_-18px_rgba(11,16,24,0.10)] hover:shadow-[0_24px_56px_-20px_rgba(11,16,24,0.16)] hover:border-black/[0.14] transition-all duration-300 p-6 sm:p-8 flex flex-col justify-between group`}
+                    className={`${colSpan} rounded-[28px] apple-glass hover:bg-white/90 hover:shadow-[0_24px_56px_-20px_rgba(11,16,24,0.16)] transition-all duration-300 p-6 sm:p-8 flex flex-col justify-between group`}
                   >
                     {isLead ? (
                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">

@@ -73,7 +73,7 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
               <FadeIn
                 key={pillar.keyword}
                 delay={idx * 0.05}
-                className="rounded-3xl border border-white/[0.1] p-7 bg-[#111520]/80"
+                className="rounded-3xl apple-glass-dark p-7"
               >
                 <span className="inline-flex items-center rounded-full bg-[#8291EA]/12 px-2.5 py-0.5 text-xs font-mono text-[#8291EA] mb-4">
                   {pillar.index}

@@ -66,13 +66,21 @@ export function ServicesInteractiveExperience({
   };
 
   return (
-    <section className="bg-[#F5F5F7] text-[#111318] border-b border-black/[0.08] py-16 sm:py-24">
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+    <section className="relative overflow-hidden bg-[#F5F5F7] text-[#111318] border-b border-black/[0.08] py-16 sm:py-24">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-12 right-1/4 w-[680px] h-[420px] rounded-full opacity-50 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(130,145,234,0.22) 0%, rgba(245,245,247,0) 70%)",
+        }}
+      />
+      <div className="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Left: Five Selectable Services Bento Rail */}
         <div
           role="tablist"
           aria-label="Services selector"
-          className="lg:col-span-4 lg:sticky lg:top-24 rounded-[26px] border border-black/[0.08] bg-white p-2.5 shadow-[0_12px_36px_-18px_rgba(11,16,24,0.10)] space-y-1.5"
+          className="lg:col-span-4 lg:sticky lg:top-24 rounded-[26px] apple-glass p-2.5 space-y-1.5"
         >
           {sections.map((service) => {
             const isActive = service.id === activeService.id;
@@ -176,7 +184,7 @@ export function ServicesInteractiveExperience({
 
               {/* Concise Business Problem vs Solution Bento */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="rounded-[22px] p-6 bg-white border border-black/[0.07] shadow-[0_8px_24px_-14px_rgba(11,16,24,0.08)]">
+                <div className="rounded-[22px] p-6 apple-glass">
                   <h3 className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#6E6E73] mb-2">
                     {labels.problemLabel}
                   </h3>
@@ -203,7 +211,7 @@ export function ServicesInteractiveExperience({
                   {activeService.deliverables.map((item) => (
                     <div
                       key={item.name}
-                      className="rounded-2xl border border-black/[0.07] bg-white p-5 shadow-[0_6px_20px_-14px_rgba(11,16,24,0.06)]"
+                      className="rounded-2xl apple-glass p-5"
                     >
                       <h4 className="font-display text-sm sm:text-base font-medium text-[#111318] mb-1">
                         {item.name}
