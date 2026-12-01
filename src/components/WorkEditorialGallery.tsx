@@ -47,13 +47,13 @@ export function WorkEditorialGallery({
   }, [activeFilter, projects]);
 
   return (
-    <section className="bg-[#F7F6F2] text-[#111318] py-14 sm:py-20 border-b border-[#111318]/12">
+    <section className="bg-[#F5F5F7] text-[#111318] py-16 sm:py-24 border-b border-black/[0.08]">
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-        {/* Category Filter Bar */}
+        {/* Category Filter Pill Bar */}
         <div
           role="tablist"
           aria-label="Project category filters"
-          className="flex flex-wrap items-center gap-2 pb-10 mb-12 border-b border-[#111318]/12"
+          className="inline-flex flex-wrap items-center gap-1.5 rounded-full bg-white p-1.5 border border-black/[0.08] shadow-sm mb-12"
         >
           {filterKeys.map((key) => {
             const isActive = activeFilter === key;
@@ -83,16 +83,16 @@ export function WorkEditorialGallery({
                   }
                 }}
                 onClick={() => setActiveFilter(key)}
-                className={`px-4 py-2.5 text-xs font-mono uppercase tracking-[0.1em] border transition-colors flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB] ${
+                className={`px-4 py-2 rounded-full text-xs font-mono uppercase tracking-[0.08em] transition-all flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB] ${
                   isActive
-                    ? "bg-[#0B1018] text-white border-[#0B1018]"
-                    : "bg-white text-[#4A5870] border-[#111318]/15 hover:border-[#111318] hover:text-[#111318]"
+                    ? "bg-[#0B1018] text-white shadow-sm"
+                    : "bg-transparent text-[#6E6E73] hover:text-[#111318] hover:bg-[#F5F5F7]"
                 }`}
               >
                 <span>{labels.filters[key]}</span>
                 <span
                   className={`text-[10px] ${
-                    isActive ? "text-[#8291EA]" : "text-[#5F6675]"
+                    isActive ? "text-[#8291EA]" : "text-[#6E6E73]"
                   }`}
                 >
                   {count}
@@ -102,9 +102,9 @@ export function WorkEditorialGallery({
           })}
         </div>
 
-        {/* Editorial Grid with Varied Visual Proportions */}
+        {/* Apple Bento Showcase Grid */}
         {filteredProjects.length === 0 ? (
-          <p className="text-base text-[#5F6675] py-16 text-center">
+          <p className="text-base text-[#6E6E73] py-16 text-center">
             {labels.emptyFilter}
           </p>
         ) : (
@@ -118,7 +118,7 @@ export function WorkEditorialGallery({
               id="work-panel"
               role="tabpanel"
               aria-labelledby={`work-tab-${activeFilter}`}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8"
             >
               {filteredProjects.map((project, idx) => {
                 // Deterministic 12-col rhythm that never orphans a card:
@@ -128,8 +128,6 @@ export function WorkEditorialGallery({
                 let span = rhythm[idx % rhythm.length];
                 const isLast = idx === n - 1;
                 const prevSpan = idx > 0 ? rhythm[(idx - 1) % rhythm.length] : 12;
-                // A card left alone on its row (last card after a full row, or after an
-                // unpaired half) expands to full width.
                 if (isLast && (span === 7 || span === 5) && (prevSpan === 12 || idx === 0)) {
                   span = 12;
                 }
@@ -140,7 +138,7 @@ export function WorkEditorialGallery({
                 return (
                   <article
                     key={project.slug}
-                    className={`${colSpan} bg-white border border-[#111318]/12 hover:border-[#245BDB]/60 transition-colors p-5 sm:p-7 lg:p-8 flex flex-col justify-between group`}
+                    className={`${colSpan} rounded-[28px] bg-white border border-black/[0.07] shadow-[0_12px_38px_-18px_rgba(11,16,24,0.10)] hover:shadow-[0_24px_56px_-20px_rgba(11,16,24,0.16)] hover:border-black/[0.14] transition-all duration-300 p-6 sm:p-8 flex flex-col justify-between group`}
                   >
                     {isLead ? (
                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -226,11 +224,11 @@ function ProjectCardMeta({
   return (
     <div className="flex flex-col justify-between flex-1">
       <div>
-        <div className="flex items-center justify-between gap-4 border-b border-[#111318]/10 pb-3.5 mb-4">
+        <div className="flex items-center justify-between gap-4 border-b border-black/[0.08] pb-3.5 mb-4">
           <span className="text-xs font-mono text-[#245BDB]">
             PROJECT {project.index}
           </span>
-          <span className="text-[11px] font-mono uppercase tracking-[0.1em] text-[#5F6675]">
+          <span className="inline-flex items-center rounded-full bg-[#F5F5F7] px-3 py-1 text-[10px] font-mono uppercase tracking-[0.08em] text-[#6E6E73]">
             {project.category[locale]}
           </span>
         </div>
@@ -244,16 +242,16 @@ function ProjectCardMeta({
           </Link>
         </h2>
 
-        <p className="text-sm text-[#4A5870] leading-relaxed mb-5 line-clamp-2">
+        <p className="text-sm text-[#6E6E73] leading-relaxed mb-5 line-clamp-2">
           {project.shortDescription[locale]}
         </p>
 
-        {/* Top core technologies (full stack in case study) */}
+        {/* Top core technologies */}
         <div className="flex flex-wrap gap-1.5 mb-5">
           {project.stack.slice(0, 3).map((tech) => (
             <span
               key={tech}
-              className="text-[10px] font-mono uppercase tracking-[0.1em] px-2.5 py-1 border border-[#111318]/12 text-[#4A5870] bg-[#F7F6F2]"
+              className="text-[10px] font-mono uppercase tracking-[0.08em] px-3 py-1 rounded-full border border-black/[0.08] text-[#4A5870] bg-[#F5F5F7]"
             >
               {tech}
             </span>
@@ -261,10 +259,10 @@ function ProjectCardMeta({
         </div>
       </div>
 
-      <div className="pt-4 border-t border-[#111318]/10 flex items-center justify-end">
+      <div className="pt-4 border-t border-black/[0.08] flex items-center justify-end">
         <Link
           href={getLocalizedPath(`/work/${project.slug}`, locale)}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0B1018] text-white text-xs font-medium tracking-wide hover:bg-[#245BDB] transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0B1018] text-white text-xs font-medium tracking-tight hover:bg-[#245BDB] transition-colors"
         >
           <span>{labels.viewCaseStudy}</span>
           <ArrowUpRight className="w-3.5 h-3.5" />

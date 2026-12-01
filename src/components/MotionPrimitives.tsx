@@ -20,7 +20,7 @@ export function FadeIn({
   children,
   delay = 0,
   className = "",
-  yOffset = 20,
+  yOffset = 18,
 }: FadeInProps) {
   const { reducedMotion: shouldReduceMotion } = useMediaPreferences();
 
@@ -31,11 +31,11 @@ export function FadeIn({
   return (
     <motion.div
       data-reveal
-      initial={{ opacity: 0, y: yOffset }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: yOffset, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{
-        duration: 0.6,
+        duration: 0.65,
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}
@@ -64,7 +64,7 @@ export function HeroReveal({
   return (
     <motion.div
       data-reveal
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{
         duration: 0.65,
@@ -79,7 +79,7 @@ export function HeroReveal({
 }
 
 /**
- * Hairline periwinkle progress bar pinned beneath the sticky navbar.
+ * Hairline periwinkle progress bar pinned beneath the 64px frosted navbar.
  */
 export function ScrollProgressBar() {
   const { reducedMotion: shouldReduceMotion } = useMediaPreferences();
@@ -98,14 +98,13 @@ export function ScrollProgressBar() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX, transformOrigin: "0% 50%" }}
-      className="fixed top-20 left-0 right-0 h-[2px] bg-[#8291EA] z-[190] pointer-events-none"
+      className="fixed top-16 left-0 right-0 h-[2px] bg-[#245BDB] z-[190] pointer-events-none"
     />
   );
 }
 
 /**
- * Dark obsidian cinematic hero header with scroll-linked parallax and depth fade,
- * matching the homepage's atmospheric scroll-driven aesthetic.
+ * Dark obsidian Apple-keynote hero header with scroll-linked depth and restraint.
  */
 export function ScrollHero({
   children,
@@ -125,7 +124,7 @@ export function ScrollHero({
     offset: ["start start", "end start"],
   });
 
-  const y = useTransform(scrollYProgress, [0, 1], [0, 52]);
+  const y = useTransform(scrollYProgress, [0, 1], [0, 48]);
   const opacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.55]);
   const scale = useTransform(
     scrollYProgress,
@@ -145,28 +144,28 @@ export function ScrollHero({
   return (
     <section
       ref={containerRef}
-      className={`relative overflow-hidden bg-[#0B1018] text-white swiss-grid-bg-dark border-b border-white/10 py-20 sm:py-28 ${className}`}
+      className={`relative overflow-hidden bg-[#0B1018] text-white border-b border-white/10 py-24 sm:py-32 ${className}`}
     >
-      {/* Optional atmospheric chapter backdrop */}
+      {/* Subtle atmospheric chapter backdrop */}
       {bgImage && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[0.16] mix-blend-luminosity"
+          className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[0.14] mix-blend-luminosity"
           style={{ backgroundImage: `url('${bgImage}')` }}
         />
       )}
 
-      {/* Vignette for guaranteed text legibility */}
+      {/* Vignette for crisp Apple-style legibility */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(11,16,24,0.72) 0%, rgba(11,16,24,0.88) 70%, rgba(11,16,24,1) 100%)",
+            "linear-gradient(180deg, rgba(11,16,24,0.72) 0%, rgba(11,16,24,0.90) 70%, rgba(11,16,24,1) 100%)",
         }}
       />
 
-      {/* Ambient periwinkle radial glow */}
+      {/* Restrained ambient studio light */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full opacity-25 blur-3xl"
@@ -176,21 +175,21 @@ export function ScrollHero({
         }}
       />
 
-      {/* Screen-frame bezel motif for Services ("through the screen") */}
+      {/* Rounded Apple display frame motif for Services */}
       {variant === "screen" && (
         <motion.div
           aria-hidden="true"
-          initial={shouldReduceMotion ? false : { opacity: 0, scale: 1.06 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, scale: 1.05 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none absolute inset-4 sm:inset-6 border border-[#8291EA]/30"
+          className="pointer-events-none absolute inset-4 sm:inset-6 rounded-[28px] border border-[#8291EA]/25"
         />
       )}
 
       {shouldReduceMotion ? (
         <div className="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
           {chapter && (
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/45 mb-3">
+            <p className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-white/70 mb-5">
               {chapter}
             </p>
           )}
@@ -207,7 +206,7 @@ export function ScrollHero({
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           >
             {chapter && (
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/45 mb-3">
+              <p className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-white/70 mb-5">
                 {chapter}
               </p>
             )}
@@ -220,12 +219,12 @@ export function ScrollHero({
 }
 
 /**
- * Scroll-scrubbed parallax & subtle scale wrapper for showcase cards and media frames.
+ * Scroll-scrubbed parallax & subtle scale wrapper for showcase cards and hardware frames.
  */
 export function ScrollParallax({
   children,
   className = "",
-  offset = 28,
+  offset = 24,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -257,7 +256,7 @@ export function ScrollParallax({
 }
 
 /**
- * Animated architectural hairline rule that draws across on scroll.
+ * Animated hairline rule that draws across on scroll.
  */
 export function ScrollLine({ className = "" }: { className?: string }) {
   const { reducedMotion: shouldReduceMotion } = useMediaPreferences();

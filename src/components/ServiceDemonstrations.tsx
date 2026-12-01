@@ -45,7 +45,7 @@ function WebMobileDemo({ locale }: { locale: Locale }) {
   const isFr = locale === "fr";
 
   return (
-    <div className="bg-[#0B1018] border border-white/12 p-5 sm:p-6 flex flex-col justify-between h-full min-h-[430px]">
+    <div className="rounded-2xl overflow-hidden bg-[#0B1018] border border-white/12 ring-1 ring-black/[0.06] shadow-[0_24px_60px_-24px_rgba(11,16,24,0.45)] p-5 sm:p-6 flex flex-col justify-between h-full min-h-[430px]">
       <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-5">
         <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#8291EA]">
           {isFr ? "APERÇU RESPONSIVE" : "RESPONSIVE INTERFACE"}
@@ -201,7 +201,7 @@ function CustomSoftwareDemo({ locale }: { locale: Locale }) {
         ];
 
   return (
-    <div className="bg-[#0B1018] border border-white/12 p-5 sm:p-6 flex flex-col justify-between h-full min-h-[430px]">
+    <div className="rounded-2xl overflow-hidden bg-[#0B1018] border border-white/12 ring-1 ring-black/[0.06] shadow-[0_24px_60px_-24px_rgba(11,16,24,0.45)] p-5 sm:p-6 flex flex-col justify-between h-full min-h-[430px]">
       <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-5">
         <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#8291EA]">
           {isFr ? "CONSOLE MÉTIER CONNECTÉE" : "CONNECTED OPERATIONS CONSOLE"}
@@ -297,7 +297,7 @@ function AiAssistantDemo({ locale }: { locale: Locale }) {
   const current = prompts[selected];
 
   return (
-    <div className="bg-[#0B1018] border border-white/12 p-5 sm:p-6 flex flex-col justify-between h-full min-h-[430px]">
+    <div className="rounded-2xl overflow-hidden bg-[#0B1018] border border-white/12 ring-1 ring-black/[0.06] shadow-[0_24px_60px_-24px_rgba(11,16,24,0.45)] p-5 sm:p-6 flex flex-col justify-between h-full min-h-[430px]">
       <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
         <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#8291EA] flex items-center gap-2">
           <Bot className="w-3.5 h-3.5" />
@@ -376,7 +376,7 @@ function AutomationWorkflowDemo({ locale }: { locale: Locale }) {
       ];
 
   return (
-    <div className="bg-[#0B1018] border border-white/12 p-5 sm:p-6 flex flex-col justify-between h-full min-h-[430px]">
+    <div className="rounded-2xl overflow-hidden bg-[#0B1018] border border-white/12 ring-1 ring-black/[0.06] shadow-[0_24px_60px_-24px_rgba(11,16,24,0.45)] p-5 sm:p-6 flex flex-col justify-between h-full min-h-[430px]">
       <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-5">
         <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#8291EA] flex items-center gap-2">
           <GitBranch className="w-3.5 h-3.5" />
@@ -461,7 +461,7 @@ function DigitalTransformationDemo({ locale }: { locale: Locale }) {
     : ["Spreadsheets", "Emails", "Back-Office", "Client Portal"];
 
   return (
-    <div className="bg-[#0B1018] border border-white/12 p-5 sm:p-6 flex flex-col justify-between h-full min-h-[430px]">
+    <div className="rounded-2xl overflow-hidden bg-[#0B1018] border border-white/12 ring-1 ring-black/[0.06] shadow-[0_24px_60px_-24px_rgba(11,16,24,0.45)] p-5 sm:p-6 flex flex-col justify-between h-full min-h-[430px]">
       <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-5">
         <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#8291EA] flex items-center gap-2">
           <Layers className="w-3.5 h-3.5" />

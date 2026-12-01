@@ -54,19 +54,24 @@ export function ProjectVisual({
 }: ProjectVisualProps) {
   return (
     <div
-      className={`relative w-full aspect-[16/10] bg-[#111318] border border-[#111318]/15 overflow-hidden group ${
+      className={`relative w-full aspect-[16/10] rounded-[22px] bg-[#111318] border border-black/15 ring-1 ring-white/10 shadow-[0_24px_60px_-20px_rgba(11,16,24,0.38)] overflow-hidden group ${
         interactive ? "select-text" : "select-none"
       } ${className}`}
     >
-      {/* Top status bar */}
-      <div className="relative z-10 flex items-center justify-between px-4 sm:px-6 py-3 border-b border-white/10 bg-[#111318]">
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[#8291EA]" />
+      {/* Apple macOS-style window bar */}
+      <div className="relative z-10 flex items-center justify-between px-4 sm:px-5 py-3 border-b border-white/10 bg-[#161922]/95 backdrop-blur-md">
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5" aria-hidden="true">
+            <span className="w-2.5 h-2.5 rounded-full bg-white/20 group-hover:bg-[#FF5F57] transition-colors" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white/20 group-hover:bg-[#FEBC2E] transition-colors" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white/20 group-hover:bg-[#28C840] transition-colors" />
+          </div>
           <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.14em] text-white/75">
             {mockupLabel}
           </span>
         </div>
-        <span className="text-[10px] font-mono text-[#8291EA]/90 hidden sm:inline">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] border border-white/10 px-2.5 py-0.5 text-[10px] font-mono text-[#8291EA]/95 hidden sm:inline-flex">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#8291EA]" />
           {interactive && interactiveHint ? interactiveHint : "KARTAGOTECH // SYSTEM"}
         </span>
       </div>

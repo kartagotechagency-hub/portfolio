@@ -76,21 +76,21 @@ export function Navbar({ locale, dict }: NavbarProps) {
   const frPath = getLocalizedPath(pathname, "fr") + suffix;
 
   return (
-    <header className="sticky top-0 z-[200] w-full bg-[#F7F6F2]/85 backdrop-blur-md border-b border-[#D8DFEC]">
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+    <header className="sticky top-0 z-[200] w-full bg-[#F7F6F2]/75 backdrop-blur-2xl backdrop-saturate-150 border-b border-black/[0.08]">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
         {/* Left: Logo */}
         <Link
           href={getLocalizedPath("/", locale)}
-          className="inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB]"
+          className="inline-flex items-center rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB]"
           aria-label="KartagoTech Agency Home"
         >
           <BrandLogo variant="dark" size="sm" />
         </Link>
 
-        {/* Center/Right: Desktop Navigation */}
+        {/* Center: Desktop Navigation */}
         <nav
           aria-label="Primary"
-          className="hidden md:flex items-center gap-8 lg:gap-10"
+          className="hidden md:flex items-center gap-1 lg:gap-2"
         >
           {navItems.map((item) => {
             const active = isActive(item.match);
@@ -98,43 +98,44 @@ export function Navbar({ locale, dict }: NavbarProps) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative text-[13px] tracking-[0.04em] uppercase font-medium transition-colors duration-200 py-1 ${
+                className={`relative px-3.5 py-1.5 rounded-full text-[13px] tracking-[-0.01em] font-medium transition-colors duration-200 ${
                   active
-                    ? "text-[#142B52]"
-                    : "text-[#4A5870] hover:text-[#245BDB]"
+                    ? "text-[#111318]"
+                    : "text-[#4A5870] hover:text-[#111318]"
                 }`}
               >
-                {item.label}
                 {active && (
                   <motion.span
-                    layoutId="nav-active-underline"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#245BDB]"
+                    layoutId="nav-active-pill"
+                    transition={{ type: "spring", stiffness: 400, damping: 34 }}
+                    className="absolute inset-0 rounded-full bg-black/[0.06]"
                   />
                 )}
+                <span className="relative z-10">{item.label}</span>
               </Link>
             );
           })}
         </nav>
 
-        {/* Right: Language Switcher & Mobile Toggle */}
-        <div className="flex items-center gap-4">
+        {/* Right: Pill CTA, Segmented Language Switcher & Mobile Toggle */}
+        <div className="flex items-center gap-3">
           <Link
             href={getLocalizedPath("/contact", locale)}
-            className="hidden md:inline-flex items-center px-4 py-2 bg-[#142B52] text-white text-[12px] font-medium tracking-[0.04em] uppercase hover:bg-[#245BDB] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB]"
+            className="hidden md:inline-flex items-center px-4 py-2 rounded-full bg-[#111318] text-white text-[12px] font-medium tracking-tight hover:bg-[#245BDB] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB]"
           >
             {dict.nav.startProject}
           </Link>
+
           <div
-            className="flex items-center border border-[#111318]/15 bg-white/60 text-[12px] font-mono"
+            className="flex items-center rounded-full p-0.5 bg-black/[0.05] border border-black/[0.08] text-[11px] font-mono"
             role="group"
             aria-label="Language switcher"
           >
             <Link
               href={enPath}
-              className={`px-2.5 py-1.5 transition-colors ${
+              className={`px-2.5 py-1 rounded-full transition-all ${
                 locale === "en"
-                  ? "bg-[#111318] text-white font-medium"
+                  ? "bg-white text-[#111318] font-semibold shadow-sm"
                   : "text-[#5F6675] hover:text-[#111318]"
               }`}
               aria-current={locale === "en" ? "page" : undefined}
@@ -143,9 +144,9 @@ export function Navbar({ locale, dict }: NavbarProps) {
             </Link>
             <Link
               href={frPath}
-              className={`px-2.5 py-1.5 transition-colors ${
+              className={`px-2.5 py-1 rounded-full transition-all ${
                 locale === "fr"
-                  ? "bg-[#111318] text-white font-medium"
+                  ? "bg-white text-[#111318] font-semibold shadow-sm"
                   : "text-[#5F6675] hover:text-[#111318]"
               }`}
               aria-current={locale === "fr" ? "page" : undefined}
@@ -159,7 +160,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
             type="button"
             aria-controls="mobile-nav"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden p-2 text-[#111318] border border-[#111318]/15 bg-white/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8291EA]"
+            className="md:hidden p-2 rounded-full text-[#111318] border border-black/[0.1] bg-white/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB]"
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? dict.nav.menuClose : dict.nav.menuOpen}
           >
@@ -177,12 +178,12 @@ export function Navbar({ locale, dict }: NavbarProps) {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden overflow-hidden bg-[#F5F5F2] border-b border-[#111318]/15"
+            className="md:hidden overflow-hidden bg-[#F7F6F2]/95 backdrop-blur-2xl border-b border-black/[0.08]"
           >
             <nav
               id="mobile-nav"
               aria-label="Mobile"
-              className="px-5 py-6 flex flex-col divide-y divide-[#111318]/10"
+              className="px-5 py-6 flex flex-col gap-1.5"
             >
               {navItems.map((item) => {
                 const active = isActive(item.match);
@@ -190,19 +191,21 @@ export function Navbar({ locale, dict }: NavbarProps) {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`py-4 text-lg font-medium tracking-tight flex items-center justify-between ${
-                      active ? "text-[#111318]" : "text-[#5F6675]"
+                    className={`px-4 py-3.5 rounded-2xl text-base font-medium tracking-tight flex items-center justify-between transition-colors ${
+                      active
+                        ? "bg-[#111318] text-white"
+                        : "text-[#4A5870] hover:bg-black/[0.04] hover:text-[#111318]"
                     }`}
                   >
                     <span>{item.label}</span>
-                    {active && <span className="w-2 h-2 bg-[#8291EA]" />}
+                    {active && <span className="w-2 h-2 rounded-full bg-[#8291EA]" />}
                   </Link>
                 );
               })}
-              <div className="pt-6">
+              <div className="pt-4">
                 <Link
                   href={getLocalizedPath("/contact", locale)}
-                  className="w-full inline-flex items-center justify-center px-6 py-3.5 bg-[#8291EA] text-[#111318] font-medium text-sm tracking-wide hover:bg-[#6f80e5] transition-colors"
+                  className="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-[#245BDB] text-white font-medium text-sm tracking-tight hover:bg-[#142B52] transition-colors"
                 >
                   {dict.nav.startProject}
                 </Link>

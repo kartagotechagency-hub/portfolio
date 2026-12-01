@@ -136,7 +136,7 @@ export default function CaseStudyPage({
               {project.stack.map((tech) => (
                 <span
                   key={tech}
-                  className="px-2.5 py-1 text-xs font-mono bg-white/5 border border-white/15 text-white/90"
+                  className="px-3 py-1 rounded-full text-xs font-mono bg-white/[0.06] border border-white/15 text-white/90"
                 >
                   {tech}
                 </span>
@@ -147,9 +147,9 @@ export default function CaseStudyPage({
       </ScrollHero>
 
       {/* 02 & 03 — Business Challenge & Our Approach & Solution */}
-      <section className="py-16 sm:py-24 bg-[#F7F6F2] border-b border-[#111318]/12">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-          <FadeIn className="lg:col-span-6 p-8 bg-white border border-[#111318]/12">
+      <section className="py-16 sm:py-24 bg-[#F5F5F7] border-b border-black/[0.08]">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          <FadeIn className="lg:col-span-6 rounded-[26px] p-8 sm:p-10 bg-white border border-black/[0.07] shadow-[0_10px_30px_-16px_rgba(11,16,24,0.08)]">
             <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[#245BDB] mb-4">
               {dict.workPage.challengeLabel}
             </h2>
@@ -160,7 +160,7 @@ export default function CaseStudyPage({
 
           <FadeIn
             delay={0.08}
-            className="lg:col-span-6 p-8 bg-[#0B1018] text-white border border-[#0B1018]"
+            className="lg:col-span-6 rounded-[26px] p-8 sm:p-10 bg-[#0B1018] text-white border border-white/10 shadow-[0_20px_48px_-20px_rgba(11,16,24,0.45)]"
           >
             <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-4">
               {dict.workPage.solutionLabel}
@@ -173,13 +173,13 @@ export default function CaseStudyPage({
       </section>
 
       {/* 04 — Product Interface & Visual Walkthrough */}
-      <section className="py-16 sm:py-24 bg-white border-b border-[#111318]/12">
+      <section className="py-16 sm:py-24 bg-white border-b border-black/[0.08]">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
           <FadeIn className="mb-8">
             <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[#245BDB] mb-2">
               {dict.workPage.walkthroughLabel}
             </h2>
-            <p className="text-xs font-mono text-[#5F6675] flex items-center gap-2">
+            <p className="text-xs font-mono text-[#6E6E73] flex items-center gap-2">
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#8291EA] animate-pulse" />
               {dict.workPage.walkthroughInteractiveHint}
             </p>
@@ -194,14 +194,14 @@ export default function CaseStudyPage({
             />
           </ScrollParallax>
 
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-5">
             {project.architectureHighlights[locale].map((item, i) => (
               <FadeIn
                 key={item}
                 delay={i * 0.04}
-                className="p-6 bg-[#F7F6F2] border border-[#111318]/10 flex items-start gap-4"
+                className="rounded-2xl p-6 bg-[#F5F5F7] border border-black/[0.06] flex items-start gap-4"
               >
-                <span className="text-xs font-mono text-[#245BDB] shrink-0 mt-0.5">
+                <span className="inline-flex items-center justify-center rounded-full bg-[#245BDB]/10 text-[#245BDB] px-2.5 py-0.5 text-xs font-mono shrink-0 mt-0.5">
                   0{i + 1}
                 </span>
                 <p className="text-sm sm:text-base text-[#111318]/85 leading-relaxed">
@@ -214,13 +214,13 @@ export default function CaseStudyPage({
       </section>
 
       {/* 05 & 06 — Main Features & Technology Stack */}
-      <section className="py-16 sm:py-24 bg-[#F7F6F2] border-b border-[#111318]/12">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-          <FadeIn className="lg:col-span-7 bg-white border border-[#111318]/12 p-8">
+      <section className="py-16 sm:py-24 bg-[#F5F5F7] border-b border-black/[0.08]">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          <FadeIn className="lg:col-span-7 rounded-[26px] bg-white border border-black/[0.07] p-8 shadow-[0_10px_30px_-16px_rgba(11,16,24,0.08)]">
             <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[#245BDB] mb-6">
               {dict.workPage.capabilitiesLabel}
             </h2>
-            <ul className="divide-y divide-[#111318]/10">
+            <ul className="divide-y divide-black/[0.08]">
               {project.features[locale].map((feature, i) => (
                 <li
                   key={feature}
@@ -237,17 +237,17 @@ export default function CaseStudyPage({
 
           <FadeIn
             delay={0.08}
-            className="lg:col-span-5 bg-white border border-[#111318]/12 p-8 flex flex-col justify-between"
+            className="lg:col-span-5 rounded-[26px] bg-white border border-black/[0.07] p-8 flex flex-col justify-between shadow-[0_10px_30px_-16px_rgba(11,16,24,0.08)]"
           >
             <div>
               <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[#245BDB] mb-6">
                 {dict.workPage.stackLabel}
               </h2>
-              <div className="flex flex-wrap gap-2.5 mb-8">
+              <div className="flex flex-wrap gap-2 mb-8">
                 {project.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="px-3 py-1.5 text-xs font-mono bg-[#F7F6F2] border border-[#111318]/12 text-[#111318]"
+                    className="px-3.5 py-1.5 rounded-full text-xs font-mono bg-[#F5F5F7] border border-black/[0.07] text-[#111318]"
                   >
                     {tech}
                   </span>
@@ -257,7 +257,7 @@ export default function CaseStudyPage({
 
             <Link
               href={getLocalizedPath("/contact", locale)}
-              className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 bg-[#0B1018] text-white font-medium text-sm tracking-wide hover:bg-[#245BDB] transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-[#0B1018] text-white font-medium text-sm tracking-tight hover:bg-[#245BDB] transition-colors"
             >
               <span>{dict.workPage.inquireSimilar}</span>
               <ArrowRight className="w-4 h-4" />
@@ -267,7 +267,7 @@ export default function CaseStudyPage({
       </section>
 
       {/* 07 — Related Projects */}
-      <section className="py-16 sm:py-24 bg-white border-b border-[#111318]/12">
+      <section className="py-16 sm:py-24 bg-white border-b border-black/[0.08]">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="flex items-center justify-between gap-4 mb-10">
             <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[#245BDB]">
@@ -275,7 +275,7 @@ export default function CaseStudyPage({
             </h2>
             <Link
               href={getLocalizedPath("/work", locale)}
-              className="text-xs font-mono uppercase tracking-[0.12em] text-[#4A5870] hover:text-[#111318] transition-colors"
+              className="text-xs font-mono uppercase tracking-[0.12em] text-[#6E6E73] hover:text-[#111318] transition-colors"
             >
               {dict.workPage.backToWork}
             </Link>
@@ -285,7 +285,7 @@ export default function CaseStudyPage({
             {relatedProjects.map((rel) => (
               <article
                 key={rel.slug}
-                className="border border-[#111318]/12 bg-[#F7F6F2] p-6 sm:p-8 flex flex-col justify-between hover:border-[#245BDB]/50 transition-colors"
+                className="rounded-[28px] border border-black/[0.07] bg-[#F5F5F7] p-6 sm:p-8 flex flex-col justify-between hover:bg-white hover:border-black/[0.14] hover:shadow-[0_18px_45px_-18px_rgba(11,16,24,0.12)] transition-all"
               >
                 <div>
                   <Link
@@ -301,7 +301,7 @@ export default function CaseStudyPage({
                     <span className="text-xs font-mono text-[#245BDB]">
                       PROJECT {rel.index}
                     </span>
-                    <span className="text-[11px] font-mono uppercase text-[#5F6675]">
+                    <span className="text-[11px] font-mono uppercase text-[#6E6E73]">
                       {rel.category[locale]}
                     </span>
                   </div>
@@ -313,7 +313,7 @@ export default function CaseStudyPage({
                       {rel.title[locale]}
                     </Link>
                   </h3>
-                  <p className="text-sm text-[#4A5870] leading-relaxed mb-6">
+                  <p className="text-sm text-[#6E6E73] leading-relaxed mb-6">
                     {rel.shortDescription[locale]}
                   </p>
                 </div>
@@ -332,7 +332,7 @@ export default function CaseStudyPage({
       </section>
 
       {/* Next Project Navigation */}
-      <section className="py-14 sm:py-18 bg-[#0B1018] text-white">
+      <section className="py-16 sm:py-20 bg-[#0B1018] text-white">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
             <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-2">
@@ -344,7 +344,7 @@ export default function CaseStudyPage({
           </div>
           <Link
             href={getLocalizedPath(`/work/${nextProject.slug}`, locale)}
-            className="inline-flex items-center gap-2.5 px-7 py-4 bg-[#8291EA] text-[#0B1018] font-medium text-sm hover:bg-[#9aa6f0] transition-colors shrink-0"
+            className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-[#8291EA] text-[#0B1018] font-medium text-sm hover:bg-[#9aa6f0] transition-colors shrink-0"
           >
             <span>{dict.workPage.viewCaseStudy}</span>
             <ArrowRight className="w-4 h-4" />

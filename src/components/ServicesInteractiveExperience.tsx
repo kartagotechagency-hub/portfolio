@@ -66,13 +66,13 @@ export function ServicesInteractiveExperience({
   };
 
   return (
-    <section className="bg-[#F7F6F2] text-[#111318] border-b border-[#111318]/12 py-14 sm:py-20">
+    <section className="bg-[#F5F5F7] text-[#111318] border-b border-black/[0.08] py-16 sm:py-24">
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        {/* Left: Five Selectable Services Rail */}
+        {/* Left: Five Selectable Services Bento Rail */}
         <div
           role="tablist"
           aria-label="Services selector"
-          className="lg:col-span-4 lg:sticky lg:top-28 border-t border-l border-[#111318]/15 bg-white"
+          className="lg:col-span-4 lg:sticky lg:top-24 rounded-[26px] border border-black/[0.08] bg-white p-2.5 shadow-[0_12px_36px_-18px_rgba(11,16,24,0.10)] space-y-1.5"
         >
           {sections.map((service) => {
             const isActive = service.id === activeService.id;
@@ -98,16 +98,16 @@ export function ServicesInteractiveExperience({
                   }
                 }}
                 onClick={() => handleSelect(service.id)}
-                className={`relative w-full text-left p-5 sm:p-6 border-r border-b border-[#111318]/15 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB] ${
+                className={`relative w-full text-left p-4 sm:p-5 rounded-2xl transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB] ${
                   isActive
-                    ? "bg-[#0B1018] text-white"
-                    : "bg-white text-[#111318] hover:bg-[#F5F5F2]"
+                    ? "bg-[#0B1018] text-white shadow-sm"
+                    : "bg-transparent text-[#111318] hover:bg-[#F5F5F7]"
                 }`}
               >
-                <div className="flex items-center justify-between mb-1.5">
+                <div className="flex items-center justify-between mb-1">
                   <span
                     className={`text-[11px] font-mono ${
-                      isActive ? "text-[#8291EA]" : "text-[#5F6675]"
+                      isActive ? "text-[#8291EA]" : "text-[#6E6E73]"
                     }`}
                   >
                     {service.index}
@@ -119,18 +119,12 @@ export function ServicesInteractiveExperience({
                 <span className="block font-display text-base sm:text-lg font-medium leading-snug">
                   {service.title}
                 </span>
-                {isActive && (
-                  <motion.span
-                    layoutId="service-rail-indicator"
-                    className="absolute top-0 bottom-0 left-0 w-[3px] bg-[#8291EA]"
-                  />
-                )}
               </button>
             );
           })}
         </div>
 
-        {/* Right: Large Realistic Product Visualization + Concise Technical Context */}
+        {/* Right: Large Realistic Product Visualization + Bento Context */}
         <div
           id="service-panel"
           role="tabpanel"
@@ -143,9 +137,9 @@ export function ServicesInteractiveExperience({
               initial={
                 shouldReduceMotion
                   ? { opacity: 1 }
-                  : { opacity: 0, y: 10 }
+                  : { opacity: 0, y: 10, scale: 0.99 }
               }
-              animate={{ opacity: 1, y: 0 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={
                 shouldReduceMotion
                   ? { opacity: 1 }
@@ -156,8 +150,8 @@ export function ServicesInteractiveExperience({
             >
               {/* Primary Visual Demonstration */}
               <div>
-                <div className="mb-3 flex items-center justify-between">
-                  <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#5F6675]">
+                <div className="mb-3 flex items-center justify-between px-1">
+                  <span className="inline-flex items-center rounded-full bg-white border border-black/[0.08] px-3 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#6E6E73]">
                     {labels.demoLabel}
                   </span>
                   <span className="text-[11px] font-mono text-[#245BDB]">
@@ -175,22 +169,22 @@ export function ServicesInteractiveExperience({
                 <h2 className="font-display text-2xl sm:text-3xl font-medium tracking-editorial text-[#111318] mb-3">
                   {activeService.title}
                 </h2>
-                <p className="text-base text-[#4A5870] leading-relaxed max-w-2xl">
+                <p className="text-base text-[#6E6E73] leading-relaxed max-w-2xl">
                   {activeService.summary}
                 </p>
               </div>
 
-              {/* Concise Business Problem vs Solution */}
+              {/* Concise Business Problem vs Solution Bento */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-5 bg-white border border-[#111318]/12">
-                  <h3 className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#5F6675] mb-2">
+                <div className="rounded-[22px] p-6 bg-white border border-black/[0.07] shadow-[0_8px_24px_-14px_rgba(11,16,24,0.08)]">
+                  <h3 className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#6E6E73] mb-2">
                     {labels.problemLabel}
                   </h3>
                   <p className="text-sm text-[#4A5870] leading-relaxed">
                     {activeService.problem}
                   </p>
                 </div>
-                <div className="p-5 bg-[#0B1018] text-white border border-[#0B1018]">
+                <div className="rounded-[22px] p-6 bg-[#0B1018] text-white border border-white/10 shadow-[0_16px_36px_-18px_rgba(11,16,24,0.4)]">
                   <h3 className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#8291EA] mb-2">
                     {labels.solutionLabel}
                   </h3>
@@ -200,21 +194,21 @@ export function ServicesInteractiveExperience({
                 </div>
               </div>
 
-              {/* Scannable Capabilities & Deliverables */}
+              {/* Scannable Capabilities & Deliverables Bento */}
               <div>
-                <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#5F6675] mb-3">
+                <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#6E6E73] mb-3 px-1">
                   {labels.deliverablesLabel}
                 </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-[#111318]/12 bg-white">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   {activeService.deliverables.map((item) => (
                     <div
                       key={item.name}
-                      className="border-r border-b border-[#111318]/12 p-4 sm:p-5"
+                      className="rounded-2xl border border-black/[0.07] bg-white p-5 shadow-[0_6px_20px_-14px_rgba(11,16,24,0.06)]"
                     >
                       <h4 className="font-display text-sm sm:text-base font-medium text-[#111318] mb-1">
                         {item.name}
                       </h4>
-                      <p className="text-xs sm:text-sm text-[#5F6675] leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#6E6E73] leading-relaxed">
                         {item.detail}
                       </p>
                     </div>
@@ -222,11 +216,11 @@ export function ServicesInteractiveExperience({
                 </div>
               </div>
 
-              {/* Action CTA */}
+              {/* Action Pill CTA */}
               <div className="pt-1">
                 <Link
                   href={getLocalizedPath("/contact", locale)}
-                  className="inline-flex items-center gap-3 px-7 py-4 bg-[#111318] text-white text-sm font-medium tracking-wide hover:bg-[#245BDB] transition-colors"
+                  className="inline-flex items-center gap-3 px-7 py-4 rounded-full bg-[#111318] text-white text-sm font-medium tracking-tight hover:bg-[#245BDB] transition-colors"
                 >
                   <span>{activeService.ctaLabel}</span>
                   <ArrowRight className="w-4 h-4" />

@@ -48,10 +48,10 @@ function ProjectTypeSelector({
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
               className={[
-                "relative text-left rounded-xl border px-5 py-4 transition-all duration-200 group",
+                "relative text-left rounded-2xl border px-5 py-5 transition-all duration-200 group",
                 isActive
-                  ? "border-[#8291EA] bg-[#8291EA]/8 shadow-sm"
-                  : "border-[#111318]/12 bg-white hover:border-[#8291EA]/50 hover:bg-[#8291EA]/4",
+                  ? "border-[#245BDB] bg-white shadow-[0_12px_32px_-12px_rgba(36,91,219,0.22)] ring-2 ring-[#245BDB]/20"
+                  : "border-black/[0.07] bg-white hover:border-black/20 hover:shadow-sm",
               ].join(" ")}
               aria-pressed={isActive}
             >
@@ -137,8 +137,8 @@ export default function ContactPageClient({ dict }: { dict: Dictionary }) {
         </p>
       </ScrollHero>
 
-      {/* Project type selector — full-width ivory band */}
-      <section className="bg-[#F5F5F2] border-b border-[#111318]/8">
+      {/* Project type selector — Apple Bento surface */}
+      <section className="bg-[#F5F5F7] border-b border-black/[0.08]">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-20">
           <FadeIn>
             <ProjectTypeSelector
@@ -154,17 +154,17 @@ export default function ContactPageClient({ dict }: { dict: Dictionary }) {
       {/* Contact info + form */}
       <section
         id="contact-form-section"
-        className="py-16 sm:py-24 bg-[#F5F5F2]"
+        className="py-16 sm:py-24 bg-[#F5F5F7]"
       >
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left: Direct Contact Info */}
-          <FadeIn className="lg:col-span-4 space-y-8">
+          <FadeIn className="lg:col-span-4 rounded-[26px] bg-white border border-black/[0.07] p-7 sm:p-8 shadow-[0_10px_30px_-16px_rgba(11,16,24,0.08)] space-y-6">
             <div>
-              <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-6">
+              <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[#245BDB] mb-5">
                 {dict.contactPage.directContactLabel}
               </h2>
 
-              <div className="space-y-6 divide-y divide-[#111318]/12 border-t border-b border-[#111318]/12">
+              <div className="space-y-5 divide-y divide-black/[0.08]">
                 <div className="pt-6 pb-2 flex items-start gap-3.5">
                   <Mail className="w-4 h-4 text-[#8291EA] shrink-0 mt-1" />
                   <div>

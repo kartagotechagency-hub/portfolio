@@ -80,7 +80,7 @@ export function ServicesTransformationSection({
                 ? undefined
                 : { x: leftX, opacity: beforeOpacity }
             }
-            className="lg:col-span-5 bg-[#121722] border border-white/10 p-6 sm:p-8 flex flex-col justify-between"
+            className="lg:col-span-5 rounded-[26px] bg-[#121722] border border-white/10 p-6 sm:p-8 flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
@@ -94,11 +94,11 @@ export function ServicesTransformationSection({
                 {data.beforeTitle}
               </h3>
 
-              <ul className="space-y-3.5">
+              <ul className="space-y-3">
                 {data.beforeItems.map((item, idx) => (
                   <li
                     key={item}
-                    className="flex items-start gap-3 p-3 bg-[#0B1018]/70 border border-white/8 text-sm text-white/60"
+                    className="flex items-start gap-3 rounded-2xl p-3.5 bg-[#0B1018]/75 border border-white/[0.08] text-sm text-white/60"
                   >
                     {idx % 2 === 0 ? (
                       <FileSpreadsheet className="w-4 h-4 text-white/35 shrink-0 mt-0.5" />
@@ -156,7 +156,7 @@ export function ServicesTransformationSection({
           {/* Right: Connected Digital Workflow */}
           <motion.div
             style={shouldReduceMotion ? undefined : { x: rightX }}
-            className="lg:col-span-5 bg-[#141B29] border border-[#8291EA]/40 p-6 sm:p-8 flex flex-col justify-between"
+            className="lg:col-span-5 rounded-[26px] bg-[#141B29] border border-[#8291EA]/40 p-6 sm:p-8 flex flex-col justify-between shadow-[0_24px_60px_-24px_rgba(130,145,234,0.22)]"
           >
             <div>
               <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
@@ -170,11 +170,11 @@ export function ServicesTransformationSection({
                 {data.afterTitle}
               </h3>
 
-              <ul className="space-y-3.5">
+              <ul className="space-y-3">
                 {data.afterItems.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-3 p-3 bg-[#0B1018] border border-[#8291EA]/25 text-sm text-white/90"
+                    className="flex items-start gap-3 rounded-2xl p-3.5 bg-[#0B1018] border border-[#8291EA]/25 text-sm text-white/90"
                   >
                     <Check className="w-4 h-4 text-[#8291EA] shrink-0 mt-0.5" />
                     <span>{item}</span>

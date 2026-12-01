@@ -3,8 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { FadeIn } from "@/components/MotionPrimitives";
-import { ScrollLine } from "@/components/MotionPrimitives";
+import { FadeIn, ScrollLine } from "@/components/MotionPrimitives";
 
 interface ChapterHandoffProps {
   chapterLabel: string;
@@ -17,9 +16,8 @@ interface ChapterHandoffProps {
 }
 
 /**
- * Editorial "Next Chapter" transition band connecting the 5-chapter site
- * narrative (Home -> Services -> Projects -> About -> Contact) while keeping
- * direct navigation and normal page flow intact.
+ * Apple-inspired Bento transition band connecting the 5-chapter site
+ * narrative (Home -> Services -> Projects -> About -> Contact).
  */
 export function ChapterHandoff({
   chapterLabel,
@@ -36,12 +34,12 @@ export function ChapterHandoff({
       className="bg-[#0B1018] text-white py-20 sm:py-24 border-t border-white/10"
     >
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-        <ScrollLine className="mb-10 !bg-[#8291EA]/60" />
-        <FadeIn className="flex flex-col lg:flex-row lg:items-center justify-between gap-10 border border-white/12 bg-[#111520]/80 p-8 sm:p-12">
+        <ScrollLine className="mb-10 !bg-[#8291EA]/40" />
+        <FadeIn className="relative overflow-hidden rounded-[28px] flex flex-col lg:flex-row lg:items-center justify-between gap-10 border border-white/[0.12] bg-gradient-to-br from-[#141A28] to-[#0E131D] p-8 sm:p-12 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.75)]">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#8291EA] mb-3">
+            <span className="inline-flex items-center rounded-full border border-[#8291EA]/30 bg-[#8291EA]/10 px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.18em] text-[#8291EA] mb-4">
               {chapterLabel}
-            </p>
+            </span>
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight text-white mb-3">
               {title}
             </h2>
@@ -53,7 +51,7 @@ export function ChapterHandoff({
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href={primaryHref}
-              className="inline-flex items-center justify-center gap-3 px-7 py-4 bg-[#8291EA] text-[#0B1018] font-medium text-sm tracking-wide hover:bg-[#6e7fe3] transition-colors"
+              className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-[#8291EA] text-[#0B1018] font-medium text-sm tracking-tight hover:bg-[#9aa6f0] transition-colors"
             >
               <span>{primaryCtaLabel}</span>
               <ArrowRight className="w-4 h-4" />
@@ -62,7 +60,7 @@ export function ChapterHandoff({
             {secondaryCtaLabel && secondaryHref && (
               <Link
                 href={secondaryHref}
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 border border-white/25 text-white text-sm font-medium hover:border-white transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full border border-white/25 text-white text-sm font-medium hover:bg-white/[0.08] hover:border-white/50 transition-colors"
               >
                 <span>{secondaryCtaLabel}</span>
               </Link>

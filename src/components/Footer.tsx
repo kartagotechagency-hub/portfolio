@@ -34,7 +34,7 @@ export function Footer({ locale, dict }: FooterProps) {
   }));
 
   return (
-    <footer className="relative z-10 bg-[#111318] text-white border-t border-white/10">
+    <footer className="relative z-10 bg-[#0B1018] text-white border-t border-white/10">
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-10 pb-14 border-b border-white/10">
           {/* Brand Column */}
@@ -46,11 +46,11 @@ export function Footer({ locale, dict }: FooterProps) {
               >
                 <BrandLogo variant="light" size="md" />
               </Link>
-              <p className="text-white/75 text-base max-w-sm leading-relaxed">
+              <p className="text-white/70 text-base max-w-sm leading-relaxed">
                 {dict.footer.statement}
               </p>
             </div>
-            <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#8291EA]">
+            <p className="inline-flex w-fit items-center rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-[0.14em] text-[#8291EA]">
               {dict.footer.location}
             </p>
           </div>
@@ -136,21 +136,25 @@ export function Footer({ locale, dict }: FooterProps) {
           <p>
             © {currentYear} {dict.footer.rights}
           </p>
-          <div className="flex items-center gap-4 font-mono">
+          <div className="inline-flex items-center gap-1 rounded-full bg-white/[0.06] border border-white/10 p-1 font-mono">
             <Link
               href={getLocalizedPath(pathname, "en")}
               hrefLang="en"
-              className={`hover:text-white transition-colors ${
-                locale === "en" ? "text-[#8291EA]" : ""
+              className={`px-3 py-1 rounded-full transition-colors ${
+                locale === "en"
+                  ? "bg-white text-[#0B1018] font-medium"
+                  : "text-white/65 hover:text-white"
               }`}
             >
               English
             </Link>
-            <span>/</span>
             <Link
               href={getLocalizedPath(pathname, "fr")}
-              className={`hover:text-white transition-colors ${
-                locale === "fr" ? "text-[#8291EA]" : ""
+              hrefLang="fr"
+              className={`px-3 py-1 rounded-full transition-colors ${
+                locale === "fr"
+                  ? "bg-white text-[#0B1018] font-medium"
+                  : "text-white/65 hover:text-white"
               }`}
             >
               Français
