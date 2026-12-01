@@ -116,7 +116,7 @@ function WebMobileDemo({ locale }: { locale: Locale }) {
 
             <div
               className={`grid gap-2 ${
-                viewport === "desktop" ? "grid-cols-3" : "grid-cols-1"
+                viewport === "desktop" ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-1"
               }`}
             >
               {[
@@ -494,7 +494,7 @@ function DigitalTransformationDemo({ locale }: { locale: Locale }) {
       </div>
 
       <div className="my-auto space-y-4">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {nodes.map((node, idx) => (
             <motion.div
               key={node}

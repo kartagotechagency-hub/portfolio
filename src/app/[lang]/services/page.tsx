@@ -49,8 +49,8 @@ export default function ServicesPage({ params }: { params: { lang: string } }) {
     <>
       <ScrollProgressBar />
 
-      {/* Page Header — Through the Screen */}
-      <ScrollHero variant="screen" chapter={dict.chapters.servicesHeroChapter}>
+      {/* Page Header */}
+      <ScrollHero variant="screen">
         <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-4">
           {dict.servicesPage.eyebrow}
         </p>

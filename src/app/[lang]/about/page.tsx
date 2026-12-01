@@ -51,7 +51,7 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
       <ScrollProgressBar />
 
       {/* Hero Header */}
-      <ScrollHero variant="pullback" chapter={dict.chapters.aboutHeroChapter}>
+      <ScrollHero variant="pullback">
         <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-4">
           {dict.aboutPage.eyebrow}
         </p>

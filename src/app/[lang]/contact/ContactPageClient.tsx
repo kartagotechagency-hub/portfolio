@@ -16,7 +16,7 @@ export default function ContactPageClient({ dict }: { dict: Dictionary }) {
     <>
       <ScrollProgressBar />
 
-      <ScrollHero variant="finale" chapter={dict.chapters.contactHeroChapter}>
+      <ScrollHero variant="finale">
         <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-4">
           {dict.contactPage.eyebrow}
         </p>

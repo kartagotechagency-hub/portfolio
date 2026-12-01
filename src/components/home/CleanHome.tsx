@@ -131,7 +131,7 @@ export function CleanHome({ locale, dict }: Props) {
           }}
         />
         <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-12 pt-20 sm:pt-28 lg:pt-36 pb-20 sm:pb-28 text-center">
-          <p className="rise inline-flex items-center rounded-full apple-glass-pill px-4 py-1.5 text-[11px] font-mono uppercase tracking-[0.18em] text-[#4A5870]">
+          <p className="rise inline-flex items-center rounded-2xl sm:rounded-full apple-glass-pill px-4 py-1.5 text-[11px] font-mono uppercase tracking-[0.16em] text-[#4A5870]">
             {c.eyebrow}
           </p>
           <h1 className="rise rise-2 mt-7 font-display font-medium text-[#111318] tracking-tightest leading-[1.02] text-[clamp(2.6rem,7.5vw,5.75rem)] max-w-5xl mx-auto">
@@ -159,7 +159,7 @@ export function CleanHome({ locale, dict }: Props) {
               {c.ctaSecondary}
             </a>
           </div>
-          <div className="rise rise-4 mt-14 rounded-2xl apple-glass px-6 py-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-xs font-mono uppercase tracking-[0.14em] text-[#4A5870]">
+          <div className="rise rise-4 mt-14 rounded-2xl apple-glass px-5 sm:px-6 py-4 flex flex-wrap items-center justify-center sm:justify-between gap-x-8 gap-y-3 text-xs font-mono uppercase tracking-[0.14em] text-[#4A5870]">
             <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
               {c.facts.map((f) => (
                 <li key={f}>{f}</li>
@@ -335,7 +335,7 @@ export function CleanHome({ locale, dict }: Props) {
                   className="group flex h-full flex-col justify-between rounded-[26px] apple-glass p-7 sm:p-9 hover:bg-white/90 hover:shadow-[0_22px_52px_-18px_rgba(20,43,82,0.18)] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB]"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
                       <span className="text-xs font-mono text-[#245BDB]">{p.index}</span>
                       <span className="inline-flex items-center rounded-full bg-white px-3 py-1 text-[11px] font-mono uppercase tracking-[0.08em] text-[#6E6E73] border border-black/[0.06]">
                         {p.status[locale]}

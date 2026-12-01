@@ -50,7 +50,7 @@ export default function WorkPage({ params }: { params: { lang: string } }) {
       <ScrollProgressBar />
 
       {/* Header */}
-      <ScrollHero chapter={dict.chapters.workHeroChapter}>
+      <ScrollHero>
         <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-4">
           {dict.workPage.eyebrow}
         </p>

@@ -158,7 +158,7 @@ export function ServicesInteractiveExperience({
             >
               {/* Primary Visual Demonstration */}
               <div>
-                <div className="mb-3 flex items-center justify-between px-1">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
                   <span className="inline-flex items-center rounded-full bg-white border border-black/[0.08] px-3 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#6E6E73]">
                     {labels.demoLabel}
                   </span>

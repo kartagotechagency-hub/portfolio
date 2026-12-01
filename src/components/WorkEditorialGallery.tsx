@@ -57,11 +57,11 @@ export function WorkEditorialGallery({
         }}
       />
       <div className="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-        {/* Category Filter Pill Bar */}
+        {/* Category Filter Bar */}
         <div
           role="tablist"
           aria-label="Project category filters"
-          className="inline-flex flex-wrap items-center gap-1.5 rounded-full apple-glass p-1.5 mb-12"
+          className="inline-flex flex-wrap items-center gap-1.5 w-full sm:w-fit rounded-2xl sm:rounded-full apple-glass p-1.5 mb-10 sm:mb-12"
         >
           {filterKeys.map((key) => {
             const isActive = activeFilter === key;
@@ -91,7 +91,7 @@ export function WorkEditorialGallery({
                   }
                 }}
                 onClick={() => setActiveFilter(key)}
-                className={`px-4 py-2 rounded-full text-xs font-mono uppercase tracking-[0.08em] transition-all flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB] ${
+                className={`px-3.5 sm:px-4 py-2 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-mono uppercase tracking-[0.08em] transition-all flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB] ${
                   isActive
                     ? "bg-[#0B1018] text-white shadow-sm"
                     : "bg-transparent text-[#6E6E73] hover:text-[#111318] hover:bg-[#F5F5F7]"
@@ -146,12 +146,12 @@ export function WorkEditorialGallery({
                 return (
                   <article
                     key={project.slug}
-                    className={`${colSpan} rounded-[28px] apple-glass hover:bg-white/90 hover:shadow-[0_24px_56px_-20px_rgba(11,16,24,0.16)] transition-all duration-300 p-6 sm:p-8 flex flex-col justify-between group`}
+                    className={`${colSpan} min-w-0 overflow-hidden rounded-[24px] sm:rounded-[28px] apple-glass hover:bg-white/90 hover:shadow-[0_24px_56px_-20px_rgba(11,16,24,0.16)] transition-all duration-300 p-4 sm:p-7 lg:p-8 flex flex-col justify-between group`}
                   >
                     {isLead ? (
-                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
                         <div
-                          className={`lg:col-span-8 ${
+                          className={`min-w-0 lg:col-span-8 ${
                             idx % 2 !== 0 ? "lg:order-2" : ""
                           }`}
                         >
@@ -232,7 +232,7 @@ function ProjectCardMeta({
   return (
     <div className="flex flex-col justify-between flex-1">
       <div>
-        <div className="flex items-center justify-between gap-4 border-b border-black/[0.08] pb-3.5 mb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4 border-b border-black/[0.08] pb-3.5 mb-4">
           <span className="text-xs font-mono text-[#245BDB]">
             PROJECT {project.index}
           </span>

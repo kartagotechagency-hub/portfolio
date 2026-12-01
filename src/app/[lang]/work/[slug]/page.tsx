@@ -224,7 +224,7 @@ export default function CaseStudyPage({
               {project.features[locale].map((feature, i) => (
                 <li
                   key={feature}
-                  className="py-4 flex items-center justify-between text-sm sm:text-base text-[#111318]"
+                  className="py-4 flex items-start sm:items-center justify-between gap-4 text-sm sm:text-base text-[#111318]"
                 >
                   <span>{feature}</span>
                   <span className="text-xs font-mono text-[#245BDB]">

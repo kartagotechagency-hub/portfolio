@@ -248,14 +248,6 @@ export interface Dictionary {
     };
   };
   chapters: {
-    servicesHeroChapter: string;
-    workHeroChapter: string;
-    aboutHeroChapter: string;
-    contactHeroChapter: string;
-    toServices: {
-      label: string;
-      cta: string;
-    };
     toWork: {
       label: string;
       title: string;
@@ -882,28 +874,20 @@ const en: Dictionary = {
     },
   },
   chapters: {
-    servicesHeroChapter: "Chapter 02 / 05 — From Story to Solutions",
-    workHeroChapter: "Chapter 03 / 05 — Real-World Proof",
-    aboutHeroChapter: "Chapter 04 / 05 — The Engineering Mindset",
-    contactHeroChapter: "Chapter 05 / 05 — The Next Chapter",
-    toServices: {
-      label: "Chapter 02 — Solutions",
-      cta: "Step inside our solutions",
-    },
     toWork: {
-      label: "Chapter 03 / 05 — Proof",
+      label: "Selected Work",
       title: "See our systems in action.",
       description: "Explore the platforms, AI tools, and automation pipelines we built.",
       cta: "Explore projects",
     },
     toAbout: {
-      label: "Chapter 04 / 05 — Behind the Systems",
+      label: "The Agency",
       title: "Meet our engineering mindset.",
       description: "How we design, build, and scale reliable software.",
       cta: "Meet the agency",
     },
     toContact: {
-      label: "Chapter 05 / 05 — Next Step",
+      label: "Start a Project",
       title: "Bring your next challenge.",
       description: "Tell us what you want to build, automate, or modernize.",
       cta: "Start a project",
@@ -1517,28 +1501,20 @@ const fr: Dictionary = {
     },
   },
   chapters: {
-    servicesHeroChapter: "Chapitre 02 / 05 — De l'Histoire aux Solutions",
-    workHeroChapter: "Chapitre 03 / 05 — Preuves Concrètes",
-    aboutHeroChapter: "Chapitre 04 / 05 — L'Esprit d'Ingénierie",
-    contactHeroChapter: "Chapitre 05 / 05 — Le Prochain Chapitre",
-    toServices: {
-      label: "Chapitre 02 — Solutions",
-      cta: "Découvrir nos solutions",
-    },
     toWork: {
-      label: "Chapitre 03 / 05 — Preuves",
+      label: "Réalisations",
       title: "Nos systèmes en action.",
       description: "Explorez les plateformes, outils IA et automatisations déployés.",
       cta: "Voir les projets",
     },
     toAbout: {
-      label: "Chapitre 04 / 05 — L'Agence",
+      label: "L'Agence",
       title: "Notre approche d'ingénierie.",
       description: "Comment nous concevons et faisons évoluer des logiciels fiables.",
       cta: "Découvrir l'agence",
     },
     toContact: {
-      label: "Chapitre 05 / 05 — Suite",
+      label: "Contact",
       title: "Apportez votre prochain défi.",
       description: "Dites-nous ce que vous souhaitez concevoir ou automatiser.",
       cta: "Démarrer un projet",

@@ -173,7 +173,7 @@ function RestaurantMockup({ interactive }: { interactive: boolean }) {
               </div>
               <QrCode className="w-3 h-3 text-[#777]" strokeWidth={1.5} />
             </div>
-            <div className="flex-1 p-2.5 grid grid-cols-3 gap-2">
+            <div className="flex-1 p-2.5 grid grid-cols-1 sm:grid-cols-3 gap-2">
               {(["#104","#105","#106"] as const).map((id) => {
                 const status = ticketStatuses[id];
                 return (
@@ -236,7 +236,7 @@ function RestaurantMockup({ interactive }: { interactive: boolean }) {
                   </div>
                 ))}
               </div>
-              <div className="grid grid-cols-2 gap-2 text-[9px]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[9px]">
                 <div className="p-2 bg-white border border-[#111318]/10">
                   <p className="font-mono text-[#777] mb-0.5">TODAY</p>
                   <p className="font-semibold text-sm">37 covers</p>
@@ -337,7 +337,7 @@ function ChatbotProMockup({ interactive }: { interactive: boolean }) {
         {/* JS embed snippet */}
         <div className="flex-1 px-3 py-3 overflow-hidden">
           <p className="text-[8px] font-mono text-white/35 uppercase mb-1.5">Embed Snippet</p>
-          <div className="p-2 border border-white/10 bg-[#111318] font-mono text-[9px] text-white/80 leading-relaxed">
+          <div className="p-2 border border-white/10 bg-[#111318] font-mono text-[9px] text-white/80 leading-relaxed break-all">
             {`<script src="cdn.chatbotpro.io/w.js"`}
             <br />
             {`  data-tenant="${preset.tenant}" async />`}
@@ -501,7 +501,7 @@ function LexAssistMockup({ interactive }: { interactive: boolean }) {
           <div className="bg-white border border-[#111318]/10 p-2.5 flex flex-col gap-2">
             <p className="text-[10px] text-[#111318] leading-relaxed">{doc.answer}</p>
             <p className="text-[9px] font-mono text-[#8291EA]">{doc.cite}</p>
-            <div className="flex items-center justify-between pt-1.5 border-t border-[#111318]/8">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[#111318]/8">
               <div className="flex items-center gap-1.5">
                 <span className="text-[9px] font-mono text-[#777]">CONFIDENCE</span>
                 <div className="w-20 h-1.5 bg-[#111318]/10 rounded-full overflow-hidden">
@@ -893,7 +893,7 @@ function RpaWorkflowMockup({ interactive }: { interactive: boolean }) {
         </div>
 
         <div className="flex-1 p-2.5 flex flex-col gap-2.5 overflow-hidden">
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div className="p-2 bg-white border border-[#111318]/10 flex justify-between items-center">
               <span className="text-[9px]">Invoice Extraction</span>
               <span className={`text-[9px] font-mono ${activeStep >= 1 ? "text-[#8291EA]" : "text-[#777]"}`}>
