@@ -25,6 +25,11 @@ export default function LocaleLayout({
 
   return (
     <div lang={locale} className="flex flex-col min-h-screen">
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `document.documentElement.lang=${JSON.stringify(locale)};`,
+        }}
+      />
       <Navbar locale={locale} dict={dict} />
       <main className="flex-1">{children}</main>
       <Footer locale={locale} dict={dict} />

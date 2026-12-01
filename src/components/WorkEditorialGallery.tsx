@@ -47,13 +47,13 @@ export function WorkEditorialGallery({
   }, [activeFilter, projects]);
 
   return (
-    <section className="relative overflow-hidden bg-[#F5F5F7] text-[#111318] py-16 sm:py-24 border-b border-black/[0.08]">
+    <section className="relative overflow-hidden apple-glass-canvas text-[#111318] py-16 sm:py-24 border-b border-black/[0.08]">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-24 left-1/3 w-[760px] h-[460px] rounded-full opacity-50 blur-3xl"
+        className="pointer-events-none absolute top-24 left-1/3 w-[820px] h-[480px] rounded-full opacity-75 blur-3xl"
         style={{
           background:
-            "radial-gradient(circle, rgba(130,145,234,0.22) 0%, rgba(245,245,247,0) 70%)",
+            "radial-gradient(circle, rgba(130,145,234,0.32) 0%, rgba(238,241,248,0) 70%)",
         }}
       />
       <div className="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">

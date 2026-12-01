@@ -28,25 +28,25 @@ export default function ContactPageClient({ dict }: { dict: Dictionary }) {
         </p>
       </ScrollHero>
 
-      {/* Contact info + form over subtle studio ambient light for frosted glass refraction */}
+      {/* Contact info + form over studio ambient light for Liquid Glass refraction */}
       <section
         id="contact-form-section"
-        className="relative overflow-hidden py-16 sm:py-24 bg-[#F5F5F7]"
+        className="relative overflow-hidden py-16 sm:py-24 apple-glass-canvas"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/4 w-[620px] h-[420px] rounded-full opacity-55 blur-3xl"
+          className="pointer-events-none absolute -top-24 left-1/4 w-[700px] h-[460px] rounded-full opacity-75 blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, rgba(130,145,234,0.28) 0%, rgba(245,245,247,0) 70%)",
+              "radial-gradient(circle, rgba(130,145,234,0.34) 0%, rgba(238,241,248,0) 70%)",
           }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 right-1/5 w-[560px] h-[380px] rounded-full opacity-45 blur-3xl"
+          className="pointer-events-none absolute bottom-0 right-1/5 w-[600px] h-[420px] rounded-full opacity-60 blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, rgba(36,91,219,0.16) 0%, rgba(245,245,247,0) 70%)",
+              "radial-gradient(circle, rgba(36,91,219,0.20) 0%, rgba(238,241,248,0) 70%)",
           }}
         />
 

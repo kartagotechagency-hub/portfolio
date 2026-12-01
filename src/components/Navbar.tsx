@@ -76,7 +76,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
   const frPath = getLocalizedPath(pathname, "fr") + suffix;
 
   return (
-    <header className="sticky top-0 z-[200] w-full bg-[#F7F6F2]/75 backdrop-blur-2xl backdrop-saturate-150 border-b border-black/[0.08]">
+    <header className="sticky top-0 z-[200] w-full bg-white/45 backdrop-blur-3xl backdrop-saturate-200 border-b border-white/60 shadow-[0_8px_32px_-12px_rgba(20,43,82,0.12),inset_0_1px_0_rgba(255,255,255,0.85)]">
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
         {/* Left: Logo */}
         <Link
@@ -87,10 +87,10 @@ export function Navbar({ locale, dict }: NavbarProps) {
           <BrandLogo variant="dark" size="sm" />
         </Link>
 
-        {/* Center: Desktop Navigation */}
+        {/* Center: Floating Liquid Glass Navigation Capsule */}
         <nav
           aria-label="Primary"
-          className="hidden md:flex items-center gap-1 lg:gap-2"
+          className="hidden md:flex items-center gap-0.5 lg:gap-1 rounded-full apple-glass-pill px-1.5 py-1"
         >
           {navItems.map((item) => {
             const active = isActive(item.match);
@@ -108,7 +108,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
                   <motion.span
                     layoutId="nav-active-pill"
                     transition={{ type: "spring", stiffness: 400, damping: 34 }}
-                    className="absolute inset-0 rounded-full bg-black/[0.06]"
+                    className="absolute inset-0 rounded-full bg-white/95 shadow-[0_2px_10px_rgba(20,43,82,0.12),inset_0_1px_0_rgba(255,255,255,1)]"
                   />
                 )}
                 <span className="relative z-10">{item.label}</span>
@@ -117,17 +117,17 @@ export function Navbar({ locale, dict }: NavbarProps) {
           })}
         </nav>
 
-        {/* Right: Pill CTA, Segmented Language Switcher & Mobile Toggle */}
+        {/* Right: Pill CTA, Segmented Glass Language Switcher & Mobile Toggle */}
         <div className="flex items-center gap-3">
           <Link
             href={getLocalizedPath("/contact", locale)}
-            className="hidden md:inline-flex items-center px-4 py-2 rounded-full bg-[#111318] text-white text-[12px] font-medium tracking-tight hover:bg-[#245BDB] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB]"
+            className="hidden md:inline-flex items-center px-4 py-2 rounded-full bg-[#111318]/90 text-white text-[12px] font-medium tracking-tight hover:bg-[#245BDB] transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB]"
           >
             {dict.nav.startProject}
           </Link>
 
           <div
-            className="flex items-center rounded-full p-0.5 bg-black/[0.05] border border-black/[0.08] text-[11px] font-mono"
+            className="flex items-center rounded-full p-0.5 apple-glass-pill text-[11px] font-mono"
             role="group"
             aria-label="Language switcher"
           >

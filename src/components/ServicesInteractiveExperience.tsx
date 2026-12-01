@@ -66,13 +66,13 @@ export function ServicesInteractiveExperience({
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#F5F5F7] text-[#111318] border-b border-black/[0.08] py-16 sm:py-24">
+    <section className="relative overflow-hidden apple-glass-canvas text-[#111318] border-b border-black/[0.08] py-16 sm:py-24">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-12 right-1/4 w-[680px] h-[420px] rounded-full opacity-50 blur-3xl"
+        className="pointer-events-none absolute top-12 right-1/4 w-[760px] h-[460px] rounded-full opacity-70 blur-3xl"
         style={{
           background:
-            "radial-gradient(circle, rgba(130,145,234,0.22) 0%, rgba(245,245,247,0) 70%)",
+            "radial-gradient(circle, rgba(130,145,234,0.32) 0%, rgba(238,241,248,0) 70%)",
         }}
       />
       <div className="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">

@@ -112,18 +112,26 @@ export function CleanHome({ locale, dict }: Props) {
 
   return (
     <>
-      {/* 1. APPLE KEYNOTE HERO */}
-      <section className="relative overflow-hidden bg-[#F7F6F2]">
+      {/* 1. APPLE KEYNOTE LIQUID GLASS HERO */}
+      <section className="relative overflow-hidden apple-glass-canvas">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[920px] h-[420px] rounded-full opacity-45 blur-3xl"
+          className="pointer-events-none absolute -top-28 left-1/4 w-[760px] h-[440px] rounded-full opacity-75 blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, rgba(130,145,234,0.22) 0%, rgba(247,246,242,0) 70%)",
+              "radial-gradient(circle, rgba(130,145,234,0.34) 0%, rgba(238,241,248,0) 70%)",
           }}
         />
-        <div className="relative max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-12 pt-20 sm:pt-28 lg:pt-36 pb-20 sm:pb-28 text-center">
-          <p className="rise inline-flex items-center rounded-full apple-glass px-4 py-1.5 text-[11px] font-mono uppercase tracking-[0.18em] text-[#4A5870]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-24 right-1/5 w-[560px] h-[380px] rounded-full opacity-60 blur-3xl"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(36,91,219,0.18) 0%, rgba(238,241,248,0) 70%)",
+          }}
+        />
+        <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-12 pt-20 sm:pt-28 lg:pt-36 pb-20 sm:pb-28 text-center">
+          <p className="rise inline-flex items-center rounded-full apple-glass-pill px-4 py-1.5 text-[11px] font-mono uppercase tracking-[0.18em] text-[#4A5870]">
             {c.eyebrow}
           </p>
           <h1 className="rise rise-2 mt-7 font-display font-medium text-[#111318] tracking-tightest leading-[1.02] text-[clamp(2.6rem,7.5vw,5.75rem)] max-w-5xl mx-auto">
@@ -133,25 +141,25 @@ export function CleanHome({ locale, dict }: Props) {
               {c.h1b}
             </span>
           </h1>
-          <p className="rise rise-3 mt-7 max-w-2xl mx-auto text-base sm:text-xl leading-relaxed text-[#6E6E73]">
+          <p className="rise rise-3 mt-7 max-w-2xl mx-auto text-base sm:text-xl leading-relaxed text-[#4A5870]">
             {c.sub}
           </p>
           <div className="rise rise-4 mt-10 flex flex-wrap items-center justify-center gap-3.5">
             <Link
               href={contactHref}
-              className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-[#111318] text-white text-sm font-medium tracking-tight hover:bg-[#245BDB] transition-colors shadow-[0_12px_30px_-10px_rgba(17,19,24,0.35)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB] focus-visible:ring-offset-2"
+              className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-[#111318] text-white text-sm font-medium tracking-tight hover:bg-[#245BDB] transition-colors shadow-[0_14px_34px_-10px_rgba(17,19,24,0.38)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB] focus-visible:ring-offset-2"
             >
               <span>{c.cta}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <a
               href="#work"
-              className="inline-flex items-center px-7 py-4 rounded-full apple-glass text-[#111318] text-sm font-medium tracking-tight hover:bg-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB]"
+              className="inline-flex items-center px-7 py-4 rounded-full apple-glass-pill text-[#111318] text-sm font-medium tracking-tight hover:bg-white/90 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB]"
             >
               {c.ctaSecondary}
             </a>
           </div>
-          <div className="rise rise-4 mt-16 pt-6 border-t border-black/[0.08] flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-xs font-mono uppercase tracking-[0.14em] text-[#6E6E73]">
+          <div className="rise rise-4 mt-14 rounded-2xl apple-glass px-6 py-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-xs font-mono uppercase tracking-[0.14em] text-[#4A5870]">
             <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
               {c.facts.map((f) => (
                 <li key={f}>{f}</li>
@@ -166,13 +174,21 @@ export function CleanHome({ locale, dict }: Props) {
       <section className="relative overflow-hidden bg-[#0B1018] text-[#F5F5F2]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-1/4 w-[680px] h-[340px] rounded-full opacity-20 blur-3xl"
+          className="pointer-events-none absolute -top-24 left-1/4 w-[680px] h-[380px] rounded-full opacity-35 blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, rgba(130,145,234,0.45) 0%, rgba(11,16,24,0) 70%)",
+              "radial-gradient(circle, rgba(130,145,234,0.48) 0%, rgba(11,16,24,0) 70%)",
           }}
         />
-        <div className="relative max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-12 py-24 sm:py-32">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 right-1/4 w-[620px] h-[340px] rounded-full opacity-30 blur-3xl"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(36,91,219,0.42) 0%, rgba(11,16,24,0) 70%)",
+          }}
+        />
+        <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-12 py-24 sm:py-32">
           <div className="rounded-[28px] apple-glass-dark p-8 sm:p-12 lg:p-14 grid lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-4">
               <span className="inline-flex items-center rounded-full border border-[#8291EA]/30 bg-[#8291EA]/10 px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.18em] text-[#8291EA]">
@@ -192,13 +208,21 @@ export function CleanHome({ locale, dict }: Props) {
       </section>
 
       {/* 3. SERVICES BENTO GRID */}
-      <section id="agency-overview" className="relative overflow-hidden bg-[#F5F5F7] scroll-mt-20">
+      <section id="agency-overview" className="relative overflow-hidden apple-glass-canvas scroll-mt-20">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-16 left-1/3 w-[720px] h-[440px] rounded-full opacity-55 blur-3xl"
+          className="pointer-events-none absolute top-16 left-1/4 w-[760px] h-[460px] rounded-full opacity-75 blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, rgba(130,145,234,0.22) 0%, rgba(245,245,247,0) 70%)",
+              "radial-gradient(circle, rgba(130,145,234,0.30) 0%, rgba(238,241,248,0) 70%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-10 right-1/5 w-[640px] h-[400px] rounded-full opacity-55 blur-3xl"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(36,91,219,0.16) 0%, rgba(238,241,248,0) 70%)",
           }}
         />
         <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-12 py-24 sm:py-32">
@@ -308,7 +332,7 @@ export function CleanHome({ locale, dict }: Props) {
               <li key={p.slug}>
                 <Link
                   href={getLocalizedPath(`/work/${p.slug}`, locale)}
-                  className="group flex h-full flex-col justify-between rounded-[26px] bg-[#F5F5F7] border border-black/[0.06] p-7 sm:p-9 hover:bg-white hover:border-black/[0.14] hover:shadow-[0_18px_45px_-18px_rgba(11,16,24,0.14)] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB]"
+                  className="group flex h-full flex-col justify-between rounded-[26px] apple-glass p-7 sm:p-9 hover:bg-white/90 hover:shadow-[0_22px_52px_-18px_rgba(20,43,82,0.18)] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB]"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
@@ -339,7 +363,7 @@ export function CleanHome({ locale, dict }: Props) {
       </section>
 
       {/* 5. APPROACH BENTO TILES */}
-      <section className="bg-[#F5F5F7]">
+      <section className="relative overflow-hidden apple-glass-canvas">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-12 py-24 sm:py-32">
           <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#245BDB]">{c.stepsLabel}</p>
           <h2 className="mt-4 font-display font-medium text-[#111318] text-[clamp(1.9rem,4vw,3.1rem)] leading-[1.08] tracking-editorial max-w-2xl">
@@ -363,9 +387,9 @@ export function CleanHome({ locale, dict }: Props) {
       </section>
 
       {/* 6. ABOUT BENTO SPLIT */}
-      <section className="bg-white">
+      <section className="relative overflow-hidden apple-glass-canvas">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-12 py-24 sm:py-32">
-          <div className="rounded-[28px] bg-[#F5F5F7] border border-black/[0.06] p-8 sm:p-12 lg:p-14 grid lg:grid-cols-12 gap-10 items-start">
+          <div className="rounded-[28px] apple-glass p-8 sm:p-12 lg:p-14 grid lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5">
               <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#245BDB]">
                 {dict.home.about.label.replace(/^\d+\s—\s/, "")}

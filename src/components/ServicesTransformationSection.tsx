@@ -80,7 +80,7 @@ export function ServicesTransformationSection({
                 ? undefined
                 : { x: leftX, opacity: beforeOpacity }
             }
-            className="lg:col-span-5 rounded-[26px] bg-[#121722] border border-white/10 p-6 sm:p-8 flex flex-col justify-between"
+            className="lg:col-span-5 rounded-[26px] apple-glass-dark p-6 sm:p-8 flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
@@ -156,7 +156,7 @@ export function ServicesTransformationSection({
           {/* Right: Connected Digital Workflow */}
           <motion.div
             style={shouldReduceMotion ? undefined : { x: rightX }}
-            className="lg:col-span-5 rounded-[26px] bg-[#141B29] border border-[#8291EA]/40 p-6 sm:p-8 flex flex-col justify-between shadow-[0_24px_60px_-24px_rgba(130,145,234,0.22)]"
+            className="lg:col-span-5 rounded-[26px] apple-glass-dark !border-[#8291EA]/40 p-6 sm:p-8 flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-6">

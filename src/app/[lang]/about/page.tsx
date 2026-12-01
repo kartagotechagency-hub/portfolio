@@ -115,13 +115,13 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
       </section>
 
       {/* Engineering Mindset & Philosophy */}
-      <section className="relative overflow-hidden py-16 sm:py-24 bg-[#F5F5F7] border-b border-black/[0.08]">
+      <section className="relative overflow-hidden py-16 sm:py-24 apple-glass-canvas border-b border-black/[0.08]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-16 left-1/3 w-[680px] h-[380px] rounded-full opacity-45 blur-3xl"
+          className="pointer-events-none absolute top-16 left-1/3 w-[740px] h-[420px] rounded-full opacity-70 blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, rgba(130,145,234,0.22) 0%, rgba(245,245,247,0) 70%)",
+              "radial-gradient(circle, rgba(130,145,234,0.32) 0%, rgba(238,241,248,0) 70%)",
           }}
         />
         <div className="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">

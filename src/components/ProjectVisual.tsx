@@ -54,30 +54,30 @@ export function ProjectVisual({
 }: ProjectVisualProps) {
   return (
     <div
-      className={`relative w-full aspect-[16/10] rounded-[22px] bg-[#111318] border border-black/15 ring-1 ring-white/10 shadow-[0_24px_60px_-20px_rgba(11,16,24,0.38)] overflow-hidden group ${
+      className={`relative w-full sm:aspect-[16/10] rounded-[24px] bg-[#111318]/95 backdrop-blur-2xl border border-white/20 ring-1 ring-black/15 shadow-[0_28px_70px_-22px_rgba(11,16,24,0.45),inset_0_1px_0_rgba(255,255,255,0.22)] overflow-hidden group ${
         interactive ? "select-text" : "select-none"
       } ${className}`}
     >
-      {/* Apple macOS-style window bar */}
-      <div className="relative z-10 flex items-center justify-between px-4 sm:px-5 py-3 border-b border-white/10 bg-[#161922]/95 backdrop-blur-md">
+      {/* Apple macOS-style translucent window bar */}
+      <div className="relative z-10 flex items-center justify-between px-4 sm:px-5 py-3 border-b border-white/12 bg-white/[0.04] backdrop-blur-xl">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="w-2.5 h-2.5 rounded-full bg-white/20 group-hover:bg-[#FF5F57] transition-colors" />
-            <span className="w-2.5 h-2.5 rounded-full bg-white/20 group-hover:bg-[#FEBC2E] transition-colors" />
-            <span className="w-2.5 h-2.5 rounded-full bg-white/20 group-hover:bg-[#28C840] transition-colors" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white/25 group-hover:bg-[#FF5F57] transition-colors" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white/25 group-hover:bg-[#FEBC2E] transition-colors" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white/25 group-hover:bg-[#28C840] transition-colors" />
           </div>
-          <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.14em] text-white/75">
+          <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.14em] text-white/80">
             {mockupLabel}
           </span>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] border border-white/10 px-2.5 py-0.5 text-[10px] font-mono text-[#8291EA]/95 hidden sm:inline-flex">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] border border-white/15 px-2.5 py-0.5 text-[10px] font-mono text-[#8291EA] hidden sm:inline-flex">
           <span className="w-1.5 h-1.5 rounded-full bg-[#8291EA]" />
           {interactive && interactiveHint ? interactiveHint : "KARTAGOTECH // SYSTEM"}
         </span>
       </div>
 
       {/* Visual Body */}
-      <div className="relative z-10 h-[calc(100%-41px)] p-3 sm:p-5 flex items-stretch justify-center">
+      <div className="relative z-10 sm:h-[calc(100%-44px)] p-3 sm:p-5 flex items-stretch justify-center">
         {type === "restaurant" && <RestaurantMockup interactive={interactive} />}
         {type === "chatbotpro" && <ChatbotProMockup interactive={interactive} />}
         {type === "lexassist" && <LexAssistMockup interactive={interactive} />}
@@ -113,9 +113,9 @@ function RestaurantMockup({ interactive }: { interactive: boolean }) {
   }
 
   return (
-    <div className="w-full h-full grid grid-cols-12 gap-2 sm:gap-3">
+    <div className="w-full h-full grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3">
       {/* Left: sidebar + tab switcher */}
-      <div className="col-span-4 bg-[#1A1D24] border border-white/12 flex flex-col text-white overflow-hidden">
+      <div className="sm:col-span-4 rounded-xl bg-[#1A1D24] border border-white/12 flex flex-col text-white overflow-hidden">
         {/* POS Header */}
         <div className="flex items-center gap-2 px-3 py-2.5 border-b border-white/10 bg-[#111318]">
           <UtensilsCrossed className="w-3 h-3 text-[#8291EA]" strokeWidth={1.75} />
@@ -163,7 +163,7 @@ function RestaurantMockup({ interactive }: { interactive: boolean }) {
       </div>
 
       {/* Right: KDS or Sales Dashboard */}
-      <div className="col-span-8 bg-[#F5F5F2] text-[#111318] flex flex-col overflow-hidden">
+      <div className="sm:col-span-8 rounded-xl bg-[#F5F5F2] text-[#111318] flex flex-col overflow-hidden">
         {tab === "kds" ? (
           <>
             <div className="flex items-center justify-between px-3 py-2.5 border-b border-[#111318]/10 bg-white">
@@ -289,9 +289,9 @@ function ChatbotProMockup({ interactive }: { interactive: boolean }) {
   ];
 
   return (
-    <div className="w-full h-full grid grid-cols-12 gap-2 sm:gap-3">
+    <div className="w-full h-full grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3">
       {/* Left: SaaS Chrome sidebar */}
-      <div className="col-span-5 bg-[#1A1D24] border border-white/12 flex flex-col text-white overflow-hidden">
+      <div className="sm:col-span-5 rounded-xl bg-[#1A1D24] border border-white/12 flex flex-col text-white overflow-hidden">
         {/* Tenant switcher */}
         <div className="flex items-center gap-2 px-3 py-2.5 border-b border-white/10 bg-[#111318]">
           <Code2 className="w-3 h-3 text-[#8291EA]" strokeWidth={1.75} />
@@ -350,7 +350,7 @@ function ChatbotProMockup({ interactive }: { interactive: boolean }) {
       </div>
 
       {/* Right: chat widget preview */}
-      <div className="col-span-7 bg-[#F5F5F2] text-[#111318] flex flex-col overflow-hidden border border-[#111318]/8 shadow-sm">
+      <div className="sm:col-span-7 rounded-xl bg-[#F5F5F2] text-[#111318] flex flex-col overflow-hidden border border-[#111318]/8 shadow-sm">
         <div className="flex items-center justify-between px-3 py-2.5 border-b border-[#111318]/10 bg-white">
           <div className="flex items-center gap-2">
             <Bot className="w-3.5 h-3.5" style={{ color: preset.accent }} strokeWidth={1.75} />
@@ -418,9 +418,9 @@ function LexAssistMockup({ interactive }: { interactive: boolean }) {
   }
 
   return (
-    <div className="w-full h-full grid grid-cols-12 gap-2 sm:gap-3">
+    <div className="w-full h-full grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3">
       {/* Left: file tree sidebar */}
-      <div className="col-span-4 bg-[#1A1D24] border border-white/12 flex flex-col text-white overflow-hidden">
+      <div className="sm:col-span-4 rounded-xl bg-[#1A1D24] border border-white/12 flex flex-col text-white overflow-hidden">
         {/* Search bar */}
         <div className="flex items-center gap-2 px-3 py-2 border-b border-white/10 bg-[#111318]">
           <Search className="w-3 h-3 text-white/40" strokeWidth={1.5} />
@@ -473,7 +473,7 @@ function LexAssistMockup({ interactive }: { interactive: boolean }) {
       </div>
 
       {/* Right: answer panel */}
-      <div className="col-span-8 bg-[#F5F5F2] text-[#111318] flex flex-col overflow-hidden">
+      <div className="sm:col-span-8 rounded-xl bg-[#F5F5F2] text-[#111318] flex flex-col overflow-hidden">
         <div className="flex items-center justify-between px-3 py-2.5 border-b border-[#111318]/10 bg-white">
           <div className="flex items-center gap-2">
             <FileSearch className="w-3.5 h-3.5 text-[#8291EA]" strokeWidth={1.75} />
@@ -558,9 +558,9 @@ function ElearningMockup({ interactive }: { interactive: boolean }) {
   const current = ELEARNING_STEPS[stepIdx];
 
   return (
-    <div className="w-full h-full grid grid-cols-12 gap-2 sm:gap-3">
+    <div className="w-full h-full grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3">
       {/* Left: Course portal */}
-      <div className="col-span-5 bg-[#F5F5F2] text-[#111318] flex flex-col overflow-hidden">
+      <div className="sm:col-span-5 rounded-xl bg-[#F5F5F2] text-[#111318] flex flex-col overflow-hidden">
         <div className="flex items-center gap-2 px-3 py-2.5 border-b border-[#111318]/10 bg-white">
           <Globe className="w-3.5 h-3.5 text-[#8291EA]" strokeWidth={1.75} />
           <span className="text-[10px] font-semibold">Learner Portal</span>
@@ -608,7 +608,7 @@ function ElearningMockup({ interactive }: { interactive: boolean }) {
       </div>
 
       {/* Right: ManyChat automation */}
-      <div className="col-span-7 bg-[#1A1D24] border border-white/12 flex flex-col text-white overflow-hidden">
+      <div className="sm:col-span-7 rounded-xl bg-[#1A1D24] border border-white/12 flex flex-col text-white overflow-hidden">
         <div className="flex items-center justify-between px-3 py-2.5 border-b border-white/10 bg-[#111318]">
           <div className="flex items-center gap-2">
             <BookOpen className="w-3.5 h-3.5 text-[#8291EA]" strokeWidth={1.75} />
@@ -694,9 +694,9 @@ function VoiceAgentMockup({ interactive }: { interactive: boolean }) {
   };
 
   return (
-    <div className="w-full h-full grid grid-cols-12 gap-2 sm:gap-3">
+    <div className="w-full h-full grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3">
       {/* Left: SIP telephony stack */}
-      <div className="col-span-4 bg-[#1A1D24] border border-white/12 flex flex-col text-white overflow-hidden">
+      <div className="sm:col-span-4 rounded-xl bg-[#1A1D24] border border-white/12 flex flex-col text-white overflow-hidden">
         <div className="flex items-center gap-2 px-3 py-2.5 border-b border-white/10 bg-[#111318]">
           <PhoneCall className="w-3.5 h-3.5 text-[#8291EA]" strokeWidth={1.75} />
           <span className="text-[10px] font-semibold">SIP Telephony</span>
@@ -736,7 +736,7 @@ function VoiceAgentMockup({ interactive }: { interactive: boolean }) {
       </div>
 
       {/* Right: live call view */}
-      <div className="col-span-8 bg-[#F5F5F2] text-[#111318] flex flex-col overflow-hidden">
+      <div className="sm:col-span-8 rounded-xl bg-[#F5F5F2] text-[#111318] flex flex-col overflow-hidden">
         <div className="flex items-center justify-between px-3 py-2.5 border-b border-[#111318]/10 bg-white">
           <div className="flex items-center gap-2">
             <AudioLines className="w-3.5 h-3.5 text-[#8291EA]" strokeWidth={1.75} />
@@ -810,9 +810,9 @@ function RpaWorkflowMockup({ interactive }: { interactive: boolean }) {
   const [activeStep, setActiveStep] = useState(2);
 
   return (
-    <div className="w-full h-full grid grid-cols-12 gap-2 sm:gap-3">
+    <div className="w-full h-full grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3">
       {/* Left: pipeline */}
-      <div className="col-span-5 bg-[#1A1D24] border border-white/12 flex flex-col text-white overflow-hidden">
+      <div className="sm:col-span-5 rounded-xl bg-[#1A1D24] border border-white/12 flex flex-col text-white overflow-hidden">
         <div className="flex items-center justify-between px-3 py-2.5 border-b border-white/10 bg-[#111318]">
           <div className="flex items-center gap-2">
             <Workflow className="w-3.5 h-3.5 text-[#8291EA]" strokeWidth={1.75} />
