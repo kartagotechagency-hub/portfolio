@@ -29,3 +29,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local video clips, social exports, and archive artifacts
+/clips/
+/exports/
+*.zip
+assets-inventory.txt
