@@ -135,8 +135,6 @@ export function ScrollHero({
   const bgImage =
     variant === "screen"
       ? "/assets/images/scene-3-transformation.jpg"
-      : variant === "pullback"
-      ? "/assets/images/about-office.jpg"
       : variant === "finale"
       ? "/assets/images/finale-bg.jpg"
       : null;

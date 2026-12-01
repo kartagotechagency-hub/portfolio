@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
@@ -8,7 +7,6 @@ import { getDictionary } from "@/lib/dictionaries";
 import {
   FadeIn,
   ScrollHero,
-  ScrollParallax,
   ScrollProgressBar,
 } from "@/components/MotionPrimitives";
 import { ChapterHandoff } from "@/components/ChapterHandoff";
@@ -52,12 +50,12 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
     <>
       <ScrollProgressBar />
 
-      {/* Hero Header — Pull-back to Studio */}
+      {/* Hero Header */}
       <ScrollHero variant="pullback" chapter={dict.chapters.aboutHeroChapter}>
         <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-4">
           {dict.aboutPage.eyebrow}
         </p>
-        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tightest leading-[1.06] text-white max-w-4xl mb-8">
+        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tightest leading-[1.06] text-white max-w-4xl mb-6">
           {dict.aboutPage.title}
         </h1>
         <p className="text-lg sm:text-xl text-white/70 leading-relaxed max-w-2xl">
@@ -78,7 +76,7 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
                 <span className="inline-flex items-center rounded-full bg-[#8291EA]/12 px-2.5 py-0.5 text-xs font-mono text-[#8291EA] mb-4">
                   {pillar.index}
                 </span>
-                <h2 className="font-display text-xl sm:text-2xl font-medium tracking-tight text-white mb-2.5">
+                <h2 className="font-display text-xl sm:text-2xl font-medium tracking-tight text-white mb-2">
                   {pillar.keyword}
                 </h2>
                 <p className="text-sm text-white/65 leading-relaxed">
@@ -91,9 +89,9 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
       </section>
 
       {/* Who We Are */}
-      <section className="py-20 sm:py-28 bg-white border-b border-black/[0.08]">
+      <section className="py-16 sm:py-24 bg-white border-b border-black/[0.08]">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <FadeIn className="lg:col-span-5">
               <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#245BDB] mb-3">
                 {dict.aboutPage.whoWeAre.label}
@@ -102,7 +100,7 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
                 {dict.aboutPage.whoWeAre.title}
               </h2>
             </FadeIn>
-            <FadeIn delay={0.08} className="lg:col-span-7 space-y-6">
+            <FadeIn delay={0.08} className="lg:col-span-7 space-y-5">
               {dict.aboutPage.whoWeAre.body.map((paragraph) => (
                 <p
                   key={paragraph}
@@ -113,32 +111,28 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
               ))}
             </FadeIn>
           </div>
-
-          <ScrollParallax offset={24}>
-            <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-[28px] overflow-hidden border border-black/[0.08] bg-[#111318] shadow-[0_24px_60px_-24px_rgba(11,16,24,0.3)]">
-              <Image
-                src="/assets/images/about-office.jpg"
-                alt="KartagoTech Agency architectural studio environment"
-                fill
-                sizes="(max-width: 1360px) 100vw, 1360px"
-                className="object-cover object-center"
-              />
-            </div>
-          </ScrollParallax>
         </div>
       </section>
 
       {/* Engineering Mindset & Philosophy */}
-      <section className="py-20 sm:py-28 bg-[#F5F5F7] border-b border-black/[0.08]">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-          <FadeIn className="max-w-3xl mb-14">
+      <section className="relative overflow-hidden py-16 sm:py-24 bg-[#F5F5F7] border-b border-black/[0.08]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-16 left-1/3 w-[680px] h-[380px] rounded-full opacity-45 blur-3xl"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(130,145,234,0.22) 0%, rgba(245,245,247,0) 70%)",
+          }}
+        />
+        <div className="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
+          <FadeIn className="max-w-3xl mb-12">
             <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#245BDB] mb-3">
               {dict.aboutPage.mindset.label}
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-medium tracking-editorial text-[#111318] mb-4">
+            <h2 className="font-display text-3xl sm:text-4xl font-medium tracking-editorial text-[#111318] mb-3">
               {dict.aboutPage.mindset.title}
             </h2>
-            <p className="text-lg text-[#6E6E73] leading-relaxed">
+            <p className="text-base sm:text-lg text-[#6E6E73] leading-relaxed">
               {dict.aboutPage.mindset.body}
             </p>
           </FadeIn>
@@ -148,15 +142,15 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
               <FadeIn
                 key={principle.index}
                 delay={idx * 0.05}
-                className="rounded-[26px] border border-black/[0.07] p-8 sm:p-10 bg-white shadow-[0_10px_30px_-16px_rgba(11,16,24,0.08)]"
+                className="rounded-[26px] apple-glass p-7 sm:p-8"
               >
-                <span className="inline-flex items-center rounded-full bg-[#245BDB]/10 text-[#245BDB] px-3 py-0.5 text-xs font-mono mb-5">
+                <span className="inline-flex items-center rounded-full bg-[#245BDB]/10 text-[#245BDB] px-3 py-0.5 text-xs font-mono mb-4">
                   {principle.index}
                 </span>
-                <h3 className="font-display text-xl sm:text-2xl font-medium text-[#111318] mb-3">
+                <h3 className="font-display text-xl sm:text-2xl font-medium text-[#111318] mb-2">
                   {principle.title}
                 </h3>
-                <p className="text-base text-[#6E6E73] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#6E6E73] leading-relaxed">
                   {principle.description}
                 </p>
               </FadeIn>
@@ -166,8 +160,8 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
       </section>
 
       {/* How We Work */}
-      <section className="py-20 sm:py-28 bg-[#0B1018] text-white">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <section className="py-16 sm:py-24 bg-[#0B1018] text-white">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <FadeIn className="lg:col-span-5">
             <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-3">
               {dict.aboutPage.howWeWork.label}
@@ -177,7 +171,7 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
             </h2>
           </FadeIn>
           <FadeIn delay={0.08} className="lg:col-span-7">
-            <p className="text-lg text-white/75 leading-relaxed mb-8">
+            <p className="text-lg text-white/75 leading-relaxed mb-7">
               {dict.aboutPage.howWeWork.body}
             </p>
             <Link
@@ -192,31 +186,31 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
       </section>
 
       {/* International Positioning */}
-      <section className="py-20 sm:py-28 bg-white">
+      <section className="py-16 sm:py-24 bg-white">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-          <FadeIn className="max-w-3xl mb-14">
+          <FadeIn className="max-w-3xl mb-12">
             <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#245BDB] mb-3">
               {dict.aboutPage.international.label}
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-medium tracking-editorial text-[#111318] mb-4">
+            <h2 className="font-display text-3xl sm:text-4xl font-medium tracking-editorial text-[#111318] mb-3">
               {dict.aboutPage.international.title}
             </h2>
-            <p className="text-lg text-[#6E6E73] leading-relaxed">
+            <p className="text-base sm:text-lg text-[#6E6E73] leading-relaxed">
               {dict.aboutPage.international.body}
             </p>
           </FadeIn>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {dict.aboutPage.international.regions.map((region, idx) => (
               <FadeIn
                 key={region.name}
                 delay={idx * 0.06}
-                className="rounded-[26px] border border-black/[0.07] p-8 bg-[#F5F5F7]"
+                className="rounded-[26px] border border-black/[0.07] p-7 sm:p-8 bg-[#F5F5F7]"
               >
                 <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#245BDB] mb-2">
                   {region.role}
                 </p>
-                <h3 className="font-display text-2xl font-medium text-[#111318] mb-3">
+                <h3 className="font-display text-2xl font-medium text-[#111318] mb-2">
                   {region.name}
                 </h3>
                 <p className="text-sm text-[#6E6E73] leading-relaxed">
