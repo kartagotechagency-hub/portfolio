@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     process.env.NEXT_PUBLIC_SITE_URL || "https://kartagotech.agency";
   const lastModified = new Date();
 
-  const staticPaths = ["", "/services", "/work", "/about", "/contact"];
+  const staticPaths = ["", "/services", "/work", "/about", "/contact", "/kartagodoc"];
   const projectPaths = projects.map((p) => `/work/${p.slug}`);
   const allPaths = [...staticPaths, ...projectPaths];
 

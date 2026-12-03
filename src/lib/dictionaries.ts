@@ -238,11 +238,55 @@ export interface Dictionary {
       successMessage: string;
       devNote: string;
       resetButton: string;
+      stepLabel: string;
+      nextButton: string;
+      backButton: string;
+      skipButton: string;
+      optionalTag: string;
       errors: {
         nameRequired: string;
         emailInvalid: string;
         serviceRequired: string;
         descriptionRequired: string;
+        genericError: string;
+      };
+    };
+  };
+  kartagoDocPage: {
+    metaTitle: string;
+    metaDescription: string;
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    highlightsTitle: string;
+    highlights: Array<{ label: string; detail: string }>;
+    formatsLabel: string;
+    formats: string[];
+    form: {
+      stepLabel: string;
+      nameQuestion: string;
+      namePlaceholder: string;
+      emailQuestion: string;
+      emailPlaceholder: string;
+      useCaseQuestion: string;
+      useCaseOptional: string;
+      useCaseOptions: string[];
+      useCaseCustomPlaceholder: string;
+      nextButton: string;
+      backButton: string;
+      unlockButton: string;
+      submittingButton: string;
+      unlockedTitle: string;
+      unlockedSubtitle: string;
+      downloadButton: string;
+      stepsTitle: string;
+      setupSteps: string[];
+      agencyTitle: string;
+      agencyBody: string;
+      agencyCta: string;
+      errors: {
+        nameRequired: string;
+        emailInvalid: string;
         genericError: string;
       };
     };
@@ -864,12 +908,71 @@ const en: Dictionary = {
       devNote:
         "Development mode notice: No external email provider is configured, so this submission was logged cleanly on the server.",
       resetButton: "Send another message",
+      stepLabel: "Question",
+      nextButton: "Continue",
+      backButton: "Back",
+      skipButton: "Skip",
+      optionalTag: "(optional)",
       errors: {
         nameRequired: "Please enter your name.",
         emailInvalid: "Please enter a valid business email address.",
         serviceRequired: "Please select the service you are looking for.",
         descriptionRequired: "Please provide a brief description of your project.",
         genericError: "Unable to send your inquiry right now. Please try again or email us directly.",
+      },
+    },
+  },
+  kartagoDocPage: {
+    metaTitle: "KartagoDoc AI — Free Local Document Search | KartagoTech Agency",
+    metaDescription:
+      "Search and ask questions inside your PDFs, Word docs, Excel files, and notes 100% offline and privately with Ollama.",
+    eyebrow: "Free Local AI Tool",
+    title: "Ask your files anything. 100% offline.",
+    subtitle:
+      "Private desktop AI search for PDFs, Word, Excel, and notes powered by local Ollama.",
+    highlightsTitle: "Included in the free package",
+    highlights: [
+      { label: "100% Private", detail: "Runs locally on your machine—zero cloud uploads." },
+      { label: "Cited Answers", detail: "Page-level PDF and document references." },
+      { label: "One-Click Launch", detail: "Start scripts included for Windows & macOS." },
+    ],
+    formatsLabel: "Supported formats",
+    formats: [".pdf", ".docx", ".xlsx", ".csv", ".txt", ".md"],
+    form: {
+      stepLabel: "Step",
+      nameQuestion: "First, what’s your name?",
+      namePlaceholder: "Your name",
+      emailQuestion: "Where should we send updates?",
+      emailPlaceholder: "name@company.com",
+      useCaseQuestion: "What kind of files will you search?",
+      useCaseOptional: "(optional)",
+      useCaseOptions: [
+        "Legal & Contracts (PDF)",
+        "Business Operations & Excel",
+        "Research & Study Notes",
+        "Personal Knowledge Base",
+      ],
+      useCaseCustomPlaceholder: "Or describe your use case...",
+      nextButton: "Continue",
+      backButton: "Back",
+      unlockButton: "Unlock free download",
+      submittingButton: "Preparing download...",
+      unlockedTitle: "Your download is ready.",
+      unlockedSubtitle: "KartagoDoc AI (Windows & Mac) is unlocked below.",
+      downloadButton: "Download KartagoDoc-AI.zip",
+      stepsTitle: "Launch in 3 quick steps",
+      setupSteps: [
+        "Install Ollama (free) from ollama.com/download.",
+        "Unzip the folder and double-click start.bat (Windows) or start.command (Mac).",
+        "Click Install Models in the app, add a folder, and start asking questions.",
+      ],
+      agencyTitle: "Need a team or company-wide version?",
+      agencyBody: "We build custom private RAG systems connected to your ERP, CRM, or drive.",
+      agencyCta: "Talk with KartagoTech",
+      errors: {
+        nameRequired: "Please enter your name.",
+        emailInvalid: "Please enter a valid email address.",
+        genericError: "Unable to unlock right now. Please try again.",
       },
     },
   },
@@ -1490,6 +1593,11 @@ const fr: Dictionary = {
       devNote:
         "Note environnement de développement : Aucun fournisseur d'e-mail externe n'est configuré ; l'envoi a été journalisé côté serveur.",
       resetButton: "Envoyer un autre message",
+      stepLabel: "Question",
+      nextButton: "Continuer",
+      backButton: "Retour",
+      skipButton: "Passer",
+      optionalTag: "(optionnel)",
       errors: {
         nameRequired: "Veuillez saisir votre nom.",
         emailInvalid: "Veuillez saisir une adresse e-mail professionnelle valide.",
@@ -1497,6 +1605,60 @@ const fr: Dictionary = {
         descriptionRequired: "Veuillez décrire brièvement votre projet.",
         genericError:
           "Impossible d'envoyer votre demande pour le moment. Veuillez réessayer ou nous écrire directement.",
+      },
+    },
+  },
+  kartagoDocPage: {
+    metaTitle: "KartagoDoc AI — Recherche Documentaire IA Gratuite | KartagoTech",
+    metaDescription:
+      "Interrogez vos PDF, Word, Excel et notes 100 % hors ligne et en toute confidentialité grâce à Ollama.",
+    eyebrow: "Outil IA Local Gratuit",
+    title: "Interrogez vos fichiers. 100 % hors ligne.",
+    subtitle:
+      "Recherche IA privée sur ordinateur pour PDF, Word, Excel et notes via Ollama local.",
+    highlightsTitle: "Inclus gratuitement",
+    highlights: [
+      { label: "100 % Privé", detail: "Fonctionne en local — aucun envoi vers le cloud." },
+      { label: "Sources Citées", detail: "Références exactes des pages PDF et documents." },
+      { label: "Lancement Simple", detail: "Scripts prêts à l'emploi pour Windows et Mac." },
+    ],
+    formatsLabel: "Formats pris en charge",
+    formats: [".pdf", ".docx", ".xlsx", ".csv", ".txt", ".md"],
+    form: {
+      stepLabel: "Étape",
+      nameQuestion: "Pour commencer, quel est votre prénom ?",
+      namePlaceholder: "Votre nom complet",
+      emailQuestion: "À quelle adresse vous écrire ?",
+      emailPlaceholder: "nom@entreprise.com",
+      useCaseQuestion: "Quels documents souhaitez-vous analyser ?",
+      useCaseOptional: "(optionnel)",
+      useCaseOptions: [
+        "Contrats & Juridique (PDF)",
+        "Opérations & Fichiers Excel",
+        "Recherche & Notes d'étude",
+        "Base de connaissances interne",
+      ],
+      useCaseCustomPlaceholder: "Ou précisez votre besoin...",
+      nextButton: "Continuer",
+      backButton: "Retour",
+      unlockButton: "Débloquer le téléchargement gratuit",
+      submittingButton: "Préparation...",
+      unlockedTitle: "Votre téléchargement est prêt.",
+      unlockedSubtitle: "KartagoDoc AI (Windows & Mac) est débloqué ci-dessous.",
+      downloadButton: "Télécharger KartagoDoc-AI.zip",
+      stepsTitle: "Démarrer en 3 étapes",
+      setupSteps: [
+        "Installez Ollama (gratuit) depuis ollama.com/download.",
+        "Décompressez le dossier et double-cliquez sur start.bat (Windows) ou start.command (Mac).",
+        "Cliquez sur Install Models dans l'app, ajoutez un dossier et posez vos questions.",
+      ],
+      agencyTitle: "Besoin d'une version équipe ou entreprise ?",
+      agencyBody: "Nous concevons des assistants RAG privés connectés à votre ERP, CRM ou Drive.",
+      agencyCta: "Contacter KartagoTech",
+      errors: {
+        nameRequired: "Veuillez saisir votre nom.",
+        emailInvalid: "Veuillez saisir une adresse e-mail valide.",
+        genericError: "Impossible de débloquer pour le moment. Veuillez réessayer.",
       },
     },
   },

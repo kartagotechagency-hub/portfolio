@@ -26,6 +26,10 @@ export function Footer({ locale, dict }: FooterProps) {
     { label: dict.nav.work, href: getLocalizedPath("/work", locale) },
     { label: dict.nav.about, href: getLocalizedPath("/about", locale) },
     { label: dict.nav.contact, href: getLocalizedPath("/contact", locale) },
+    {
+      label: locale === "fr" ? "KartagoDoc AI (Gratuit)" : "KartagoDoc AI (Free)",
+      href: getLocalizedPath("/kartagodoc", locale),
+    },
   ];
 
   const serviceLinks = dict.servicesPage.sections.map((s) => ({

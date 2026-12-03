@@ -1,5 +1,7 @@
 import React from "react";
+import Link from "next/link";
 import type { Metadata } from "next";
+import { ArrowRight } from "lucide-react";
 import { isValidLocale, getLocalizedPath, type Locale } from "@/lib/i18n";
 import { getDictionary } from "@/lib/dictionaries";
 import { projects } from "@/data/projects";
@@ -75,7 +77,30 @@ export default function WorkPage({ params }: { params: { lang: string } }) {
         }}
       />
 
-      {/* Chapter 04 Handoff: Projects -> About */}
+      {/* Subtle Free Tool Callout */}
+      <section className="apple-glass-canvas py-10 sm:py-12 border-b border-black/[0.08]">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="rounded-[24px] apple-glass p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div>
+              <span className="inline-flex items-center rounded-full apple-glass-pill px-3 py-1 text-[10px] font-mono uppercase tracking-[0.14em] text-[#245BDB] mb-2">
+                {dict.kartagoDocPage.eyebrow}
+              </span>
+              <p className="font-display text-lg sm:text-xl font-medium text-[#111318]">
+                KartagoDoc AI — {dict.kartagoDocPage.title}
+              </p>
+            </div>
+            <Link
+              href={getLocalizedPath("/kartagodoc", locale)}
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#111318] text-white text-xs sm:text-sm font-medium hover:bg-[#245BDB] transition-colors shrink-0 w-full sm:w-auto"
+            >
+              <span>{locale === "fr" ? "Télécharger gratuitement" : "Get it free"}</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Handoff: Projects -> About */}
       <ChapterHandoff
         chapterLabel={dict.chapters.toAbout.label}
         title={dict.chapters.toAbout.title}

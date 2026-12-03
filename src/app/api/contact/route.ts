@@ -1,12 +1,14 @@
 import { NextResponse } from "next/server";
 
 interface ContactPayload {
+  type?: "contact" | "kartagodoc";
   name?: string;
   email?: string;
   company?: string;
   service?: string;
   budget?: string;
   description?: string;
+  useCase?: string;
   /** Honeypot: real visitors never see or fill this field. */
   website?: string;
 }
@@ -45,14 +47,20 @@ export async function POST(request: Request) {
     }
 
     const body = (await request.json()) as ContactPayload;
+    const isKartagoDoc = body.type === "kartagodoc";
 
     // Honeypot tripped: pretend success so bots learn nothing.
     if (body.website && body.website.trim()) {
-      return NextResponse.json({ ok: true, mode: "email" });
+      return NextResponse.json({
+        ok: true,
+        mode: "email",
+        ...(isKartagoDoc ? { downloadUrl: "/downloads/KartagoDoc-AI-KartagoTech.zip" } : {}),
+      });
     }
 
     const name = clean(body.name, 120);
     const email = clean(body.email, 200);
+    const useCase = clean(body.useCase, 200);
     const company = clean(body.company, 160) || "N/A";
     const service = clean(body.service, 160);
     const budget = clean(body.budget, 80) || "Not specified";
@@ -61,7 +69,14 @@ export async function POST(request: Request) {
         ? body.description.trim().slice(0, 5000)
         : "";
 
-    if (!name || !email || !service || description.length < 10) {
+    if (isKartagoDoc) {
+      if (!name || !email) {
+        return NextResponse.json(
+          { ok: false, error: "Please complete all required fields." },
+          { status: 400 }
+        );
+      }
+    } else if (!name || !email || !service || description.length < 10) {
       return NextResponse.json(
         { ok: false, error: "Please complete all required fields." },
         { status: 400 }
@@ -80,6 +95,28 @@ export async function POST(request: Request) {
     const fromEmail =
       process.env.RESEND_FROM_EMAIL || "KartagoTech Website <onboarding@resend.dev>";
 
+    const emailSubject = isKartagoDoc
+      ? `[KartagoDoc AI Lead] ${name}${useCase ? ` — ${useCase}` : ""}`
+      : `[KartagoTech Inquiry] ${service} — ${name}`;
+
+    const emailText = isKartagoDoc
+      ? [
+          `Source: KartagoDoc AI Free Download`,
+          `Name: ${name}`,
+          `Email: ${email}`,
+          `Use Case: ${useCase || "Not specified"}`,
+        ].join("\n")
+      : [
+          `Name: ${name}`,
+          `Email: ${email}`,
+          `Company: ${company}`,
+          `Service: ${service}`,
+          `Budget: ${budget}`,
+          "",
+          "Description:",
+          description,
+        ].join("\n");
+
     if (resendApiKey) {
       const resendRes = await fetch("https://api.resend.com/emails", {
         method: "POST",
@@ -91,17 +128,8 @@ export async function POST(request: Request) {
           from: fromEmail,
           to: [recipient],
           reply_to: email,
-          subject: `[KartagoTech Inquiry] ${service} — ${name}`,
-          text: [
-            `Name: ${name}`,
-            `Email: ${email}`,
-            `Company: ${company}`,
-            `Service: ${service}`,
-            `Budget: ${budget}`,
-            "",
-            "Description:",
-            description,
-          ].join("\n"),
+          subject: emailSubject,
+          text: emailText,
         }),
       });
 
@@ -112,7 +140,11 @@ export async function POST(request: Request) {
           { status: 502 }
         );
       }
-      return NextResponse.json({ ok: true, mode: "email" });
+      return NextResponse.json({
+        ok: true,
+        mode: "email",
+        ...(isKartagoDoc ? { downloadUrl: "/downloads/KartagoDoc-AI-KartagoTech.zip" } : {}),
+      });
     }
 
     // Never report success for an inquiry that goes nowhere in production.
@@ -124,17 +156,19 @@ export async function POST(request: Request) {
       );
     }
 
-    console.info("[KartagoTech Contact Inquiry - Dev Fallback]", {
+    console.info("[KartagoTech Inquiry - Dev Fallback]", {
       timestamp: new Date().toISOString(),
+      type: isKartagoDoc ? "kartagodoc" : "contact",
       recipient,
       name,
       email,
-      company,
-      service,
-      budget,
-      description,
+      ...(isKartagoDoc ? { useCase } : { company, service, budget, description }),
     });
-    return NextResponse.json({ ok: true, mode: "development_fallback" });
+    return NextResponse.json({
+      ok: true,
+      mode: "development_fallback",
+      ...(isKartagoDoc ? { downloadUrl: "/downloads/KartagoDoc-AI-KartagoTech.zip" } : {}),
+    });
   } catch (error) {
     console.error("[Contact API] Unexpected error:", error);
     return NextResponse.json(
