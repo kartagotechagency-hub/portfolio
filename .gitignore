@@ -30,8 +30,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# local video clips, social exports, and archive artifacts
+# local video clips, social exports, and root archive artifacts
 /clips/
 /exports/
-*.zip
+/*.zip
 assets-inventory.txt
