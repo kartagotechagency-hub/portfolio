@@ -36,8 +36,10 @@ export function KartagoDocForm({ locale, dict }: KartagoDocFormProps) {
   const { reducedMotion } = useMediaPreferences();
 
   useEffect(() => {
-    const t = setTimeout(() => inputRef.current?.focus(), 180);
-    return () => clearTimeout(t);
+    if (step === 0 || step === 1) {
+      const t = setTimeout(() => inputRef.current?.focus(), 180);
+      return () => clearTimeout(t);
+    }
   }, [step]);
 
   const validateStep = (idx: number): boolean => {
@@ -66,18 +68,18 @@ export function KartagoDocForm({ locale, dict }: KartagoDocFormProps) {
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter" && step < TOTAL_STEPS - 1) {
+    if (e.key === "Enter") {
       e.preventDefault();
-      handleNext();
+      if (step < TOTAL_STEPS - 1) {
+        handleNext();
+      } else {
+        void submitForm();
+      }
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (step < TOTAL_STEPS - 1) {
-      handleNext();
-      return;
-    }
+  const submitForm = async () => {
+    if (submitting) return;
     if (!validateStep(0) || !validateStep(1)) return;
 
     setSubmitting(true);
@@ -111,6 +113,15 @@ export function KartagoDocForm({ locale, dict }: KartagoDocFormProps) {
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (step < TOTAL_STEPS - 1) {
+      handleNext();
+      return;
+    }
+    void submitForm();
   };
 
   if (downloadUrl) {
@@ -341,6 +352,7 @@ export function KartagoDocForm({ locale, dict }: KartagoDocFormProps) {
 
         {step < TOTAL_STEPS - 1 ? (
           <button
+            key="doc-btn-next"
             type="button"
             onClick={handleNext}
             className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#111318] text-white font-medium text-sm tracking-tight hover:bg-[#245BDB] transition-colors shadow-sm"
@@ -350,7 +362,9 @@ export function KartagoDocForm({ locale, dict }: KartagoDocFormProps) {
           </button>
         ) : (
           <button
-            type="submit"
+            key="doc-btn-unlock"
+            type="button"
+            onClick={() => void submitForm()}
             disabled={submitting}
             className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#245BDB] text-white font-medium text-sm tracking-tight hover:bg-[#142B52] disabled:opacity-60 transition-colors shadow-sm"
           >

@@ -54,8 +54,10 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
   }, [preSelectedService]);
 
   useEffect(() => {
-    const t = setTimeout(() => inputRef.current?.focus(), 180);
-    return () => clearTimeout(t);
+    if (step !== 3) {
+      const t = setTimeout(() => inputRef.current?.focus(), 180);
+      return () => clearTimeout(t);
+    }
   }, [step]);
 
   const validateCurrentStep = (idx: number): boolean => {
@@ -104,12 +106,8 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (step < TOTAL_STEPS - 1) {
-      handleNext();
-      return;
-    }
+  const submitForm = async () => {
+    if (submitting) return;
     if (!validateCurrentStep(4)) return;
 
     setSubmitting(true);
@@ -140,6 +138,15 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (step < TOTAL_STEPS - 1) {
+      handleNext();
+      return;
+    }
+    void submitForm();
   };
 
   if (submittedMode) {
@@ -436,6 +443,7 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
 
           {step < TOTAL_STEPS - 1 ? (
             <button
+              key="contact-btn-next"
               type="button"
               onClick={handleNext}
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#111318] text-white font-medium text-sm tracking-tight hover:bg-[#245BDB] transition-colors shadow-sm"
@@ -445,7 +453,9 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
             </button>
           ) : (
             <button
-              type="submit"
+              key="contact-btn-submit"
+              type="button"
+              onClick={() => void submitForm()}
               disabled={submitting}
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#245BDB] text-white font-medium text-sm tracking-tight hover:bg-[#142B52] disabled:opacity-60 transition-colors shadow-sm"
             >
