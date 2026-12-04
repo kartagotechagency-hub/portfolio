@@ -88,6 +88,7 @@ export function KartagoDocForm({ locale, dict }: KartagoDocFormProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           type: "kartagodoc",
+          locale,
           name,
           email,
           useCase,
@@ -100,6 +101,11 @@ export function KartagoDocForm({ locale, dict }: KartagoDocFormProps) {
         return;
       }
       setDownloadUrl(data.downloadUrl || "/downloads/KartagoDoc-AI-KartagoTech.zip");
+      window.dispatchEvent(
+        new CustomEvent("kartagodoc:unlocked", {
+          detail: { totalDownloads: data.totalDownloads },
+        })
+      );
     } catch {
       setError(dict.errors.genericError);
     } finally {

@@ -117,7 +117,12 @@ export function ContactForm({ dict, preSelectedService }: ContactFormProps) {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "contact", ...form, website: honeypot }),
+        body: JSON.stringify({
+          type: "contact",
+          locale: document.documentElement.lang === "fr" ? "fr" : "en",
+          ...form,
+          website: honeypot,
+        }),
       });
 
       const data = await response.json();

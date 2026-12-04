@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
+import { saveContactInquiry, saveKartagoDocLead } from "@/lib/db";
 
 interface ContactPayload {
   type?: "contact" | "kartagodoc";
+  locale?: string;
   name?: string;
   email?: string;
   company?: string;
@@ -48,6 +50,7 @@ export async function POST(request: Request) {
 
     const body = (await request.json()) as ContactPayload;
     const isKartagoDoc = body.type === "kartagodoc";
+    const locale = body.locale === "fr" ? "fr" : "en";
 
     // Honeypot tripped: pretend success so bots learn nothing.
     if (body.website && body.website.trim()) {
@@ -89,6 +92,30 @@ export async function POST(request: Request) {
       );
     }
 
+    // 1. Persist to Neon Postgres if configured
+    let savedToDb = false;
+    let totalDownloads: number | null = null;
+    try {
+      if (isKartagoDoc) {
+        const res = await saveKartagoDocLead({ name, email, useCase, locale });
+        savedToDb = res.saved;
+        totalDownloads = res.totalDownloads;
+      } else {
+        savedToDb = await saveContactInquiry({
+          name,
+          email,
+          company: company === "N/A" ? undefined : company,
+          service,
+          budget: budget === "Not specified" ? undefined : budget,
+          description,
+          locale,
+        });
+      }
+    } catch (dbErr) {
+      console.error("[Contact API] Database insert failed:", dbErr);
+    }
+
+    // 2. Send email notification via Resend if configured
     const resendApiKey = process.env.RESEND_API_KEY;
     const recipient =
       process.env.CONTACT_RECIPIENT_EMAIL || "kartagotechagency@gmail.com";
@@ -101,12 +128,13 @@ export async function POST(request: Request) {
 
     const emailText = isKartagoDoc
       ? [
-          `Source: KartagoDoc AI Free Download`,
+          `Source: KartagoDoc AI Free Download (${locale.toUpperCase()})`,
           `Name: ${name}`,
           `Email: ${email}`,
           `Use Case: ${useCase || "Not specified"}`,
         ].join("\n")
       : [
+          `Locale: ${locale.toUpperCase()}`,
           `Name: ${name}`,
           `Email: ${email}`,
           `Company: ${company}`,
@@ -117,6 +145,7 @@ export async function POST(request: Request) {
           description,
         ].join("\n");
 
+    let emailSent = false;
     if (resendApiKey) {
       const resendRes = await fetch("https://api.resend.com/emails", {
         method: "POST",
@@ -135,39 +164,46 @@ export async function POST(request: Request) {
 
       if (!resendRes.ok) {
         console.error("[Contact API] Resend delivery failed:", await resendRes.text());
-        return NextResponse.json(
-          { ok: false, error: "Email delivery service failed." },
-          { status: 502 }
-        );
+        if (!savedToDb) {
+          return NextResponse.json(
+            { ok: false, error: "Email delivery service failed." },
+            { status: 502 }
+          );
+        }
+      } else {
+        emailSent = true;
       }
-      return NextResponse.json({
-        ok: true,
-        mode: "email",
-        ...(isKartagoDoc ? { downloadUrl: "/downloads/KartagoDoc-AI-KartagoTech.zip" } : {}),
-      });
     }
 
-    // Never report success for an inquiry that goes nowhere in production.
-    if (process.env.NODE_ENV === "production") {
-      console.error("[Contact API] RESEND_API_KEY is not configured; inquiry not delivered.");
+    // Never report success in production if neither DB nor Resend captured the submission.
+    if (!savedToDb && !emailSent && process.env.NODE_ENV === "production") {
+      console.error("[Contact API] Neither DB nor Resend captured inquiry.");
       return NextResponse.json(
         { ok: false, error: "Contact service is temporarily unavailable. Please email us directly." },
         { status: 503 }
       );
     }
 
-    console.info("[KartagoTech Inquiry - Dev Fallback]", {
-      timestamp: new Date().toISOString(),
-      type: isKartagoDoc ? "kartagodoc" : "contact",
-      recipient,
-      name,
-      email,
-      ...(isKartagoDoc ? { useCase } : { company, service, budget, description }),
-    });
+    if (!savedToDb && !emailSent) {
+      console.info("[KartagoTech Inquiry - Dev Fallback]", {
+        timestamp: new Date().toISOString(),
+        type: isKartagoDoc ? "kartagodoc" : "contact",
+        recipient,
+        name,
+        email,
+        ...(isKartagoDoc ? { useCase } : { company, service, budget, description }),
+      });
+    }
+
     return NextResponse.json({
       ok: true,
-      mode: "development_fallback",
-      ...(isKartagoDoc ? { downloadUrl: "/downloads/KartagoDoc-AI-KartagoTech.zip" } : {}),
+      mode: emailSent ? "email" : "development_fallback",
+      ...(isKartagoDoc
+        ? {
+            downloadUrl: "/downloads/KartagoDoc-AI-KartagoTech.zip",
+            ...(typeof totalDownloads === "number" ? { totalDownloads } : {}),
+          }
+        : {}),
     });
   } catch (error) {
     console.error("[Contact API] Unexpected error:", error);

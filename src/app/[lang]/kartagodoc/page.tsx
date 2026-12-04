@@ -9,6 +9,7 @@ import {
   ScrollProgressBar,
 } from "@/components/MotionPrimitives";
 import { KartagoDocForm } from "@/components/KartagoDocForm";
+import { KartagoDocStatsPill } from "@/components/KartagoDocStatsPill";
 import { ChapterHandoff } from "@/components/ChapterHandoff";
 import { notFound } from "next/navigation";
 
@@ -60,9 +61,10 @@ export default function KartagoDocPage({ params }: { params: { lang: string } })
         <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tightest leading-[1.06] text-white max-w-4xl mb-6">
           {page.title}
         </h1>
-        <p className="text-lg sm:text-xl text-white/70 leading-relaxed max-w-2xl">
+        <p className="text-lg sm:text-xl text-white/70 leading-relaxed max-w-2xl mb-6">
           {page.subtitle}
         </p>
+        <KartagoDocStatsPill locale={locale} />
       </ScrollHero>
 
       <section className="relative overflow-hidden py-16 sm:py-24 apple-glass-canvas border-b border-black/[0.08]">
