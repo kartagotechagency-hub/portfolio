@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ShieldCheck, FileSearch, Terminal } from "lucide-react";
 import { isValidLocale, getLocalizedPath, type Locale } from "@/lib/i18n";
 import { getDictionary } from "@/lib/dictionaries";
+import { getKartagoDocDownloadCount } from "@/lib/db";
 import {
   FadeIn,
   ScrollHero,
@@ -12,6 +13,8 @@ import { KartagoDocForm } from "@/components/KartagoDocForm";
 import { KartagoDocStatsPill } from "@/components/KartagoDocStatsPill";
 import { ChapterHandoff } from "@/components/ChapterHandoff";
 import { notFound } from "next/navigation";
+
+export const revalidate = 30;
 
 export async function generateMetadata({
   params,
@@ -41,7 +44,7 @@ export async function generateMetadata({
 
 const ICONS = [ShieldCheck, FileSearch, Terminal];
 
-export default function KartagoDocPage({ params }: { params: { lang: string } }) {
+export default async function KartagoDocPage({ params }: { params: { lang: string } }) {
   if (!isValidLocale(params.lang)) {
     notFound();
   }
@@ -49,6 +52,7 @@ export default function KartagoDocPage({ params }: { params: { lang: string } })
   const locale: Locale = params.lang;
   const dict = getDictionary(locale);
   const page = dict.kartagoDocPage;
+  const downloadCount = await getKartagoDocDownloadCount();
 
   return (
     <>
@@ -61,10 +65,9 @@ export default function KartagoDocPage({ params }: { params: { lang: string } })
         <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tightest leading-[1.06] text-white max-w-4xl mb-6">
           {page.title}
         </h1>
-        <p className="text-lg sm:text-xl text-white/70 leading-relaxed max-w-2xl mb-6">
+        <p className="text-lg sm:text-xl text-white/70 leading-relaxed max-w-2xl">
           {page.subtitle}
         </p>
-        <KartagoDocStatsPill locale={locale} />
       </ScrollHero>
 
       <section className="relative overflow-hidden py-16 sm:py-24 apple-glass-canvas border-b border-black/[0.08]">
@@ -86,11 +89,14 @@ export default function KartagoDocPage({ params }: { params: { lang: string } })
         />
 
         <div className="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left: Product Highlights */}
+          {/* Left: Product Highlights + Verified Download Count */}
           <FadeIn className="lg:col-span-5 rounded-[28px] apple-glass p-7 sm:p-8 space-y-6">
-            <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[#245BDB]">
-              {page.highlightsTitle}
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-xs font-mono uppercase tracking-[0.16em] text-[#245BDB]">
+                {page.highlightsTitle}
+              </h2>
+              <KartagoDocStatsPill locale={locale} initialCount={downloadCount} />
+            </div>
 
             <div className="space-y-4">
               {page.highlights.map((item, idx) => {
