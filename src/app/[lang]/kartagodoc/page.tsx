@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ShieldCheck, FileSearch, Terminal } from "lucide-react";
 import { isValidLocale, getLocalizedPath, type Locale } from "@/lib/i18n";
 import { getDictionary } from "@/lib/dictionaries";
-import { getKartagoDocDownloadCount } from "@/lib/db";
+import { getKartagoDocDownloadCount, getRecentKartagoDocActivity } from "@/lib/db";
 import {
   FadeIn,
   ScrollHero,
@@ -11,6 +11,7 @@ import {
 } from "@/components/MotionPrimitives";
 import { KartagoDocForm } from "@/components/KartagoDocForm";
 import { KartagoDocStatsPill } from "@/components/KartagoDocStatsPill";
+import { KartagoDocActivityToast } from "@/components/KartagoDocActivityToast";
 import { ChapterHandoff } from "@/components/ChapterHandoff";
 import { notFound } from "next/navigation";
 
@@ -52,11 +53,15 @@ export default async function KartagoDocPage({ params }: { params: { lang: strin
   const locale: Locale = params.lang;
   const dict = getDictionary(locale);
   const page = dict.kartagoDocPage;
-  const downloadCount = await getKartagoDocDownloadCount();
+  const [downloadCount, recentActivity] = await Promise.all([
+    getKartagoDocDownloadCount(),
+    getRecentKartagoDocActivity(6),
+  ]);
 
   return (
     <>
       <ScrollProgressBar />
+      <KartagoDocActivityToast locale={locale} initialItems={recentActivity} />
 
       <ScrollHero variant="finale">
         <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#8291EA] mb-4">

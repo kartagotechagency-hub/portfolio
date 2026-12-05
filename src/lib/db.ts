@@ -119,3 +119,55 @@ export async function getKartagoDocDownloadCount(): Promise<number> {
     return 0;
   }
 }
+
+export interface KartagoDocActivityItem {
+  firstName: string;
+  useCase: string | null;
+  minutesAgo: number;
+}
+
+function formatFirstName(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  const first = raw.trim().split(/\s+/)[0]?.slice(0, 24);
+  if (!first || first.length < 2) return null;
+  return first.charAt(0).toUpperCase() + first.slice(1);
+}
+
+/**
+ * Returns sanitized first-name-only activity from real KartagoDoc downloads.
+ * Emails and full names are never returned to client components.
+ */
+export async function getRecentKartagoDocActivity(
+  limit = 6
+): Promise<KartagoDocActivityItem[]> {
+  const sql = getSql();
+  if (!sql) return [];
+
+  try {
+    await ensureSchema(sql);
+    const rows = await sql`
+      SELECT
+        name,
+        use_case,
+        GREATEST(0, FLOOR(EXTRACT(EPOCH FROM (NOW() - created_at)) / 60))::int AS minutes_ago
+      FROM kartagodoc_leads
+      ORDER BY created_at DESC
+      LIMIT ${limit}
+    `;
+
+    const items: KartagoDocActivityItem[] = [];
+    for (const row of rows) {
+      const firstName = formatFirstName(row.name);
+      if (!firstName) continue;
+      items.push({
+        firstName,
+        useCase: typeof row.use_case === "string" && row.use_case.trim() ? row.use_case.trim() : null,
+        minutesAgo: typeof row.minutes_ago === "number" ? row.minutes_ago : Number(row.minutes_ago ?? 0),
+      });
+    }
+    return items;
+  } catch (err) {
+    console.error("[DB] Failed to read recent KartagoDoc activity:", err);
+    return [];
+  }
+}

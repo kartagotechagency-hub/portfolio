@@ -103,9 +103,17 @@ export function KartagoDocForm({ locale, dict }: KartagoDocFormProps) {
         return;
       }
       setDownloadUrl(data.downloadUrl || "/downloads/KartagoDoc-AI-KartagoTech.zip");
+      const rawFirst = name.trim().split(/\s+/)[0] || "";
+      const firstName = rawFirst
+        ? rawFirst.charAt(0).toUpperCase() + rawFirst.slice(1)
+        : undefined;
       window.dispatchEvent(
         new CustomEvent("kartagodoc:unlocked", {
-          detail: { totalDownloads: data.totalDownloads },
+          detail: {
+            totalDownloads: data.totalDownloads,
+            firstName,
+            useCase: useCase.trim() || null,
+          },
         })
       );
     } catch {
