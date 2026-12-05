@@ -1,9 +1,13 @@
 import React from "react";
 import type { Metadata } from "next";
-import { isValidLocale, type Locale } from "@/lib/i18n";
+import { getLocalizedPath, isValidLocale, type Locale } from "@/lib/i18n";
 import { getDictionary } from "@/lib/dictionaries";
+import { getKartagoDocDownloadCount, getRecentKartagoDocActivity } from "@/lib/db";
 import { CleanHome } from "@/components/home/CleanHome";
+import { KartagoDocActivityToast } from "@/components/KartagoDocActivityToast";
 import { notFound } from "next/navigation";
+
+export const revalidate = 30;
 
 export async function generateMetadata({
   params,
@@ -31,13 +35,26 @@ export async function generateMetadata({
   };
 }
 
-export default function HomePage({ params }: { params: { lang: string } }) {
+export default async function HomePage({ params }: { params: { lang: string } }) {
   if (!isValidLocale(params.lang)) {
     notFound();
   }
 
   const locale: Locale = params.lang;
   const dict = getDictionary(locale);
+  const [downloadCount, recentActivity] = await Promise.all([
+    getKartagoDocDownloadCount(),
+    getRecentKartagoDocActivity(6),
+  ]);
 
-  return <CleanHome locale={locale} dict={dict} />;
+  return (
+    <>
+      <KartagoDocActivityToast
+        locale={locale}
+        initialItems={recentActivity}
+        href={getLocalizedPath("/kartagodoc", locale)}
+      />
+      <CleanHome locale={locale} dict={dict} downloadCount={downloadCount} />
+    </>
+  );
 }

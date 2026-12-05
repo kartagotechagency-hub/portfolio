@@ -8,6 +8,7 @@ import {
   Sparkles,
   Workflow,
   Compass,
+  Download,
 } from "lucide-react";
 import { getLocalizedPath, type Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/lib/dictionaries";
@@ -57,6 +58,11 @@ const COPY = {
     contactTitle: "Ready to build?",
     contactBody: "Tell us what you want to improve. We'll take it from there.",
     contactCta: "Start a project",
+    freeToolBadge: "Free Local AI Tool",
+    freeToolTitle: "KartagoDoc AI — Ask your PDFs, Word & Excel offline.",
+    freeToolCta: "Get it free",
+    freeToolCountSingular: "verified download",
+    freeToolCountPlural: "verified downloads",
   },
   fr: {
     eyebrow: "KartagoTech — Build Smarter. Move Forward.",
@@ -95,6 +101,11 @@ const COPY = {
     contactTitle: "Prêt à avancer ?",
     contactBody: "Dites-nous ce que vous souhaitez améliorer. On s'occupe du reste.",
     contactCta: "Démarrer un projet",
+    freeToolBadge: "Outil IA Gratuit",
+    freeToolTitle: "KartagoDoc AI — Interrogez vos PDF, Word et Excel hors ligne.",
+    freeToolCta: "Télécharger gratuitement",
+    freeToolCountSingular: "téléchargement vérifié",
+    freeToolCountPlural: "téléchargements vérifiés",
   },
 } as const;
 
@@ -103,11 +114,13 @@ const SERVICE_ICONS = [Globe, Layers, Sparkles, Workflow, Compass];
 interface Props {
   locale: Locale;
   dict: Dictionary;
+  downloadCount?: number;
 }
 
-export function CleanHome({ locale, dict }: Props) {
+export function CleanHome({ locale, dict, downloadCount = 0 }: Props) {
   const c = COPY[locale];
   const contactHref = getLocalizedPath("/contact", locale);
+  const kartagoDocHref = getLocalizedPath("/kartagodoc", locale);
   const shown = projects.filter((p) => p.slug in c.outcomes);
 
   return (
@@ -167,6 +180,40 @@ export function CleanHome({ locale, dict }: Props) {
             </ul>
             <span>{c.location}</span>
           </div>
+
+          {/* KartagoDoc AI Free Tool Spotlight */}
+          <Link
+            href={kartagoDocHref}
+            className="rise rise-4 mt-4 group rounded-2xl apple-glass px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left hover:bg-white/85 transition-all"
+          >
+            <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+              <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#245BDB]/12 text-[#245BDB] shrink-0">
+                <Download className="w-4 h-4" strokeWidth={1.9} aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2 mb-1">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#245BDB]">
+                    {c.freeToolBadge}
+                  </span>
+                  {downloadCount >= 1 && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/75 px-2.5 py-0.5 text-[10px] font-mono text-[#111318] border border-black/[0.06]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
+                      {downloadCount}{" "}
+                      {downloadCount === 1 ? c.freeToolCountSingular : c.freeToolCountPlural}
+                    </span>
+                  )}
+                </div>
+                <p className="font-display text-sm sm:text-base font-medium text-[#111318] leading-snug">
+                  {c.freeToolTitle}
+                </p>
+              </div>
+            </div>
+
+            <span className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-[#111318] text-white text-xs font-medium group-hover:bg-[#245BDB] transition-colors shrink-0 w-full sm:w-auto">
+              <span>{c.freeToolCta}</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </span>
+          </Link>
         </div>
       </section>
 
